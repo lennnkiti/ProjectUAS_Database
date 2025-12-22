@@ -1,6 +1,6 @@
 ﻿namespace ProjectUAS_Database
 {
-    partial class FormKONtol
+    partial class FormKONtoll
     {
         /// <summary>
         /// Required designer variable.

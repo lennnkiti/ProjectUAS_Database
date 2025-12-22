@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ProjectUAS_Database
 {
-    public partial class FormKONtol: Form
+    public partial class FormKONtoll: Form
     {
-        public FormKONtol()
+        public FormKONtoll()
         {
             InitializeComponent();
         }

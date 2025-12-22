@@ -42,5 +42,10 @@ namespace ProjectUAS_Database
         {
 
         }
+
+        private void buttonLogin_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

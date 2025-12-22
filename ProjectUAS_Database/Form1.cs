@@ -16,5 +16,11 @@ namespace ProjectUAS_Database
         {
             InitializeComponent();
         }
+
+        string kontol;
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

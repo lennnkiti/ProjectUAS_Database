@@ -16,7 +16,7 @@ namespace ProjectUAS_Database
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
+            Application.Run(new FormGassRideCari());
         }
     }
 }

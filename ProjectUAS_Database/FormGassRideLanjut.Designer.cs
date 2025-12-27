@@ -44,8 +44,8 @@
             this.label15 = new System.Windows.Forms.Label();
             this.comboBoxJenisMotor = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.buttonLanjut = new System.Windows.Forms.Button();
             this.buttonKembali = new System.Windows.Forms.Button();
+            this.buttonLanjut = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -142,7 +142,7 @@
             this.comboBox1.Items.AddRange(new object[] {
             "Random",
             "Perempuan"});
-            this.comboBox1.Location = new System.Drawing.Point(163, 190);
+            this.comboBox1.Location = new System.Drawing.Point(163, 174);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(192, 21);
             this.comboBox1.TabIndex = 0;
@@ -152,7 +152,7 @@
             this.label12.AutoSize = true;
             this.label12.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label12.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(22, 189);
+            this.label12.Location = new System.Drawing.Point(22, 173);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(112, 21);
             this.label12.TabIndex = 32;
@@ -163,7 +163,7 @@
             this.label13.AutoSize = true;
             this.label13.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label13.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(139, 189);
+            this.label13.Location = new System.Drawing.Point(139, 173);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(14, 21);
             this.label13.TabIndex = 32;
@@ -227,16 +227,6 @@
             this.panel2.Size = new System.Drawing.Size(382, 308);
             this.panel2.TabIndex = 36;
             // 
-            // buttonLanjut
-            // 
-            this.buttonLanjut.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonLanjut.Location = new System.Drawing.Point(255, 256);
-            this.buttonLanjut.Name = "buttonLanjut";
-            this.buttonLanjut.Size = new System.Drawing.Size(100, 35);
-            this.buttonLanjut.TabIndex = 35;
-            this.buttonLanjut.Text = "Lanjut";
-            this.buttonLanjut.UseVisualStyleBackColor = true;
-            // 
             // buttonKembali
             // 
             this.buttonKembali.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -246,6 +236,16 @@
             this.buttonKembali.TabIndex = 36;
             this.buttonKembali.Text = "Kembali";
             this.buttonKembali.UseVisualStyleBackColor = true;
+            // 
+            // buttonLanjut
+            // 
+            this.buttonLanjut.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonLanjut.Location = new System.Drawing.Point(255, 256);
+            this.buttonLanjut.Name = "buttonLanjut";
+            this.buttonLanjut.Size = new System.Drawing.Size(100, 35);
+            this.buttonLanjut.TabIndex = 35;
+            this.buttonLanjut.Text = "Lanjut";
+            this.buttonLanjut.UseVisualStyleBackColor = true;
             // 
             // FormGassRideLanjut
             // 
@@ -259,6 +259,7 @@
             this.Name = "FormGassRideLanjut";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormGassRideLanjut";
+            this.Load += new System.EventHandler(this.FormGassRideLanjut_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.ResumeLayout(false);

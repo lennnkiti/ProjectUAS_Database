@@ -45,10 +45,10 @@
             // 
             this.labelSaldoSebelum.AutoSize = true;
             this.labelSaldoSebelum.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.labelSaldoSebelum.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelSaldoSebelum.Location = new System.Drawing.Point(198, 95);
+            this.labelSaldoSebelum.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelSaldoSebelum.Location = new System.Drawing.Point(213, 98);
             this.labelSaldoSebelum.Name = "labelSaldoSebelum";
-            this.labelSaldoSebelum.Size = new System.Drawing.Size(81, 30);
+            this.labelSaldoSebelum.Size = new System.Drawing.Size(75, 25);
             this.labelSaldoSebelum.TabIndex = 63;
             this.labelSaldoSebelum.Text = "150000";
             // 
@@ -56,10 +56,10 @@
             // 
             this.label6.AutoSize = true;
             this.label6.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(12, 95);
+            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(27, 98);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(95, 30);
+            this.label6.Size = new System.Drawing.Size(86, 25);
             this.label6.TabIndex = 61;
             this.label6.Text = "Sebelum";
             // 
@@ -67,10 +67,10 @@
             // 
             this.label17.AutoSize = true;
             this.label17.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label17.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(134, 95);
+            this.label17.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.Location = new System.Drawing.Point(149, 98);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(18, 30);
+            this.label17.Size = new System.Drawing.Size(17, 25);
             this.label17.TabIndex = 62;
             this.label17.Text = ":";
             // 
@@ -98,10 +98,10 @@
             // 
             this.labelSaldoSesudah.AutoSize = true;
             this.labelSaldoSesudah.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.labelSaldoSesudah.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelSaldoSesudah.Location = new System.Drawing.Point(198, 139);
+            this.labelSaldoSesudah.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelSaldoSesudah.Location = new System.Drawing.Point(213, 142);
             this.labelSaldoSesudah.Name = "labelSaldoSesudah";
-            this.labelSaldoSesudah.Size = new System.Drawing.Size(81, 30);
+            this.labelSaldoSesudah.Size = new System.Drawing.Size(75, 25);
             this.labelSaldoSesudah.TabIndex = 67;
             this.labelSaldoSesudah.Text = "150000";
             // 
@@ -109,10 +109,10 @@
             // 
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 139);
+            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(27, 142);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(82, 30);
+            this.label3.Size = new System.Drawing.Size(75, 25);
             this.label3.TabIndex = 65;
             this.label3.Text = "Setelah";
             // 
@@ -120,10 +120,10 @@
             // 
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(134, 139);
+            this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(149, 142);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(18, 30);
+            this.label4.Size = new System.Drawing.Size(17, 25);
             this.label4.TabIndex = 66;
             this.label4.Text = ":";
             // 
@@ -131,10 +131,10 @@
             // 
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(158, 139);
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(173, 142);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(44, 30);
+            this.label2.Size = new System.Drawing.Size(40, 25);
             this.label2.TabIndex = 69;
             this.label2.Text = "Rp.";
             // 
@@ -142,10 +142,10 @@
             // 
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(158, 95);
+            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(173, 98);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(44, 30);
+            this.label5.Size = new System.Drawing.Size(40, 25);
             this.label5.TabIndex = 70;
             this.label5.Text = "Rp.";
             // 
@@ -168,7 +168,7 @@
             this.MaximizeBox = false;
             this.Name = "FormInformasiSaldo";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FormSisaSaldo";
+            this.Text = "FormInformasiSaldo";
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);

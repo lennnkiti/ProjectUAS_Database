@@ -36,5 +36,10 @@ namespace ProjectUAS_Database
         {
 
         }
+
+        private void FormGassRideLanjut_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

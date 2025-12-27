@@ -46,6 +46,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FormBeriRating.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormBeriRating.Designer.cs">
+      <DependentUpon>FormBeriRating.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormDapatDriver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDapatDriver.Designer.cs">
+      <DependentUpon>FormDapatDriver.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormGassRideCari.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -58,17 +70,29 @@
     <Compile Include="FormGassRideLanjut.Designer.cs">
       <DependentUpon>FormGassRideLanjut.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormInformasiPoin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormInformasiPoin.Designer.cs">
+      <DependentUpon>FormInformasiPoin.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormLogin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormSisaSaldo.cs">
+    <Compile Include="FormInformasiSaldo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormSisaSaldo.Designer.cs">
-      <DependentUpon>FormSisaSaldo.cs</DependentUpon>
+    <Compile Include="FormInformasiSaldo.Designer.cs">
+      <DependentUpon>FormInformasiSaldo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormReport.Designer.cs">
+      <DependentUpon>FormReport.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
@@ -78,17 +102,29 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FormBeriRating.resx">
+      <DependentUpon>FormBeriRating.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDapatDriver.resx">
+      <DependentUpon>FormDapatDriver.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormGassRideCari.resx">
       <DependentUpon>FormGassRideCari.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormGassRideLanjut.resx">
       <DependentUpon>FormGassRideLanjut.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormInformasiPoin.resx">
+      <DependentUpon>FormInformasiPoin.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormSisaSaldo.resx">
-      <DependentUpon>FormSisaSaldo.cs</DependentUpon>
+    <EmbeddedResource Include="FormInformasiSaldo.resx">
+      <DependentUpon>FormInformasiSaldo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormReport.resx">
+      <DependentUpon>FormReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>

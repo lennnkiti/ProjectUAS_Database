@@ -34,7 +34,6 @@
             this.buttonSelesai = new System.Windows.Forms.Button();
             this.comboBoxRating = new System.Windows.Forms.ComboBox();
             this.buttonGassRide = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
             this.buttonReport = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
@@ -106,20 +105,10 @@
             this.buttonGassRide.TabIndex = 40;
             this.buttonGassRide.UseVisualStyleBackColor = false;
             // 
-            // buttonCancel
-            // 
-            this.buttonCancel.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonCancel.Location = new System.Drawing.Point(12, 295);
-            this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(100, 35);
-            this.buttonCancel.TabIndex = 41;
-            this.buttonCancel.Text = "Cancel";
-            this.buttonCancel.UseVisualStyleBackColor = true;
-            // 
             // buttonReport
             // 
             this.buttonReport.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonReport.Location = new System.Drawing.Point(145, 295);
+            this.buttonReport.Location = new System.Drawing.Point(22, 295);
             this.buttonReport.Name = "buttonReport";
             this.buttonReport.Size = new System.Drawing.Size(100, 35);
             this.buttonReport.TabIndex = 42;
@@ -133,7 +122,6 @@
             this.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.ClientSize = new System.Drawing.Size(384, 351);
             this.Controls.Add(this.buttonReport);
-            this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonGassRide);
             this.Controls.Add(this.comboBoxRating);
             this.Controls.Add(this.label2);
@@ -158,7 +146,6 @@
         private System.Windows.Forms.Button buttonSelesai;
         private System.Windows.Forms.ComboBox comboBoxRating;
         private System.Windows.Forms.Button buttonGassRide;
-        private System.Windows.Forms.Button buttonCancel;
         private System.Windows.Forms.Button buttonReport;
     }
 }

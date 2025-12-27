@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ProjectUAS_Database
 {
-    public partial class MainForm: Form
+    public partial class FormUtama: Form
     {
-        public MainForm()
+        public FormUtama()
         {
             InitializeComponent();
         }

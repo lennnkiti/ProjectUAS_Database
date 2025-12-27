@@ -1,6 +1,6 @@
 ﻿namespace ProjectUAS_Database
 {
-    partial class MainForm
+    partial class FormUtama
     {
         /// <summary>
         /// Required designer variable.

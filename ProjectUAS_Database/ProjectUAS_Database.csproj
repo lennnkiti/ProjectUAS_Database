@@ -84,6 +84,9 @@
     <EmbeddedResource Include="FormGassRideLanjut.resx">
       <DependentUpon>FormGassRideLanjut.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormLogin.resx">
+      <DependentUpon>FormLogin.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormSisaSaldo.resx">
       <DependentUpon>FormSisaSaldo.cs</DependentUpon>
     </EmbeddedResource>

@@ -47,5 +47,15 @@ namespace ProjectUAS_Database
         {
             this.Close();
         }
+
+        private void textBoxUserName_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void textBoxPassword_MouseClick(object sender, MouseEventArgs e)
+        {
+            
+        }
     }
 }

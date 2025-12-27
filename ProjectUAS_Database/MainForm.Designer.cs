@@ -37,19 +37,28 @@
             this.labelSaldo = new System.Windows.Forms.Label();
             this.labelPoin = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.buttonGassMon = new System.Windows.Forms.Button();
+            this.buttonTopUp = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.labelNama = new System.Windows.Forms.Label();
-            this.buttonGassMon = new System.Windows.Forms.Button();
-            this.buttonTopUp = new System.Windows.Forms.Button();
             this.buttonGassSend = new System.Windows.Forms.Button();
             this.buttonGassKan = new System.Windows.Forms.Button();
             this.buttonGassRide = new System.Windows.Forms.Button();
             pictureBox1 = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).BeginInit();
             this.SuspendLayout();
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = global::ProjectUAS_Database.Properties.Resources.wallet;
+            pictureBox1.Location = new System.Drawing.Point(28, 25);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new System.Drawing.Size(50, 50);
+            pictureBox1.TabIndex = 14;
+            pictureBox1.TabStop = false;
             // 
             // label1
             // 
@@ -137,45 +146,6 @@
             this.panel1.Size = new System.Drawing.Size(463, 97);
             this.panel1.TabIndex = 11;
             // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(3, 5);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(31, 21);
-            this.label7.TabIndex = 13;
-            this.label7.Text = "Hi!";
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.SystemColors.Window;
-            this.panel2.Controls.Add(this.labelNama);
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Location = new System.Drawing.Point(1169, 12);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(83, 33);
-            this.panel2.TabIndex = 14;
-            // 
-            // labelNama
-            // 
-            this.labelNama.AutoSize = true;
-            this.labelNama.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelNama.Location = new System.Drawing.Point(40, 5);
-            this.labelNama.Name = "labelNama";
-            this.labelNama.Size = new System.Drawing.Size(39, 21);
-            this.labelNama.TabIndex = 14;
-            this.labelNama.Text = "Han";
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = global::ProjectUAS_Database.Properties.Resources.wallet;
-            pictureBox1.Location = new System.Drawing.Point(28, 25);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new System.Drawing.Size(50, 50);
-            pictureBox1.TabIndex = 14;
-            pictureBox1.TabStop = false;
-            // 
             // buttonGassMon
             // 
             this.buttonGassMon.BackColor = System.Drawing.Color.SkyBlue;
@@ -195,6 +165,36 @@
             this.buttonTopUp.Size = new System.Drawing.Size(50, 50);
             this.buttonTopUp.TabIndex = 9;
             this.buttonTopUp.UseVisualStyleBackColor = false;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(3, 5);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(31, 21);
+            this.label7.TabIndex = 13;
+            this.label7.Text = "Hi!";
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.SystemColors.Window;
+            this.panel2.Controls.Add(this.labelNama);
+            this.panel2.Controls.Add(this.label7);
+            this.panel2.Location = new System.Drawing.Point(1110, 12);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(142, 33);
+            this.panel2.TabIndex = 14;
+            // 
+            // labelNama
+            // 
+            this.labelNama.AutoSize = true;
+            this.labelNama.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelNama.Location = new System.Drawing.Point(31, 5);
+            this.labelNama.Name = "labelNama";
+            this.labelNama.Size = new System.Drawing.Size(39, 21);
+            this.labelNama.TabIndex = 14;
+            this.labelNama.Text = "Han";
             // 
             // buttonGassSend
             // 
@@ -248,11 +248,11 @@
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MainForm";
+            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

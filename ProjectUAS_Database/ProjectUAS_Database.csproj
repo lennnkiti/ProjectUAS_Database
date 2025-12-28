@@ -69,6 +69,12 @@
     <Compile Include="FormDapatDriver.Designer.cs">
       <DependentUpon>FormDapatDriver.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormGassKan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormGassKan.Designer.cs">
+      <DependentUpon>FormGassKan.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormGassRideCari.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -121,6 +127,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormDapatDriver.resx">
       <DependentUpon>FormDapatDriver.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormGassKan.resx">
+      <DependentUpon>FormGassKan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormGassRideCari.resx">
       <DependentUpon>FormGassRideCari.cs</DependentUpon>

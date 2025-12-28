@@ -65,7 +65,7 @@
             this.label16 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
             this.label20 = new System.Windows.Forms.Label();
-            this.buttonCari = new System.Windows.Forms.Button();
+            this.buttonPesan = new System.Windows.Forms.Button();
             this.buttonKembali = new System.Windows.Forms.Button();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
@@ -510,16 +510,16 @@
             this.label20.TabIndex = 32;
             this.label20.Text = ":";
             // 
-            // buttonCari
+            // buttonPesan
             // 
-            this.buttonCari.BackColor = System.Drawing.SystemColors.Window;
-            this.buttonCari.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonCari.Location = new System.Drawing.Point(291, 485);
-            this.buttonCari.Name = "buttonCari";
-            this.buttonCari.Size = new System.Drawing.Size(100, 35);
-            this.buttonCari.TabIndex = 35;
-            this.buttonCari.Text = "Cari";
-            this.buttonCari.UseVisualStyleBackColor = false;
+            this.buttonPesan.BackColor = System.Drawing.SystemColors.Window;
+            this.buttonPesan.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonPesan.Location = new System.Drawing.Point(291, 485);
+            this.buttonPesan.Name = "buttonPesan";
+            this.buttonPesan.Size = new System.Drawing.Size(100, 35);
+            this.buttonPesan.TabIndex = 35;
+            this.buttonPesan.Text = "Pesan";
+            this.buttonPesan.UseVisualStyleBackColor = false;
             // 
             // buttonKembali
             // 
@@ -539,7 +539,7 @@
             this.ClientSize = new System.Drawing.Size(403, 535);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.buttonKembali);
-            this.Controls.Add(this.buttonCari);
+            this.Controls.Add(this.buttonPesan);
             this.Controls.Add(this.panel3);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -579,7 +579,7 @@
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label labelTotalBayar;
-        private System.Windows.Forms.Button buttonCari;
+        private System.Windows.Forms.Button buttonPesan;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label20;

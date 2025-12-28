@@ -39,6 +39,7 @@
             this.buttonSelesai = new System.Windows.Forms.Button();
             this.labelGender = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.buttonBatal = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -154,6 +155,7 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.panel2.Controls.Add(this.buttonBatal);
             this.panel2.Controls.Add(this.labelGender);
             this.panel2.Controls.Add(this.buttonSelesai);
             this.panel2.Controls.Add(this.label14);
@@ -168,6 +170,16 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(360, 267);
             this.panel2.TabIndex = 37;
+            // 
+            // buttonBatal
+            // 
+            this.buttonBatal.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonBatal.Location = new System.Drawing.Point(22, 211);
+            this.buttonBatal.Name = "buttonBatal";
+            this.buttonBatal.Size = new System.Drawing.Size(100, 35);
+            this.buttonBatal.TabIndex = 38;
+            this.buttonBatal.Text = "Batal";
+            this.buttonBatal.UseVisualStyleBackColor = true;
             // 
             // FormDapatDriver
             // 
@@ -201,5 +213,6 @@
         private System.Windows.Forms.Button buttonSelesai;
         private System.Windows.Forms.Label labelGender;
         private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button buttonBatal;
     }
 }

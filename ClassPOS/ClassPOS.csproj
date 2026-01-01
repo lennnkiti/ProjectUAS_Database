@@ -46,6 +46,7 @@
   <ItemGroup>
     <Compile Include="Driver.cs" />
     <Compile Include="Koneksi.cs" />
+    <Compile Include="Lokasi.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Status.cs" />
     <Compile Include="User.cs" />

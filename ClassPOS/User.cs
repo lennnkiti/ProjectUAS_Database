@@ -42,7 +42,7 @@ namespace ClassPOS
         {
             this.UserID = "";
             this.Nama = "";
-            this.TglLahir = DateTime.MinValue;
+            this.TglLahir = DateTime.Now;
             this.Alamat = "";
             this.Username = "";
             this.Password = "";
@@ -93,7 +93,8 @@ namespace ClassPOS
                 userLogin.LokasiUser = dariHasil.GetValue(9).ToString();
                 Status vStatus = new Status();
                 userLogin.KodeStatus = vStatus;
-                vStatus.NamaStatus = dariHasil.GetValue(10).ToString();
+                vStatus.IdStatus = dariHasil.GetValue(10).ToString();
+                vStatus.NamaStatus = dariHasil.GetValue(11).ToString();
                 return userLogin;   
             }
             else

@@ -41,5 +41,18 @@ namespace ProjectUAS_Database
         {
 
         }
+
+        private void buttonKembali_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void buttonLanjut_Click(object sender, EventArgs e)
+        {
+            FormGassRideCari frm = new FormGassRideCari();
+            frm.Owner = this;
+            frm.ShowDialog();
+            FormGassRideLanjut_Load(this, e);
+        }
     }
 }

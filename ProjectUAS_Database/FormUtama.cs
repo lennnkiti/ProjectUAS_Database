@@ -22,17 +22,39 @@ namespace ProjectUAS_Database
         public User userLogin;
         private void buttonGassKan_Click(object sender, EventArgs e)
         {
-
+            Form form = Application.OpenForms["FormGassKan"];
+            if (form == null)
+            {
+                FormGassKan frmGassKan = new FormGassKan();
+                frmGassKan.MdiParent = this.MdiParent;
+                frmGassKan.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
         }
 
         private void buttonGassSend_Click(object sender, EventArgs e)
         {
-
+            
         }
 
         private void buttonGassRide_Click(object sender, EventArgs e)
         {
-
+            Form form = Application.OpenForms["FormGassRideLanjut"];
+            if (form == null)
+            {
+                FormGassRideLanjut frmGassRide = new FormGassRideLanjut();
+                frmGassRide.MdiParent = this.MdiParent;
+                frmGassRide.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
         }
 
         private void FormUtama_Load(object sender, EventArgs e)
@@ -49,7 +71,34 @@ namespace ProjectUAS_Database
             else
             {
                 this.Show();
+                labelNama.Text = userLogin.Nama + "!";
             }
+        }
+
+        private void buttonGassMon_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormInformasiSaldo"];
+            if (form == null)
+            {
+                FormInformasiSaldo frmGassRide = new FormInformasiSaldo();
+                frmGassRide.MdiParent = this.MdiParent;
+                frmGassRide.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
+        }
+
+        private void buttonTopUp_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labelHi_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

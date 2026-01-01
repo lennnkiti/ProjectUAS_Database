@@ -16,5 +16,25 @@ namespace ProjectUAS_Database
         {
             InitializeComponent();
         }
+
+        private void buttonKembali_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void buttonPesan_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labelJarak_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void FormGassRideCari_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

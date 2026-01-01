@@ -35,11 +35,11 @@ namespace ClassPOS
             //perintah buat nampilin data
             if (kolom == "") //Jika kosong, artinya ambil semua data dari tabel
             {
-                perintah = "SELECT * FROM mydb.tStatus;"; //dalam "" itu dari MySQL work bench, copas dari tabel kategori pas di run, biar tau kalo dia error ga pake MySQL
+                perintah = "SELECT * FROM mydb.tstatus;"; //dalam "" itu dari MySQL work bench, copas dari tabel kategori pas di run, biar tau kalo dia error ga pake MySQL
             }
             else // jika kolom tidak kosong, sesuaikan filternya
             {
-                perintah = $"SELECT * FROM mydb.tStatus where {kolom} like '%{nilai}%'";
+                perintah = $"SELECT * FROM mydb.tstatus where {kolom} like '%{nilai}%'";
             }
 
 
@@ -49,11 +49,11 @@ namespace ClassPOS
             //3. baca hasil dari datareader, pindahkan ke list
             while (dariHasil.Read())
             {
-                string vIdJabatan = dariHasil.GetValue(0).ToString();
+                string vKodeStatus = dariHasil.GetValue(0).ToString();
 
-                string vNamaJabatan = dariHasil.GetValue(1).ToString();
+                string vNamaStatus = dariHasil.GetValue(1).ToString();
 
-                Status tampung = new Status(vIdJabatan, vNamaJabatan);
+                Status tampung = new Status(vKodeStatus, vNamaStatus);
                 //tampung.IdJabatan = dariHasil.GetValue(0).ToString();
                 //tampung.NamaJabatan = dariHasil.GetValue(1).ToString();
                 listHasil.Add(tampung);

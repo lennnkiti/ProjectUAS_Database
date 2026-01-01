@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ClassPOS;
 
 namespace ProjectUAS_Database
 {
@@ -17,7 +18,7 @@ namespace ProjectUAS_Database
             InitializeComponent();
         }
 
-        string kontol;
+        
         private void Form1_Load(object sender, EventArgs e)
         {
 
@@ -49,6 +50,18 @@ namespace ProjectUAS_Database
             string password = textBoxPassword.Text;
 
             FormUtama frmUtama = (FormUtama)this.Owner;
+
+            frmUtama.userLogin = User.BacaLogin(username, password);
+
+            if (frmUtama.userLogin is null)
+            {
+                MessageBox.Show("Username atau Password salah.", "Kesalahan");
+                this.Close();
+            }
+            else
+            {
+                this.Close();
+            }
         }
 
         private void textBoxUserName_Click(object sender, EventArgs e)

@@ -14,7 +14,7 @@ namespace ClassPOS
 
         public Koneksi()
         {
-            string conString = "Server=localhost;Database=myPOS;Uid=root;Pwd=;";
+            string conString = "Server=localhost;Database=mydb;Uid=root;Pwd=;";
             koneksiDB = new MySqlConnection();
             koneksiDB.ConnectionString = conString;
             Connect();

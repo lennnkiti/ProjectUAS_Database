@@ -54,9 +54,10 @@
             // pictureBox1
             // 
             pictureBox1.Image = global::ProjectUAS_Database.Properties.Resources.wallet;
-            pictureBox1.Location = new System.Drawing.Point(28, 25);
+            pictureBox1.Location = new System.Drawing.Point(56, 48);
+            pictureBox1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new System.Drawing.Size(50, 50);
+            pictureBox1.Size = new System.Drawing.Size(100, 96);
             pictureBox1.TabIndex = 14;
             pictureBox1.TabStop = false;
             // 
@@ -64,9 +65,10 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(424, 373);
+            this.label1.Location = new System.Drawing.Point(848, 717);
+            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(82, 21);
+            this.label1.Size = new System.Drawing.Size(164, 45);
             this.label1.TabIndex = 2;
             this.label1.Text = "Gass-Ride";
             // 
@@ -74,9 +76,10 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(592, 373);
+            this.label2.Location = new System.Drawing.Point(1184, 717);
+            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(76, 21);
+            this.label2.Size = new System.Drawing.Size(156, 45);
             this.label2.TabIndex = 3;
             this.label2.Text = "Gass-Kan";
             // 
@@ -84,9 +87,10 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(752, 373);
+            this.label3.Location = new System.Drawing.Point(1504, 717);
+            this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(86, 21);
+            this.label3.Size = new System.Drawing.Size(172, 45);
             this.label3.TabIndex = 5;
             this.label3.Text = "Gass-Send";
             // 
@@ -94,9 +98,10 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(385, 65);
+            this.label4.Location = new System.Drawing.Point(770, 125);
+            this.label4.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(62, 21);
+            this.label4.Size = new System.Drawing.Size(124, 45);
             this.label4.TabIndex = 7;
             this.label4.Text = "Top Up";
             // 
@@ -104,9 +109,10 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(275, 65);
+            this.label5.Location = new System.Drawing.Point(550, 125);
+            this.label5.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(83, 21);
+            this.label5.Size = new System.Drawing.Size(168, 45);
             this.label5.TabIndex = 11;
             this.label5.Text = "Gass-Mon";
             // 
@@ -114,9 +120,10 @@
             // 
             this.labelSaldo.AutoSize = true;
             this.labelSaldo.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelSaldo.Location = new System.Drawing.Point(92, 22);
+            this.labelSaldo.Location = new System.Drawing.Point(184, 42);
+            this.labelSaldo.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.labelSaldo.Name = "labelSaldo";
-            this.labelSaldo.Size = new System.Drawing.Size(107, 25);
+            this.labelSaldo.Size = new System.Drawing.Size(213, 51);
             this.labelSaldo.TabIndex = 12;
             this.labelSaldo.Text = "Rp150.000";
             // 
@@ -125,9 +132,10 @@
             this.labelPoin.AutoSize = true;
             this.labelPoin.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelPoin.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.labelPoin.Location = new System.Drawing.Point(93, 54);
+            this.labelPoin.Location = new System.Drawing.Point(186, 104);
+            this.labelPoin.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.labelPoin.Name = "labelPoin";
-            this.labelPoin.Size = new System.Drawing.Size(76, 21);
+            this.labelPoin.Size = new System.Drawing.Size(156, 45);
             this.labelPoin.TabIndex = 15;
             this.labelPoin.Text = "120 Poins";
             // 
@@ -141,18 +149,20 @@
             this.panel1.Controls.Add(this.buttonGassMon);
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.buttonTopUp);
-            this.panel1.Location = new System.Drawing.Point(401, 140);
+            this.panel1.Location = new System.Drawing.Point(802, 269);
+            this.panel1.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(463, 97);
+            this.panel1.Size = new System.Drawing.Size(926, 187);
             this.panel1.TabIndex = 11;
             // 
             // buttonGassMon
             // 
             this.buttonGassMon.BackColor = System.Drawing.Color.SkyBlue;
             this.buttonGassMon.Image = global::ProjectUAS_Database.Properties.Resources.Gass_Mon;
-            this.buttonGassMon.Location = new System.Drawing.Point(290, 12);
+            this.buttonGassMon.Location = new System.Drawing.Point(580, 23);
+            this.buttonGassMon.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.buttonGassMon.Name = "buttonGassMon";
-            this.buttonGassMon.Size = new System.Drawing.Size(50, 50);
+            this.buttonGassMon.Size = new System.Drawing.Size(100, 96);
             this.buttonGassMon.TabIndex = 10;
             this.buttonGassMon.UseVisualStyleBackColor = false;
             // 
@@ -160,9 +170,10 @@
             // 
             this.buttonTopUp.BackColor = System.Drawing.Color.SkyBlue;
             this.buttonTopUp.Image = global::ProjectUAS_Database.Properties.Resources.plus;
-            this.buttonTopUp.Location = new System.Drawing.Point(390, 12);
+            this.buttonTopUp.Location = new System.Drawing.Point(780, 23);
+            this.buttonTopUp.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.buttonTopUp.Name = "buttonTopUp";
-            this.buttonTopUp.Size = new System.Drawing.Size(50, 50);
+            this.buttonTopUp.Size = new System.Drawing.Size(100, 96);
             this.buttonTopUp.TabIndex = 9;
             this.buttonTopUp.UseVisualStyleBackColor = false;
             // 
@@ -170,9 +181,10 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(3, 5);
+            this.label7.Location = new System.Drawing.Point(6, 10);
+            this.label7.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(31, 21);
+            this.label7.Size = new System.Drawing.Size(62, 45);
             this.label7.TabIndex = 13;
             this.label7.Text = "Hi!";
             // 
@@ -181,18 +193,20 @@
             this.panel2.BackColor = System.Drawing.SystemColors.Window;
             this.panel2.Controls.Add(this.labelNama);
             this.panel2.Controls.Add(this.label7);
-            this.panel2.Location = new System.Drawing.Point(1110, 12);
+            this.panel2.Location = new System.Drawing.Point(2220, 23);
+            this.panel2.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(142, 33);
+            this.panel2.Size = new System.Drawing.Size(284, 63);
             this.panel2.TabIndex = 14;
             // 
             // labelNama
             // 
             this.labelNama.AutoSize = true;
             this.labelNama.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelNama.Location = new System.Drawing.Point(31, 5);
+            this.labelNama.Location = new System.Drawing.Point(62, 10);
+            this.labelNama.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.labelNama.Name = "labelNama";
-            this.labelNama.Size = new System.Drawing.Size(39, 21);
+            this.labelNama.Size = new System.Drawing.Size(80, 45);
             this.labelNama.TabIndex = 14;
             this.labelNama.Text = "Han";
             // 
@@ -200,9 +214,10 @@
             // 
             this.buttonGassSend.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.buttonGassSend.Image = global::ProjectUAS_Database.Properties.Resources.package;
-            this.buttonGassSend.Location = new System.Drawing.Point(745, 270);
+            this.buttonGassSend.Location = new System.Drawing.Point(1490, 519);
+            this.buttonGassSend.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.buttonGassSend.Name = "buttonGassSend";
-            this.buttonGassSend.Size = new System.Drawing.Size(100, 100);
+            this.buttonGassSend.Size = new System.Drawing.Size(200, 192);
             this.buttonGassSend.TabIndex = 4;
             this.buttonGassSend.UseVisualStyleBackColor = false;
             this.buttonGassSend.Click += new System.EventHandler(this.buttonGassSend_Click);
@@ -211,9 +226,10 @@
             // 
             this.buttonGassKan.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.buttonGassKan.Image = global::ProjectUAS_Database.Properties.Resources.cutlery;
-            this.buttonGassKan.Location = new System.Drawing.Point(580, 270);
+            this.buttonGassKan.Location = new System.Drawing.Point(1160, 519);
+            this.buttonGassKan.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.buttonGassKan.Name = "buttonGassKan";
-            this.buttonGassKan.Size = new System.Drawing.Size(100, 100);
+            this.buttonGassKan.Size = new System.Drawing.Size(200, 192);
             this.buttonGassKan.TabIndex = 1;
             this.buttonGassKan.UseVisualStyleBackColor = false;
             this.buttonGassKan.Click += new System.EventHandler(this.buttonGassKan_Click);
@@ -223,18 +239,19 @@
             this.buttonGassRide.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.buttonGassRide.ForeColor = System.Drawing.SystemColors.ControlText;
             this.buttonGassRide.Image = global::ProjectUAS_Database.Properties.Resources.scooter;
-            this.buttonGassRide.Location = new System.Drawing.Point(415, 270);
+            this.buttonGassRide.Location = new System.Drawing.Point(830, 519);
+            this.buttonGassRide.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.buttonGassRide.Name = "buttonGassRide";
-            this.buttonGassRide.Size = new System.Drawing.Size(100, 100);
+            this.buttonGassRide.Size = new System.Drawing.Size(200, 192);
             this.buttonGassRide.TabIndex = 0;
             this.buttonGassRide.UseVisualStyleBackColor = false;
             this.buttonGassRide.Click += new System.EventHandler(this.buttonGassRide_Click);
             // 
-            // MainForm
+            // FormUtama
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1264, 681);
+            this.ClientSize = new System.Drawing.Size(2528, 1310);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.buttonGassSend);
@@ -244,10 +261,12 @@
             this.Controls.Add(this.buttonGassRide);
             this.Controls.Add(this.panel2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.MaximizeBox = false;
-            this.Name = "MainForm";
+            this.Name = "FormUtama";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MainForm";
+            this.Load += new System.EventHandler(this.FormUtama_Load);
             ((System.ComponentModel.ISupportInitialize)(pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

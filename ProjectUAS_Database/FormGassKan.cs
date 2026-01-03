@@ -31,5 +31,10 @@ namespace ProjectUAS_Database
         {
 
         }
+
+        private void buttonTambah_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

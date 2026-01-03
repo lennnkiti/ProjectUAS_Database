@@ -47,8 +47,6 @@ namespace ProjectUAS_Database
             this.Close();
         }
 
-
-
         private void buttonLanjut_Click(object sender, EventArgs e)
         {
             FormGassRideCari frm = new FormGassRideCari();

@@ -33,5 +33,38 @@ namespace ClassPOS
         public double Latitude { get => latitude; set => latitude = value; }
         public double Longitude { get => longitude; set => longitude = value; }
 
+
+        public static List<Lokasi> BacaData(string kolom = "", string nilai = "")
+        {
+            List<Lokasi> listHasil = new List<Lokasi>();
+
+            string perintah = "select b.*, k.nama " +
+                    "from lokasi l inner join kategori k on l.kodekategori=k.kodekategori " +
+                    $"where {kolom} like '%{nilai}%'"; ; 
+
+            
+            MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
+
+            while (drHasil.Read())
+            {   
+                string vidLokasi = drHasil.GetValue(0).ToString();
+                string vnamaLokasi = drHasil.GetValue(1).ToString();
+                double vlatitude = double.Parse(drHasil.GetValue(2).ToString());
+                double vlongitude = double.Parse(drHasil.GetValue(3).ToString());
+                
+
+                Lokasi tampung = new Lokasi(vidLokasi, vnamaLokasi, vlatitude, vlongitude);
+
+                listHasil.Add(tampung);
+            }
+           
+            return listHasil;
+
+        }
+
+        public override string ToString()
+        {
+            return NamaLokasi;
+        }
     }
 }

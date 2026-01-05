@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Remoting.Channels;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -72,6 +73,27 @@ namespace ProjectUAS_Database
         private void textBoxPassword_MouseClick(object sender, MouseEventArgs e)
         {
             
+        }
+
+        private void buttonSignUp_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void labelSignUp_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormSignUp"];
+            if (form == null)
+            {
+                FormSignUp frmSignUp = new FormSignUp();
+                frmSignUp.MdiParent = this.MdiParent;
+                frmSignUp.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
         }
     }
 }

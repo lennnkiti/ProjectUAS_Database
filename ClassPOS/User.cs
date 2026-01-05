@@ -14,27 +14,25 @@ namespace ClassPOS
         private string nama;
         private DateTime tglLahir;
         private string alamat;
-        private string username;
-        private string password;
         private string email;
         private string gender;
         private int noTelp;
-        private string lokasiUser;
+        private string username;
+        private string password;
         private Status kodeStatus;
 
-        public User(string userID, string nama, DateTime tglLahir, string alamat, string username, string password, 
-            string email, string gender, int noTelp, string lokasiUser, Status kodeStatus)
+        public User(string userID, string nama, DateTime tglLahir, string alamat, 
+            string email, string gender, int noTelp, string username, string password, Status kodeStatus)
         {
             this.UserID = userID;
             this.Nama = nama;
             this.TglLahir = tglLahir;
             this.Alamat = alamat;
-            this.Username = username;
-            this.Password = password;
             this.Email = email;
             this.Gender = gender;
             this.NoTelp = noTelp;
-            this.LokasiUser = lokasiUser;
+            this.Username = username;
+            this.Password = password;
             this.KodeStatus = kodeStatus;
         }
 
@@ -44,12 +42,11 @@ namespace ClassPOS
             this.Nama = "";
             this.TglLahir = DateTime.Now;
             this.Alamat = "";
-            this.Username = "";
-            this.Password = "";
             this.Email = "";
             this.Gender = "";
             this.NoTelp = 0;
-            this.LokasiUser = "";
+            this.Username = "";
+            this.Password = "";
             this.KodeStatus = new Status();
         }
 
@@ -57,12 +54,11 @@ namespace ClassPOS
         public string Nama { get => nama; set => nama = value; }
         public DateTime TglLahir { get => tglLahir; set => tglLahir = value; }
         public string Alamat { get => alamat; set => alamat = value; }
-        public string Username { get => username; set => username = value; }
-        public string Password { get => password; set => password = value; }
         public string Email { get => email; set => email = value; }
         public string Gender { get => gender; set => gender = value; }
         public int NoTelp { get => noTelp; set => noTelp = value; }
-        public string LokasiUser { get => lokasiUser; set => lokasiUser = value; }
+        public string Username { get => username; set => username = value; }
+        public string Password { get => password; set => password = value; }
         public Status KodeStatus { get => kodeStatus; set => kodeStatus = value; }
 
         public static User BacaLogin(string username, string password)
@@ -85,16 +81,15 @@ namespace ClassPOS
                 userLogin.Nama = dariHasil.GetValue(1).ToString();
                 userLogin.TglLahir = DateTime.Parse(dariHasil.GetValue(2).ToString());
                 userLogin.Alamat = dariHasil.GetValue(3).ToString();
-                userLogin.Username = dariHasil.GetValue(4).ToString();
-                userLogin.Password = dariHasil.GetValue(5).ToString();
-                userLogin.Email = dariHasil.GetValue(6).ToString();
-                userLogin.Gender = dariHasil.GetValue(7).ToString();
-                userLogin.NoTelp = int.Parse(dariHasil.GetValue(8).ToString());
-                userLogin.LokasiUser = dariHasil.GetValue(9).ToString();
+                userLogin.Email = dariHasil.GetValue(4).ToString();
+                userLogin.Gender = dariHasil.GetValue(5).ToString();
+                userLogin.NoTelp = int.Parse(dariHasil.GetValue(6).ToString());
+                userLogin.Username = dariHasil.GetValue(7).ToString();
+                userLogin.Password = dariHasil.GetValue(8).ToString();
                 Status vStatus = new Status();
                 userLogin.KodeStatus = vStatus;
-                vStatus.IdStatus = dariHasil.GetValue(10).ToString();
-                vStatus.NamaStatus = dariHasil.GetValue(11).ToString();
+                vStatus.IdStatus = dariHasil.GetValue(9).ToString();
+                vStatus.NamaStatus = dariHasil.GetValue(10).ToString();
                 return userLogin;   
             }
             else
@@ -102,5 +97,47 @@ namespace ClassPOS
                 return null;
             }
         }
+        public static void TambahData(User objekTambah)
+        {
+            //string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`, `KodeStatus`) VALUES ('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '01');";
+            //Koneksi.JalankanPerintahDML(perintah);
+
+            // 1. cek email
+            string cekEmail = $"SELECT COUNT(*) FROM tuser WHERE email = '{objekTambah.Email}'";
+            MySqlDataReader drEmail = Koneksi.JalankanPerintahSelect(cekEmail);
+            drEmail.Read();
+            if (Convert.ToInt32(drEmail[0]) > 0)
+                throw new Exception("Email sudah terdaftar.");
+
+            // 2. cek no telp
+            string cekTelp = $"SELECT COUNT(*) FROM tuser WHERE nomortelp = {objekTambah.NoTelp}";
+            MySqlDataReader drTelp = Koneksi.JalankanPerintahSelect(cekTelp);
+            drTelp.Read();
+            if (Convert.ToInt32(drTelp[0]) > 0)
+                throw new Exception("Nomor HP sudah terdaftar.");
+
+            // 3. insert data
+            string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`, `KodeStatus`) VALUES('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '{objekTambah.KodeStatus.IdStatus}');";
+
+            Koneksi.JalankanPerintahDML(perintah);
+        }
+
+        public static string GenerateIdUser()
+        {
+            string idBaru = "01";
+
+            string perintah = "SELECT MAX(IdUser) FROM tuser";
+            MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
+
+            if (drHasil.Read() && drHasil[0] != DBNull.Value)
+            {
+                int lastNumber = int.Parse(drHasil.GetString(0));
+                lastNumber++;
+                idBaru = lastNumber.ToString("D2"); // 0001, 0002, dst
+            }
+
+            return idBaru;  
+        }
+
     }
 }

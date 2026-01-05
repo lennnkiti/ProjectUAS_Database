@@ -22,7 +22,7 @@ namespace ProjectUAS_Database
         
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            this.StartPosition = FormStartPosition.CenterScreen;
         }
 
         private void textBoxUserName_TextChanged(object sender, EventArgs e)

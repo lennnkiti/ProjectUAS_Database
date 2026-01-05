@@ -56,10 +56,10 @@
             // 
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
             this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.panel1.Location = new System.Drawing.Point(24, 9);
-            this.panel1.Margin = new System.Windows.Forms.Padding(6);
+            this.panel1.Location = new System.Drawing.Point(16, 6);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1500, 1313);
+            this.panel1.Size = new System.Drawing.Size(1000, 840);
             this.panel1.TabIndex = 15;
             // 
             // labelHeader
@@ -67,174 +67,183 @@
             this.labelHeader.AutoSize = true;
             this.labelHeader.BackColor = System.Drawing.Color.Transparent;
             this.labelHeader.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelHeader.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.labelHeader.Location = new System.Drawing.Point(1561, 127);
-            this.labelHeader.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelHeader.ForeColor = System.Drawing.Color.Black;
+            this.labelHeader.Location = new System.Drawing.Point(1041, 81);
+            this.labelHeader.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelHeader.Name = "labelHeader";
-            this.labelHeader.Size = new System.Drawing.Size(455, 63);
+            this.labelHeader.Size = new System.Drawing.Size(292, 39);
             this.labelHeader.TabIndex = 14;
             this.labelHeader.Text = "Get Started Now!";
             // 
             // textBoxAlamat
             // 
             this.textBoxAlamat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxAlamat.Location = new System.Drawing.Point(1891, 384);
-            this.textBoxAlamat.Margin = new System.Windows.Forms.Padding(6);
+            this.textBoxAlamat.Location = new System.Drawing.Point(1294, 239);
+            this.textBoxAlamat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxAlamat.Name = "textBoxAlamat";
-            this.textBoxAlamat.Size = new System.Drawing.Size(475, 32);
+            this.textBoxAlamat.Size = new System.Drawing.Size(311, 23);
             this.textBoxAlamat.TabIndex = 12;
             // 
             // labelPassword
             // 
             this.labelPassword.AutoSize = true;
             this.labelPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelPassword.Location = new System.Drawing.Point(1717, 319);
-            this.labelPassword.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelPassword.Location = new System.Drawing.Point(1159, 199);
+            this.labelPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelPassword.Name = "labelPassword";
-            this.labelPassword.Size = new System.Drawing.Size(182, 37);
+            this.labelPassword.Size = new System.Drawing.Size(116, 25);
             this.labelPassword.TabIndex = 11;
             this.labelPassword.Text = "Tgl Lahir : ";
+            this.labelPassword.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // textBoxNama
             // 
             this.textBoxNama.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxNama.Location = new System.Drawing.Point(1891, 255);
-            this.textBoxNama.Margin = new System.Windows.Forms.Padding(6);
+            this.textBoxNama.Location = new System.Drawing.Point(1294, 164);
+            this.textBoxNama.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxNama.Name = "textBoxNama";
-            this.textBoxNama.Size = new System.Drawing.Size(475, 32);
+            this.textBoxNama.Size = new System.Drawing.Size(311, 23);
             this.textBoxNama.TabIndex = 10;
             // 
             // labelUserName
             // 
             this.labelUserName.AutoSize = true;
             this.labelUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelUserName.Location = new System.Drawing.Point(1761, 255);
-            this.labelUserName.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelUserName.Location = new System.Drawing.Point(1188, 164);
+            this.labelUserName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelUserName.Name = "labelUserName";
-            this.labelUserName.Size = new System.Drawing.Size(138, 37);
+            this.labelUserName.Size = new System.Drawing.Size(87, 25);
             this.labelUserName.TabIndex = 9;
             this.labelUserName.Text = "Nama : ";
+            this.labelUserName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(1745, 384);
-            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label1.Location = new System.Drawing.Point(1177, 239);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(154, 37);
+            this.label1.Size = new System.Drawing.Size(98, 25);
             this.label1.TabIndex = 16;
             this.label1.Text = "Alamat : ";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(1772, 442);
-            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label2.Location = new System.Drawing.Point(1191, 276);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(132, 37);
+            this.label2.Size = new System.Drawing.Size(84, 25);
             this.label2.TabIndex = 17;
             this.label2.Text = "Email : ";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(1745, 501);
-            this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label3.Location = new System.Drawing.Point(1173, 315);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(159, 37);
+            this.label3.Size = new System.Drawing.Size(102, 25);
             this.label3.TabIndex = 18;
             this.label3.Text = "Gender : ";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(1747, 556);
-            this.label4.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label4.Location = new System.Drawing.Point(1175, 358);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(157, 37);
+            this.label4.Size = new System.Drawing.Size(99, 25);
             this.label4.TabIndex = 19;
             this.label4.Text = "No. HP : ";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(1702, 605);
-            this.label5.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label5.Location = new System.Drawing.Point(1145, 397);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(202, 37);
+            this.label5.Size = new System.Drawing.Size(129, 25);
             this.label5.TabIndex = 20;
             this.label5.Text = "Username : ";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(1708, 658);
-            this.label6.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label6.Location = new System.Drawing.Point(1149, 439);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(196, 37);
+            this.label6.Size = new System.Drawing.Size(125, 25);
             this.label6.TabIndex = 21;
             this.label6.Text = "Password : ";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(1565, 705);
-            this.label7.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label7.Location = new System.Drawing.Point(1059, 478);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(339, 37);
+            this.label7.Size = new System.Drawing.Size(216, 25);
             this.label7.TabIndex = 22;
             this.label7.Text = "Re-Enter Password : ";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // textBoxEmail
             // 
             this.textBoxEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxEmail.Location = new System.Drawing.Point(1901, 447);
-            this.textBoxEmail.Margin = new System.Windows.Forms.Padding(6);
+            this.textBoxEmail.Location = new System.Drawing.Point(1294, 279);
+            this.textBoxEmail.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxEmail.Name = "textBoxEmail";
-            this.textBoxEmail.Size = new System.Drawing.Size(465, 32);
+            this.textBoxEmail.Size = new System.Drawing.Size(311, 23);
             this.textBoxEmail.TabIndex = 23;
             // 
             // textBoxNomorTelepon
             // 
             this.textBoxNomorTelepon.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxNomorTelepon.Location = new System.Drawing.Point(1901, 556);
-            this.textBoxNomorTelepon.Margin = new System.Windows.Forms.Padding(6);
+            this.textBoxNomorTelepon.Location = new System.Drawing.Point(1294, 358);
+            this.textBoxNomorTelepon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxNomorTelepon.Name = "textBoxNomorTelepon";
-            this.textBoxNomorTelepon.Size = new System.Drawing.Size(465, 32);
+            this.textBoxNomorTelepon.Size = new System.Drawing.Size(311, 23);
             this.textBoxNomorTelepon.TabIndex = 24;
             // 
             // textBoxUsername
             // 
             this.textBoxUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxUsername.Location = new System.Drawing.Point(1901, 610);
-            this.textBoxUsername.Margin = new System.Windows.Forms.Padding(6);
+            this.textBoxUsername.Location = new System.Drawing.Point(1294, 400);
+            this.textBoxUsername.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxUsername.Name = "textBoxUsername";
-            this.textBoxUsername.Size = new System.Drawing.Size(465, 32);
+            this.textBoxUsername.Size = new System.Drawing.Size(311, 23);
             this.textBoxUsername.TabIndex = 25;
             // 
             // textBoxPassword
             // 
             this.textBoxPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxPassword.Location = new System.Drawing.Point(1901, 663);
-            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(6);
+            this.textBoxPassword.Location = new System.Drawing.Point(1294, 442);
+            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxPassword.Name = "textBoxPassword";
-            this.textBoxPassword.Size = new System.Drawing.Size(465, 32);
+            this.textBoxPassword.Size = new System.Drawing.Size(311, 23);
             this.textBoxPassword.TabIndex = 26;
             // 
             // textBoxReEnterPassword
             // 
             this.textBoxReEnterPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxReEnterPassword.Location = new System.Drawing.Point(1901, 710);
-            this.textBoxReEnterPassword.Margin = new System.Windows.Forms.Padding(6);
+            this.textBoxReEnterPassword.Location = new System.Drawing.Point(1294, 481);
+            this.textBoxReEnterPassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.textBoxReEnterPassword.Name = "textBoxReEnterPassword";
-            this.textBoxReEnterPassword.Size = new System.Drawing.Size(465, 32);
+            this.textBoxReEnterPassword.Size = new System.Drawing.Size(311, 23);
             this.textBoxReEnterPassword.TabIndex = 27;
             // 
             // buttonSignUp
@@ -242,20 +251,21 @@
             this.buttonSignUp.BackColor = System.Drawing.Color.LightSkyBlue;
             this.buttonSignUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonSignUp.ForeColor = System.Drawing.SystemColors.HighlightText;
-            this.buttonSignUp.Location = new System.Drawing.Point(1768, 772);
-            this.buttonSignUp.Margin = new System.Windows.Forms.Padding(6);
+            this.buttonSignUp.Location = new System.Drawing.Point(1186, 544);
+            this.buttonSignUp.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonSignUp.Name = "buttonSignUp";
-            this.buttonSignUp.Size = new System.Drawing.Size(598, 69);
+            this.buttonSignUp.Size = new System.Drawing.Size(399, 44);
             this.buttonSignUp.TabIndex = 28;
-            this.buttonSignUp.Text = "LOGIN";
+            this.buttonSignUp.Text = "SIGN UP";
             this.buttonSignUp.UseVisualStyleBackColor = false;
             this.buttonSignUp.Click += new System.EventHandler(this.buttonSignUp_Click);
             // 
             // dateTimePickerTanggalLahir
             // 
-            this.dateTimePickerTanggalLahir.Location = new System.Drawing.Point(1891, 323);
+            this.dateTimePickerTanggalLahir.Location = new System.Drawing.Point(1294, 202);
+            this.dateTimePickerTanggalLahir.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dateTimePickerTanggalLahir.Name = "dateTimePickerTanggalLahir";
-            this.dateTimePickerTanggalLahir.Size = new System.Drawing.Size(475, 31);
+            this.dateTimePickerTanggalLahir.Size = new System.Drawing.Size(311, 22);
             this.dateTimePickerTanggalLahir.TabIndex = 29;
             // 
             // comboBoxGender
@@ -264,16 +274,17 @@
             this.comboBoxGender.Items.AddRange(new object[] {
             "Pria",
             "Wanita"});
-            this.comboBoxGender.Location = new System.Drawing.Point(1901, 504);
+            this.comboBoxGender.Location = new System.Drawing.Point(1294, 317);
+            this.comboBoxGender.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.comboBoxGender.Name = "comboBoxGender";
-            this.comboBoxGender.Size = new System.Drawing.Size(465, 33);
+            this.comboBoxGender.Size = new System.Drawing.Size(311, 24);
             this.comboBoxGender.TabIndex = 30;
             // 
             // FormSignUp
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(2522, 966);
+            this.ClientSize = new System.Drawing.Size(1685, 646);
             this.Controls.Add(this.comboBoxGender);
             this.Controls.Add(this.dateTimePickerTanggalLahir);
             this.Controls.Add(this.buttonSignUp);
@@ -295,7 +306,9 @@
             this.Controls.Add(this.labelPassword);
             this.Controls.Add(this.textBoxNama);
             this.Controls.Add(this.labelUserName);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FormSignUp";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormSignUp";
             this.Load += new System.EventHandler(this.FormSignUp_Load);
             this.ResumeLayout(false);

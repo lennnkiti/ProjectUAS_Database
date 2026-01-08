@@ -43,17 +43,35 @@ namespace ProjectUAS_Database
 
         private void buttonGassRide_Click(object sender, EventArgs e)
         {
-            Form form = Application.OpenForms["FormGassRideLanjut"];
-            if (form == null)
+            if (userLogin.KodeStatus.IdStatus == "01")
             {
-                FormGassRideLanjut frmGassRide = new FormGassRideLanjut(userLogin);
-                frmGassRide.MdiParent = this.MdiParent;
-                frmGassRide.Show();
+                Form form = Application.OpenForms["FormGassRideLanjut"];
+                if (form == null)
+                {
+                    FormGassRideLanjut frmGassRide = new FormGassRideLanjut(userLogin);
+                    frmGassRide.MdiParent = this.MdiParent;
+                    frmGassRide.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
             }
-            else
+            else if (userLogin.KodeStatus.IdStatus == "02")
             {
-                form.Show();
-                form.BringToFront();
+                Form form = Application.OpenForms["FormDriverTerimaPesanan"];
+                if (form == null)
+                {
+                    FormDriverTerimaPesanan frmGassRide = new FormDriverTerimaPesanan(userLogin);
+                    frmGassRide.MdiParent = this.MdiParent;
+                    frmGassRide.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
             }
         }
 

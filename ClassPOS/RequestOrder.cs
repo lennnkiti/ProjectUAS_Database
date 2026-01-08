@@ -122,7 +122,8 @@ namespace ClassPOS
                                        objekTambah.LokasiAwal.IdLokasi + "', '" +
                                        objekTambah.LokasiAkhir.IdLokasi + "', '" +
                                        objekTambah.WaktuOrder.ToString("yyyy-MM-dd HH:mm:ss") + "', '" +
-                                       objekTambah.StatusOrder + "')";
+                                       objekTambah.StatusOrder + "', '" +
+                                       objekTambah.TotalHarga + "')";
 
             // 2. Jalankan perintah melalui class Koneksi
             Koneksi.JalankanPerintahDML(perintah);

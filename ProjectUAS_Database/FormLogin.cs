@@ -62,10 +62,6 @@ namespace ProjectUAS_Database
             else
             {
                 this.Close();
-                MessageBox.Show(
-        "IdStatus = [" + frmUtama.userLogin.KodeStatus.IdStatus + "]",
-        "DEBUG"
-    );
             }
 
         }

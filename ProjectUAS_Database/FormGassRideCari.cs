@@ -25,8 +25,6 @@ namespace ProjectUAS_Database
         {
             this.Close();
         }
-
-        User userLogin;
         private void buttonPesan_Click(object sender, EventArgs e)
         {
             if (radioButtonCash.Checked)
@@ -63,7 +61,7 @@ namespace ProjectUAS_Database
             double jarak = GasRide.HitungJarak(requestOrder.LokasiAwal, requestOrder.LokasiAkhir);
 
             requestOrder.JarakKM = Math.Round(jarak, 2);
-
+            
             // Hitung harga jarak
             double hargaJarak = GasRide.HitungHargaJarak(jarak, DateTime.Now);
 

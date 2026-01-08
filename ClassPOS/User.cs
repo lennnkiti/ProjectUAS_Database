@@ -34,6 +34,7 @@ namespace ClassPOS
             this.Username = username;
             this.Password = password;
             this.KodeStatus = kodeStatus;
+
         }
 
         public User()
@@ -68,7 +69,7 @@ namespace ClassPOS
             string perintah;
 
             //perintah buat nampilin data 
-            perintah = $"select u.*, s.namastatus from tuser u inner join tstatus s on u.kodestatus = s.kodestatus where username = '{username}' and password ='{password}';";
+            perintah = $"select u.*, s.namastatus from tuser u inner join tstatus s on u.kodestatus = s.kodestatus where u.username = '{username}' and u.password ='{password}';";
 
 
             //2. execute perintah
@@ -90,6 +91,7 @@ namespace ClassPOS
                 userLogin.KodeStatus = vStatus;
                 vStatus.IdStatus = dariHasil.GetValue(9).ToString();
                 vStatus.NamaStatus = dariHasil.GetValue(10).ToString();
+                
                 return userLogin;   
             }
             else
@@ -138,6 +140,7 @@ namespace ClassPOS
 
             return idBaru;  
         }
+
 
     }
 }

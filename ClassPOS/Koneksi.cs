@@ -45,6 +45,7 @@ namespace ClassPOS
             //cmd.ExecuteNonQuery()l karena command yang dieksekusi adalah insert.
             cmd.ExecuteNonQuery();
         }
+
         public static MySqlDataReader JalankanPerintahSelect(string perintah)
         {
             Koneksi k = new Koneksi();

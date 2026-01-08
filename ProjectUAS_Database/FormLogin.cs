@@ -53,7 +53,7 @@ namespace ProjectUAS_Database
             FormUtama frmUtama = (FormUtama)this.Owner;
 
             frmUtama.userLogin = User.BacaLogin(username, password);
-
+            
             if (frmUtama.userLogin is null)
             {
                 MessageBox.Show("Username atau Password salah.", "Kesalahan");
@@ -62,7 +62,12 @@ namespace ProjectUAS_Database
             else
             {
                 this.Close();
+                MessageBox.Show(
+        "IdStatus = [" + frmUtama.userLogin.KodeStatus.IdStatus + "]",
+        "DEBUG"
+    );
             }
+
         }
 
         private void textBoxUserName_Click(object sender, EventArgs e)

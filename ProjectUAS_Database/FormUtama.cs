@@ -46,7 +46,7 @@ namespace ProjectUAS_Database
             Form form = Application.OpenForms["FormGassRideLanjut"];
             if (form == null)
             {
-                FormGassRideLanjut frmGassRide = new FormGassRideLanjut();
+                FormGassRideLanjut frmGassRide = new FormGassRideLanjut(userLogin);
                 frmGassRide.MdiParent = this.MdiParent;
                 frmGassRide.Show();
             }

@@ -28,21 +28,22 @@ namespace ClassPOS
             this.Latitude = latitude;
             this.Longitude = longitude;
         }
-        public string IdLokasi { get => IdLokasi; set => IdLokasi = value; }
-        public string NamaLokasi { get => NamaLokasi; set => NamaLokasi = value; }
+
+        public string IdLokasi { get; set ; }
+        public string NamaLokasi { get => namaLokasi; set => namaLokasi = value; }
         public double Latitude { get => latitude; set => latitude = value; }
         public double Longitude { get => longitude; set => longitude = value; }
-
 
         public static List<Lokasi> BacaData(string kolom = "", string nilai = "")
         {
             List<Lokasi> listHasil = new List<Lokasi>();
 
-            string perintah = "select b.*, k.nama " +
-                    "from lokasi l inner join kategori k on l.kodekategori=k.kodekategori " +
-                    $"where {kolom} like '%{nilai}%'"; ; 
+            string perintah = "select * from tlokasi";
+            if (kolom != "" && nilai != "")
+            {
+                perintah += " where " + kolom + " like '%" + nilai + "%'";
+            }
 
-            
             MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
 
             while (drHasil.Read())
@@ -52,7 +53,6 @@ namespace ClassPOS
                 double vlatitude = double.Parse(drHasil.GetValue(2).ToString());
                 double vlongitude = double.Parse(drHasil.GetValue(3).ToString());
                 
-
                 Lokasi tampung = new Lokasi(vidLokasi, vnamaLokasi, vlatitude, vlongitude);
 
                 listHasil.Add(tampung);

@@ -40,7 +40,7 @@
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label12.BackColor = System.Drawing.Color.LightSkyBlue;
             this.label12.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.Location = new System.Drawing.Point(126, 240);
             this.label12.Name = "label12";
@@ -51,7 +51,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label2.BackColor = System.Drawing.Color.LightSkyBlue;
             this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(74, 50);
             this.label2.Name = "label2";
@@ -62,7 +62,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label1.BackColor = System.Drawing.Color.LightSkyBlue;
             this.label1.Font = new System.Drawing.Font("Segoe UI Black", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(139, 18);
             this.label1.Name = "label1";
@@ -96,7 +96,7 @@
             // 
             // buttonGassRide
             // 
-            this.buttonGassRide.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.buttonGassRide.BackColor = System.Drawing.SystemColors.Window;
             this.buttonGassRide.ForeColor = System.Drawing.SystemColors.ControlText;
             this.buttonGassRide.Image = global::ProjectUAS_Database.Properties.Resources.scooter;
             this.buttonGassRide.Location = new System.Drawing.Point(143, 130);
@@ -119,7 +119,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.BackColor = System.Drawing.Color.LightSkyBlue;
             this.ClientSize = new System.Drawing.Size(384, 351);
             this.Controls.Add(this.buttonReport);
             this.Controls.Add(this.buttonGassRide);

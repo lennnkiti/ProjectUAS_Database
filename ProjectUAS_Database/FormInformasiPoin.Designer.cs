@@ -62,7 +62,7 @@
             // labelPoinSebelum
             // 
             this.labelPoinSebelum.AutoSize = true;
-            this.labelPoinSebelum.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelPoinSebelum.BackColor = System.Drawing.Color.LightSkyBlue;
             this.labelPoinSebelum.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelPoinSebelum.Location = new System.Drawing.Point(173, 98);
             this.labelPoinSebelum.Name = "labelPoinSebelum";
@@ -73,7 +73,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label6.BackColor = System.Drawing.Color.LightSkyBlue;
             this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.Location = new System.Drawing.Point(27, 98);
             this.label6.Name = "label6";
@@ -84,7 +84,7 @@
             // label17
             // 
             this.label17.AutoSize = true;
-            this.label17.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label17.BackColor = System.Drawing.Color.LightSkyBlue;
             this.label17.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label17.Location = new System.Drawing.Point(149, 98);
             this.label17.Name = "label17";
@@ -95,7 +95,7 @@
             // labelPoinSesudah
             // 
             this.labelPoinSesudah.AutoSize = true;
-            this.labelPoinSesudah.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelPoinSesudah.BackColor = System.Drawing.Color.LightSkyBlue;
             this.labelPoinSesudah.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelPoinSesudah.Location = new System.Drawing.Point(173, 142);
             this.labelPoinSesudah.Name = "labelPoinSesudah";
@@ -106,7 +106,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label3.BackColor = System.Drawing.Color.LightSkyBlue;
             this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(27, 142);
             this.label3.Name = "label3";
@@ -117,7 +117,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label4.BackColor = System.Drawing.Color.LightSkyBlue;
             this.label4.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(149, 142);
             this.label4.Name = "label4";
@@ -129,7 +129,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.BackColor = System.Drawing.Color.LightSkyBlue;
             this.ClientSize = new System.Drawing.Size(353, 194);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.labelPoinSebelum);

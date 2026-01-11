@@ -13,15 +13,29 @@ namespace ProjectUAS_Database
 {
     public partial class FormDriverTerimaPesanan: Form
     {
-        public FormDriverTerimaPesanan(User driver)
+        public FormDriverTerimaPesanan(User user)
         {
             InitializeComponent();
-            driverLogin = driver;
+            userLogin = user;
         }
-        public User driverLogin;
+        public User userLogin;
         private void FormDriverTerimaPesanan_Load(object sender, EventArgs e)
         {
-            labelDriver.Text = driverLogin.Nama;
+            dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
+            labelDriver.Text = userLogin.Nama;
+            
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void buttonRefresh_Click(object sender, EventArgs e)
+        {
+            dataGridViewPesanan.DataSource = null;
+            dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
+
         }
     }
 }

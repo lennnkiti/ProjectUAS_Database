@@ -30,8 +30,9 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.labelDriver = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.dataGridViewPesanan = new System.Windows.Forms.DataGridView();
+            this.buttonRefresh = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPesanan)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -52,28 +53,40 @@
             this.labelDriver.TabIndex = 1;
             this.labelDriver.Text = "KONTOL";
             // 
-            // dataGridView1
+            // dataGridViewPesanan
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(34, 120);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 82;
-            this.dataGridView1.RowTemplate.Height = 33;
-            this.dataGridView1.Size = new System.Drawing.Size(1083, 396);
-            this.dataGridView1.TabIndex = 2;
+            this.dataGridViewPesanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewPesanan.Location = new System.Drawing.Point(34, 120);
+            this.dataGridViewPesanan.Name = "dataGridViewPesanan";
+            this.dataGridViewPesanan.RowHeadersWidth = 82;
+            this.dataGridViewPesanan.RowTemplate.Height = 33;
+            this.dataGridViewPesanan.Size = new System.Drawing.Size(1083, 396);
+            this.dataGridViewPesanan.TabIndex = 2;
+            this.dataGridViewPesanan.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            // 
+            // buttonRefresh
+            // 
+            this.buttonRefresh.Location = new System.Drawing.Point(34, 605);
+            this.buttonRefresh.Name = "buttonRefresh";
+            this.buttonRefresh.Size = new System.Drawing.Size(180, 61);
+            this.buttonRefresh.TabIndex = 3;
+            this.buttonRefresh.Text = "Refresh";
+            this.buttonRefresh.UseVisualStyleBackColor = true;
+            this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
             // 
             // FormDriverTerimaPesanan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1158, 783);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.buttonRefresh);
+            this.Controls.Add(this.dataGridViewPesanan);
             this.Controls.Add(this.labelDriver);
             this.Controls.Add(this.label1);
             this.Name = "FormDriverTerimaPesanan";
             this.Text = "FormDriverTerimaPesanan";
             this.Load += new System.EventHandler(this.FormDriverTerimaPesanan_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPesanan)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -83,6 +96,7 @@
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label labelDriver;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dataGridViewPesanan;
+        private System.Windows.Forms.Button buttonRefresh;
     }
 }

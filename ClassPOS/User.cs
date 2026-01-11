@@ -89,8 +89,8 @@ namespace ClassPOS
                 userLogin.Password = dariHasil.GetValue(8).ToString();
                 Status vStatus = new Status();
                 userLogin.KodeStatus = vStatus;
-                vStatus.IdStatus = dariHasil.GetValue(9).ToString();
-                vStatus.NamaStatus = dariHasil.GetValue(10).ToString();
+                vStatus.IdStatus = dariHasil.GetValue(11).ToString();
+                vStatus.NamaStatus = dariHasil.GetValue(12).ToString();
                 
                 return userLogin;   
             }
@@ -119,7 +119,7 @@ namespace ClassPOS
                 throw new Exception("Nomor HP sudah terdaftar.");
 
             // 3. insert data
-            string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`, `KodeStatus`) VALUES('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '{objekTambah.KodeStatus.IdStatus}');";
+            string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`, `KodeStatus`) VALUES('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir.ToString("yyyy-MM-dd")}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '{objekTambah.KodeStatus.IdStatus}');";
 
             Koneksi.JalankanPerintahDML(perintah);
         }
@@ -141,6 +141,10 @@ namespace ClassPOS
             return idBaru;  
         }
 
+        public override string ToString()
+        {
+            return Nama;
+        }
 
     }
 }

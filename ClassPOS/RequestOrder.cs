@@ -65,6 +65,27 @@ namespace ClassPOS
         public double TotalHarga { get => totalHarga; set => totalHarga = value; }
         public string MetodeBayar { get => metodeBayar; set => metodeBayar = value; }
 
+        public static void TambahData(RequestOrder objekTambah)
+        {
+            // 1. Susun perintah SQL
+            // Sesuaikan nama kolom dengan tabel trequestorder di database-mu
+            string perintah = $"INSERT INTO trequestorder(IDRequestOrder, IdUser, JenisLayanan, LokasiAwal, LokasiAkhir, WaktuRequest, StatusRequest, JarakKM, TotalHarga) " +
+                         "VALUES ('" + objekTambah.IdRequestOrder + "', '" +
+                                       objekTambah.Pemesan.UserID + "', '" +
+                                       objekTambah.JenisLayanan + "', '" +
+                                       objekTambah.LokasiAwal.IdLokasi + "', '" +
+                                       objekTambah.LokasiAkhir.IdLokasi + "', '" +
+                                       objekTambah.WaktuOrder.ToString("yyyy-MM-dd HH:mm:ss") + "', '" +
+                                       objekTambah.StatusOrder + "', '" +
+                                       objekTambah.JarakKM + "', '" +
+                                       objekTambah.TotalHarga + "')";
+
+            // 2. Jalankan perintah melalui class Koneksi
+            Koneksi.JalankanPerintahDML(perintah);
+
+            // Catatan: Jika kamu menambahkan kolom request khusus (Wanita/Motor Baru) 
+            // di tabel database, jangan lupa masukkan juga ke query di atas.
+        }
         public static string GenerateIdRequestOrder()
         {
             string id = "01";
@@ -111,25 +132,6 @@ namespace ClassPOS
             return total;
         }
 
-        public static void TambahData(RequestOrder objekTambah)
-        {
-            // 1. Susun perintah SQL
-            // Sesuaikan nama kolom dengan tabel trequestorder di database-mu
-            string perintah = $"INSERT INTO trequestorder(IDRequestOrder, IdUser, JenisLayanan, LokasiAwal, LokasiAkhir, WaktuRequest, StatusRequest) " +
-                         "VALUES ('" + objekTambah.IdRequestOrder + "', '" +
-                                       objekTambah.Pemesan.UserID + "', '" +
-                                       objekTambah.JenisLayanan + "', '" +
-                                       objekTambah.LokasiAwal.IdLokasi + "', '" +
-                                       objekTambah.LokasiAkhir.IdLokasi + "', '" +
-                                       objekTambah.WaktuOrder.ToString("yyyy-MM-dd HH:mm:ss") + "', '" +
-                                       objekTambah.StatusOrder + "', '" +
-                                       objekTambah.TotalHarga + "')";
-
-            // 2. Jalankan perintah melalui class Koneksi
-            Koneksi.JalankanPerintahDML(perintah);
-
-            // Catatan: Jika kamu menambahkan kolom request khusus (Wanita/Motor Baru) 
-            // di tabel database, jangan lupa masukkan juga ke query di atas.
-        }
+        
     }
 }

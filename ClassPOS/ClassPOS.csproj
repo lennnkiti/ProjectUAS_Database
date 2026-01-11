@@ -52,6 +52,7 @@
     <Compile Include="NotaGasRide.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RequestOrder.cs" />
+    <Compile Include="RequestOrderView.cs" />
     <Compile Include="Status.cs" />
     <Compile Include="TarifGasRide.cs" />
     <Compile Include="User.cs" />

@@ -47,7 +47,7 @@ namespace ProjectUAS_Database
 
         private void buttonLogin_Click(object sender, EventArgs e)
         {
-            string username = txtUserName.Txt;
+            string username = txtUserName.Text;
             string password = textBoxPassword.Text;
 
             FormUtama frmUtama = (FormUtama)this.Owner;

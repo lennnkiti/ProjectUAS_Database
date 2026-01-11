@@ -37,46 +37,40 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(372, 22);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(743, 43);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(111, 13);
+            this.label1.Size = new System.Drawing.Size(216, 25);
             this.label1.TabIndex = 0;
             this.label1.Text = "SELAMAT DATANG, ";
             // 
             // labelDriver
             // 
             this.labelDriver.AutoSize = true;
-            this.labelDriver.Location = new System.Drawing.Point(477, 22);
-            this.labelDriver.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.labelDriver.Location = new System.Drawing.Point(954, 43);
             this.labelDriver.Name = "labelDriver";
-            this.labelDriver.Size = new System.Drawing.Size(51, 13);
+            this.labelDriver.Size = new System.Drawing.Size(98, 25);
             this.labelDriver.TabIndex = 1;
             this.labelDriver.Text = "KONTOL";
             // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(17, 62);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2);
+            this.dataGridView1.Location = new System.Drawing.Point(34, 120);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 82;
             this.dataGridView1.RowTemplate.Height = 33;
-            this.dataGridView1.Size = new System.Drawing.Size(542, 206);
+            this.dataGridView1.Size = new System.Drawing.Size(1083, 396);
             this.dataGridView1.TabIndex = 2;
             // 
             // FormDriverTerimaPesanan
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(579, 407);
+            this.ClientSize = new System.Drawing.Size(1158, 783);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.labelDriver);
             this.Controls.Add(this.label1);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormDriverTerimaPesanan";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormDriverTerimaPesanan";
             this.Load += new System.EventHandler(this.FormDriverTerimaPesanan_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();

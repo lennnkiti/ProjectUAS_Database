@@ -37,7 +37,7 @@
       <HintPath>..\ClassPOS\obj\Debug\ClassPOS.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data">
-      <HintPath>..\..\..\MySql.Data.dll</HintPath>
+      <HintPath>..\..\160424011_Valentino_DatabaseS3\Class_Database\bin\Debug\MySql.Data.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />

@@ -46,7 +46,7 @@
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.SystemColors.Window;
+            this.label12.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label12.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.Location = new System.Drawing.Point(22, 151);
             this.label12.Name = "label12";
@@ -57,7 +57,7 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.SystemColors.Window;
+            this.label9.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label9.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.Location = new System.Drawing.Point(122, 114);
             this.label9.Name = "label9";
@@ -68,7 +68,7 @@
             // labelRating
             // 
             this.labelRating.AutoSize = true;
-            this.labelRating.BackColor = System.Drawing.SystemColors.Window;
+            this.labelRating.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelRating.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelRating.Location = new System.Drawing.Point(142, 114);
             this.labelRating.Name = "labelRating";
@@ -90,7 +90,7 @@
             // label15
             // 
             this.label15.AutoSize = true;
-            this.label15.BackColor = System.Drawing.SystemColors.Window;
+            this.label15.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label15.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label15.Location = new System.Drawing.Point(122, 151);
             this.label15.Name = "label15";
@@ -101,7 +101,7 @@
             // labelNama
             // 
             this.labelNama.AutoSize = true;
-            this.labelNama.BackColor = System.Drawing.SystemColors.Window;
+            this.labelNama.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelNama.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelNama.Location = new System.Drawing.Point(22, 53);
             this.labelNama.Name = "labelNama";
@@ -112,7 +112,7 @@
             // labelPlatNomor
             // 
             this.labelPlatNomor.AutoSize = true;
-            this.labelPlatNomor.BackColor = System.Drawing.SystemColors.Window;
+            this.labelPlatNomor.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelPlatNomor.Font = new System.Drawing.Font("Segoe UI Black", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelPlatNomor.Location = new System.Drawing.Point(22, 16);
             this.labelPlatNomor.Name = "labelPlatNomor";
@@ -123,7 +123,7 @@
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.BackColor = System.Drawing.SystemColors.Window;
+            this.label14.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label14.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label14.Location = new System.Drawing.Point(22, 114);
             this.label14.Name = "label14";
@@ -133,19 +133,18 @@
             // 
             // buttonSelesai
             // 
-            this.buttonSelesai.BackColor = System.Drawing.Color.LightSkyBlue;
             this.buttonSelesai.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonSelesai.Location = new System.Drawing.Point(238, 211);
             this.buttonSelesai.Name = "buttonSelesai";
             this.buttonSelesai.Size = new System.Drawing.Size(100, 35);
             this.buttonSelesai.TabIndex = 36;
             this.buttonSelesai.Text = "Selesai";
-            this.buttonSelesai.UseVisualStyleBackColor = false;
+            this.buttonSelesai.UseVisualStyleBackColor = true;
             // 
             // labelGender
             // 
             this.labelGender.AutoSize = true;
-            this.labelGender.BackColor = System.Drawing.SystemColors.Window;
+            this.labelGender.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelGender.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelGender.Location = new System.Drawing.Point(142, 151);
             this.labelGender.Name = "labelGender";
@@ -155,7 +154,7 @@
             // 
             // panel2
             // 
-            this.panel2.BackColor = System.Drawing.SystemColors.Window;
+            this.panel2.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.panel2.Controls.Add(this.buttonBatal);
             this.panel2.Controls.Add(this.labelGender);
             this.panel2.Controls.Add(this.buttonSelesai);
@@ -174,20 +173,19 @@
             // 
             // buttonBatal
             // 
-            this.buttonBatal.BackColor = System.Drawing.Color.LightSkyBlue;
             this.buttonBatal.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonBatal.Location = new System.Drawing.Point(22, 211);
             this.buttonBatal.Name = "buttonBatal";
             this.buttonBatal.Size = new System.Drawing.Size(100, 35);
             this.buttonBatal.TabIndex = 38;
             this.buttonBatal.Text = "Batal";
-            this.buttonBatal.UseVisualStyleBackColor = false;
+            this.buttonBatal.UseVisualStyleBackColor = true;
             // 
             // FormDapatDriver
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.LightSkyBlue;
+            this.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.ClientSize = new System.Drawing.Size(384, 291);
             this.Controls.Add(this.panel2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;

@@ -23,12 +23,46 @@ namespace ProjectUAS_Database
         {
             dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
             labelDriver.Text = userLogin.Nama;
-            
+
+            if (dataGridViewPesanan.Columns.Count < 8)
+            {
+                //menambah button edit pada dgv:
+                DataGridViewButtonColumn btnUbah = new DataGridViewButtonColumn();
+                btnUbah.Text = "Terima"; //tulisan di button
+                btnUbah.HeaderText = "Terima Pesanan"; //judul colom
+                btnUbah.UseColumnTextForButtonValue = true; //agar muncul di button
+                btnUbah.Name = "btnTerimaPesanan"; //nama objek button
+                dataGridViewPesanan.Columns.Add(btnUbah); //tambah button ke grid
+            }
+
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.ColumnIndex == dataGridViewPesanan.Columns["btnTerimaPesanan"].Index)
+            {
+                if (dataGridViewPesanan.CurrentRow == null)
+                {
+                    MessageBox.Show("Pilih pesanan dulu");
+                    return;
+                }
 
+                // 🔥 INI SUMBER IDUSER & WAKTUNYA
+                string idRequest =
+                    dataGridViewPesanan.CurrentRow.Cells["IdRequestOrder"].Value.ToString();
+
+                try
+                {
+                    RequestOrderView.TerimaPesanan(idRequest, userLogin.UserID);
+
+                    MessageBox.Show("Pesanan berhasil diterima");
+                    dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
         }
 
         private void buttonRefresh_Click(object sender, EventArgs e)

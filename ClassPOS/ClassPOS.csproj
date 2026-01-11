@@ -45,7 +45,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Driver.cs" />
-    <Compile Include="GasRide.cs" />
     <Compile Include="GassMon.cs" />
     <Compile Include="Koneksi.cs" />
     <Compile Include="Lokasi.cs" />

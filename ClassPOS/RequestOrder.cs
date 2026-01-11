@@ -20,14 +20,11 @@ namespace ClassPOS
         private DateTime waktuOrder;
         private string statusOrder;
 
-        // Tambahkan ini di dalam class RequestOrder
-        private bool isRequestWanita; // Khusus Gass-ride [cite: 8]
-        private bool isRequestMotorBaru; // Khusus Gass-ride [cite: 9]
-
         private double jarakKM;
         private double totalHarga;
 
-        private string metodeBayar;
+        private bool isRequestWanita;
+        private bool isRequestMotorBaru;
 
         // Jangan lupa buat Property-nya (Getter/Setter)
         public RequestOrder()
@@ -59,11 +56,10 @@ namespace ClassPOS
         public Lokasi LokasiAkhir { get => lokasiAkhir; set => lokasiAkhir = value; }
         public DateTime WaktuOrder { get => waktuOrder; set => waktuOrder = value; }
         public string StatusOrder { get => statusOrder; set => statusOrder = value; }
-        public bool IsRequestWanita { get => isRequestWanita; set => isRequestWanita = value; }
-        public bool IsRequestMotorBaru { get => isRequestMotorBaru; set => isRequestMotorBaru = value; }
         public double JarakKM { get => jarakKM; set => jarakKM = value; }
         public double TotalHarga { get => totalHarga; set => totalHarga = value; }
-        public string MetodeBayar { get => metodeBayar; set => metodeBayar = value; }
+        public bool IsRequestWanita { get => isRequestWanita; set => isRequestWanita = value; }
+        public bool IsRequestMotorBaru { get => isRequestMotorBaru; set => isRequestMotorBaru = value; }
 
         public static void TambahData(RequestOrder objekTambah)
         {
@@ -86,6 +82,7 @@ namespace ClassPOS
             // Catatan: Jika kamu menambahkan kolom request khusus (Wanita/Motor Baru) 
             // di tabel database, jangan lupa masukkan juga ke query di atas.
         }
+
         public static string GenerateIdRequestOrder()
         {
             string id = "01";
@@ -110,28 +107,31 @@ namespace ClassPOS
             double dY = LokasiAkhir.Latitude - LokasiAwal.Latitude;
             return Math.Sqrt(Math.Pow(dX, 2) + Math.Pow(dY, 2));
         }
-
-        public double HitungOngkosGasRide()
+        public static double HitungJarak(Lokasi a, Lokasi b)
         {
-            double jarak = HitungJarak();
-            double hargaPerKm = 1000;
-            int jam = WaktuOrder.Hour;
+            double R = 6371;
+            double dLat = (b.Latitude - a.Latitude) * Math.PI / 180;
+            double dLon = (b.Longitude - a.Longitude) * Math.PI / 180;
 
-            // Cek Jam Sibuk (06-08 atau 16-18)
-            if ((jam >= 6 && jam <= 8) || (jam >= 16 && jam <= 18))
-            {
-                hargaPerKm = 2000;
-            }
+            double lat1 = a.Latitude * Math.PI / 180;
+            double lat2 = b.Latitude * Math.PI / 180;
 
-            double total = jarak * hargaPerKm;
+            double h = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
+                       Math.Cos(lat1) * Math.Cos(lat2) *
+                       Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
 
-            // Tambah biaya request khusus
-            if (IsRequestWanita) total += 1500;
-            if (IsRequestMotorBaru) total += 5000;
-
-            return total;
+            double c = 2 * Math.Asin(Math.Sqrt(h));
+            return R * c;
         }
 
-        
+        public static double HitungHargaJarak(double jarak, DateTime waktu)
+        {
+            int jam = waktu.Hour;
+
+            if ((jam >= 6 && jam <= 8) || (jam >= 16 && jam <= 18))
+                return jarak * 2000;
+            else
+                return jarak * 1000;
+        }
     }
 }

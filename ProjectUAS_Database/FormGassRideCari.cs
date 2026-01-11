@@ -27,10 +27,7 @@ namespace ProjectUAS_Database
         }
         private void buttonPesan_Click(object sender, EventArgs e)
         {
-            if (radioButtonCash.Checked)
-                requestOrder.MetodeBayar = "Cash";
-            else
-                requestOrder.MetodeBayar = "Gasmon";
+           
 
             // CEK SALDO / POIN
             //if (requestOrder.MetodeBayar == "Gasmon")
@@ -58,12 +55,12 @@ namespace ProjectUAS_Database
 
         private void FormGassRideCari_Load(object sender, EventArgs e)
         {
-            double jarak = GasRide.HitungJarak(requestOrder.LokasiAwal, requestOrder.LokasiAkhir);
+            double jarak = RequestOrder.HitungJarak(requestOrder.LokasiAwal, requestOrder.LokasiAkhir);
 
             requestOrder.JarakKM = Math.Round(jarak, 2);
             
             // Hitung harga jarak
-            double hargaJarak = GasRide.HitungHargaJarak(jarak, DateTime.Now);
+            double hargaJarak = RequestOrder.HitungHargaJarak(jarak, DateTime.Now);
 
             // Tambahan
             double tambahan = 0;

@@ -13,6 +13,7 @@ namespace ClassPOS
         private string idRequestOrder;
         private User pemesan;
         private string jenisLayanan;
+        private Driver driver;
 
         private Lokasi lokasiAwal;
         private Lokasi lokasiAkhir;
@@ -60,6 +61,7 @@ namespace ClassPOS
         public double TotalHarga { get => totalHarga; set => totalHarga = value; }
         public bool IsRequestWanita { get => isRequestWanita; set => isRequestWanita = value; }
         public bool IsRequestMotorBaru { get => isRequestMotorBaru; set => isRequestMotorBaru = value; }
+        public Driver Driver { get => driver; set => driver = value; }
 
         public static void TambahData(RequestOrder objekTambah)
         {

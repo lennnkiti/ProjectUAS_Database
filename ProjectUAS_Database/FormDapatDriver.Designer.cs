@@ -28,191 +28,397 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label12 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.labelRating = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.labelNama = new System.Windows.Forms.Label();
-            this.labelPlatNomor = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
             this.buttonSelesai = new System.Windows.Forms.Button();
-            this.labelGender = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.buttonBatal = new System.Windows.Forms.Button();
-            this.panel2.SuspendLayout();
+            this.buttonCancel = new System.Windows.Forms.Button();
+            this.panelDriver = new System.Windows.Forms.Panel();
+            this.labelGenderDriver = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.labelPlatNomor = new System.Windows.Forms.Label();
+            this.labelNamaDriver = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.labelRatingDriver = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.panelUser = new System.Windows.Forms.Panel();
+            this.labelLokasiAkhir = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.labelWaktuRequest = new System.Windows.Forms.Label();
+            this.labelJarakKM = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.label21 = new System.Windows.Forms.Label();
+            this.labelLokasiAwal = new System.Windows.Forms.Label();
+            this.label23 = new System.Windows.Forms.Label();
+            this.label24 = new System.Windows.Forms.Label();
+            this.labelTotalBayar = new System.Windows.Forms.Label();
+            this.labelStatusOrder = new System.Windows.Forms.Label();
+            this.buttonReport = new System.Windows.Forms.Button();
+            this.panelDriver.SuspendLayout();
+            this.panelUser.SuspendLayout();
             this.SuspendLayout();
             // 
-            // label12
+            // buttonSelesai
             // 
-            this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label12.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(22, 151);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(64, 21);
-            this.label12.TabIndex = 32;
-            this.label12.Text = "Gender";
+            this.buttonSelesai.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonSelesai.Location = new System.Drawing.Point(1207, 559);
+            this.buttonSelesai.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.buttonSelesai.Name = "buttonSelesai";
+            this.buttonSelesai.Size = new System.Drawing.Size(200, 67);
+            this.buttonSelesai.TabIndex = 36;
+            this.buttonSelesai.Text = "Selesai";
+            this.buttonSelesai.UseVisualStyleBackColor = true;
             // 
-            // label9
+            // buttonCancel
             // 
-            this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label9.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(122, 114);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(14, 21);
-            this.label9.TabIndex = 29;
-            this.label9.Text = ":";
+            this.buttonCancel.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonCancel.Location = new System.Drawing.Point(712, 559);
+            this.buttonCancel.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.buttonCancel.Name = "buttonCancel";
+            this.buttonCancel.Size = new System.Drawing.Size(200, 67);
+            this.buttonCancel.TabIndex = 38;
+            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.UseVisualStyleBackColor = true;
             // 
-            // labelRating
+            // panelDriver
             // 
-            this.labelRating.AutoSize = true;
-            this.labelRating.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.labelRating.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelRating.Location = new System.Drawing.Point(142, 114);
-            this.labelRating.Name = "labelRating";
-            this.labelRating.Size = new System.Drawing.Size(32, 21);
-            this.labelRating.TabIndex = 26;
-            this.labelRating.Text = "2.5";
+            this.panelDriver.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.panelDriver.Controls.Add(this.labelGenderDriver);
+            this.panelDriver.Controls.Add(this.label2);
+            this.panelDriver.Controls.Add(this.labelPlatNomor);
+            this.panelDriver.Controls.Add(this.labelNamaDriver);
+            this.panelDriver.Controls.Add(this.label5);
+            this.panelDriver.Controls.Add(this.label6);
+            this.panelDriver.Controls.Add(this.labelRatingDriver);
+            this.panelDriver.Controls.Add(this.label8);
+            this.panelDriver.Controls.Add(this.label10);
+            this.panelDriver.Location = new System.Drawing.Point(807, 23);
+            this.panelDriver.Margin = new System.Windows.Forms.Padding(6);
+            this.panelDriver.Name = "panelDriver";
+            this.panelDriver.Size = new System.Drawing.Size(556, 402);
+            this.panelDriver.TabIndex = 38;
             // 
-            // label11
+            // labelGenderDriver
             // 
-            this.label11.AutoSize = true;
-            this.label11.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(122, 25);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(14, 21);
-            this.label11.TabIndex = 31;
-            this.label11.Text = ":";
+            this.labelGenderDriver.AutoSize = true;
+            this.labelGenderDriver.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelGenderDriver.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelGenderDriver.Location = new System.Drawing.Point(284, 259);
+            this.labelGenderDriver.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelGenderDriver.Name = "labelGenderDriver";
+            this.labelGenderDriver.Size = new System.Drawing.Size(149, 45);
+            this.labelGenderDriver.TabIndex = 37;
+            this.labelGenderDriver.Text = "Laki-Laki";
             // 
-            // label15
+            // label2
             // 
-            this.label15.AutoSize = true;
-            this.label15.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label15.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(122, 151);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(14, 21);
-            this.label15.TabIndex = 32;
-            this.label15.Text = ":";
-            // 
-            // labelNama
-            // 
-            this.labelNama.AutoSize = true;
-            this.labelNama.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.labelNama.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelNama.Location = new System.Drawing.Point(22, 53);
-            this.labelNama.Name = "labelNama";
-            this.labelNama.Size = new System.Drawing.Size(115, 25);
-            this.labelNama.TabIndex = 23;
-            this.labelNama.Text = "Keris Albird";
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(47, 190);
+            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(115, 45);
+            this.label2.TabIndex = 33;
+            this.label2.Text = "Rating";
             // 
             // labelPlatNomor
             // 
             this.labelPlatNomor.AutoSize = true;
             this.labelPlatNomor.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelPlatNomor.Font = new System.Drawing.Font("Segoe UI Black", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelPlatNomor.Location = new System.Drawing.Point(22, 16);
+            this.labelPlatNomor.Location = new System.Drawing.Point(44, 31);
+            this.labelPlatNomor.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.labelPlatNomor.Name = "labelPlatNomor";
-            this.labelPlatNomor.Size = new System.Drawing.Size(123, 32);
+            this.labelPlatNomor.Size = new System.Drawing.Size(247, 65);
             this.labelPlatNomor.TabIndex = 22;
             this.labelPlatNomor.Text = "L 1437 IN";
             // 
-            // label14
+            // labelNamaDriver
             // 
-            this.label14.AutoSize = true;
-            this.label14.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label14.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(22, 114);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(57, 21);
-            this.label14.TabIndex = 33;
-            this.label14.Text = "Rating";
+            this.labelNamaDriver.AutoSize = true;
+            this.labelNamaDriver.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelNamaDriver.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelNamaDriver.Location = new System.Drawing.Point(44, 102);
+            this.labelNamaDriver.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelNamaDriver.Name = "labelNamaDriver";
+            this.labelNamaDriver.Size = new System.Drawing.Size(233, 51);
+            this.labelNamaDriver.TabIndex = 23;
+            this.labelNamaDriver.Text = "Keris Albird";
             // 
-            // buttonSelesai
+            // label5
             // 
-            this.buttonSelesai.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonSelesai.Location = new System.Drawing.Point(238, 211);
-            this.buttonSelesai.Name = "buttonSelesai";
-            this.buttonSelesai.Size = new System.Drawing.Size(100, 35);
-            this.buttonSelesai.TabIndex = 36;
-            this.buttonSelesai.Text = "Selesai";
-            this.buttonSelesai.UseVisualStyleBackColor = true;
+            this.label5.AutoSize = true;
+            this.label5.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(216, 259);
+            this.label5.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(28, 45);
+            this.label5.TabIndex = 32;
+            this.label5.Text = ":";
             // 
-            // labelGender
+            // label6
             // 
-            this.labelGender.AutoSize = true;
-            this.labelGender.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.labelGender.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelGender.Location = new System.Drawing.Point(142, 151);
-            this.labelGender.Name = "labelGender";
-            this.labelGender.Size = new System.Drawing.Size(72, 21);
-            this.labelGender.TabIndex = 37;
-            this.labelGender.Text = "Laki-Laki";
+            this.label6.AutoSize = true;
+            this.label6.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(244, 48);
+            this.label6.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(28, 45);
+            this.label6.TabIndex = 31;
+            this.label6.Text = ":";
             // 
-            // panel2
+            // labelRatingDriver
             // 
-            this.panel2.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.panel2.Controls.Add(this.buttonBatal);
-            this.panel2.Controls.Add(this.labelGender);
-            this.panel2.Controls.Add(this.buttonSelesai);
-            this.panel2.Controls.Add(this.label14);
-            this.panel2.Controls.Add(this.labelPlatNomor);
-            this.panel2.Controls.Add(this.labelNama);
-            this.panel2.Controls.Add(this.label15);
-            this.panel2.Controls.Add(this.label11);
-            this.panel2.Controls.Add(this.labelRating);
-            this.panel2.Controls.Add(this.label9);
-            this.panel2.Controls.Add(this.label12);
-            this.panel2.Location = new System.Drawing.Point(12, 12);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(360, 267);
-            this.panel2.TabIndex = 37;
+            this.labelRatingDriver.AutoSize = true;
+            this.labelRatingDriver.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelRatingDriver.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelRatingDriver.Location = new System.Drawing.Point(284, 190);
+            this.labelRatingDriver.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelRatingDriver.Name = "labelRatingDriver";
+            this.labelRatingDriver.Size = new System.Drawing.Size(64, 45);
+            this.labelRatingDriver.TabIndex = 26;
+            this.labelRatingDriver.Text = "2.5";
             // 
-            // buttonBatal
+            // label8
             // 
-            this.buttonBatal.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonBatal.Location = new System.Drawing.Point(22, 211);
-            this.buttonBatal.Name = "buttonBatal";
-            this.buttonBatal.Size = new System.Drawing.Size(100, 35);
-            this.buttonBatal.TabIndex = 38;
-            this.buttonBatal.Text = "Batal";
-            this.buttonBatal.UseVisualStyleBackColor = true;
+            this.label8.AutoSize = true;
+            this.label8.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label8.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(216, 190);
+            this.label8.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(28, 45);
+            this.label8.TabIndex = 29;
+            this.label8.Text = ":";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label10.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Location = new System.Drawing.Point(45, 259);
+            this.label10.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(126, 45);
+            this.label10.TabIndex = 32;
+            this.label10.Text = "Gender";
+            // 
+            // panelUser
+            // 
+            this.panelUser.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.panelUser.Controls.Add(this.labelStatusOrder);
+            this.panelUser.Controls.Add(this.labelTotalBayar);
+            this.panelUser.Controls.Add(this.labelLokasiAkhir);
+            this.panelUser.Controls.Add(this.label17);
+            this.panelUser.Controls.Add(this.labelWaktuRequest);
+            this.panelUser.Controls.Add(this.labelJarakKM);
+            this.panelUser.Controls.Add(this.label20);
+            this.panelUser.Controls.Add(this.label21);
+            this.panelUser.Controls.Add(this.labelLokasiAwal);
+            this.panelUser.Controls.Add(this.label23);
+            this.panelUser.Controls.Add(this.label24);
+            this.panelUser.Location = new System.Drawing.Point(62, 23);
+            this.panelUser.Margin = new System.Windows.Forms.Padding(6);
+            this.panelUser.Name = "panelUser";
+            this.panelUser.Size = new System.Drawing.Size(564, 773);
+            this.panelUser.TabIndex = 39;
+            // 
+            // labelLokasiAkhir
+            // 
+            this.labelLokasiAkhir.AutoSize = true;
+            this.labelLokasiAkhir.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelLokasiAkhir.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelLokasiAkhir.Location = new System.Drawing.Point(297, 117);
+            this.labelLokasiAkhir.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelLokasiAkhir.Name = "labelLokasiAkhir";
+            this.labelLokasiAkhir.Size = new System.Drawing.Size(188, 45);
+            this.labelLokasiAkhir.TabIndex = 37;
+            this.labelLokasiAkhir.Text = "LokasiAkhir";
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label17.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.Location = new System.Drawing.Point(43, 51);
+            this.label17.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(115, 45);
+            this.label17.TabIndex = 33;
+            this.label17.Text = "Rating";
+            // 
+            // labelWaktuRequest
+            // 
+            this.labelWaktuRequest.AutoSize = true;
+            this.labelWaktuRequest.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelWaktuRequest.Font = new System.Drawing.Font("Segoe UI Black", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelWaktuRequest.Location = new System.Drawing.Point(40, 294);
+            this.labelWaktuRequest.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelWaktuRequest.Name = "labelWaktuRequest";
+            this.labelWaktuRequest.Size = new System.Drawing.Size(388, 65);
+            this.labelWaktuRequest.TabIndex = 22;
+            this.labelWaktuRequest.Text = "Waktu Request";
+            // 
+            // labelJarakKM
+            // 
+            this.labelJarakKM.AutoSize = true;
+            this.labelJarakKM.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelJarakKM.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelJarakKM.Location = new System.Drawing.Point(39, 220);
+            this.labelJarakKM.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelJarakKM.Name = "labelJarakKM";
+            this.labelJarakKM.Size = new System.Drawing.Size(115, 51);
+            this.labelJarakKM.TabIndex = 23;
+            this.labelJarakKM.Text = "Jarak";
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label20.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label20.Location = new System.Drawing.Point(313, 190);
+            this.label20.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(28, 45);
+            this.label20.TabIndex = 32;
+            this.label20.Text = ":";
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label21.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label21.Location = new System.Drawing.Point(244, 48);
+            this.label21.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(28, 45);
+            this.label21.TabIndex = 31;
+            this.label21.Text = ":";
+            // 
+            // labelLokasiAwal
+            // 
+            this.labelLokasiAwal.AutoSize = true;
+            this.labelLokasiAwal.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelLokasiAwal.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelLokasiAwal.Location = new System.Drawing.Point(297, 51);
+            this.labelLokasiAwal.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelLokasiAwal.Name = "labelLokasiAwal";
+            this.labelLokasiAwal.Size = new System.Drawing.Size(181, 45);
+            this.labelLokasiAwal.TabIndex = 26;
+            this.labelLokasiAwal.Text = "LokasiAwal";
+            // 
+            // label23
+            // 
+            this.label23.AutoSize = true;
+            this.label23.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label23.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label23.Location = new System.Drawing.Point(244, 117);
+            this.label23.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(28, 45);
+            this.label23.TabIndex = 29;
+            this.label23.Text = ":";
+            // 
+            // label24
+            // 
+            this.label24.AutoSize = true;
+            this.label24.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.label24.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label24.Location = new System.Drawing.Point(43, 117);
+            this.label24.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(126, 45);
+            this.label24.TabIndex = 32;
+            this.label24.Text = "Gender";
+            // 
+            // labelTotalBayar
+            // 
+            this.labelTotalBayar.AutoSize = true;
+            this.labelTotalBayar.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelTotalBayar.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTotalBayar.Location = new System.Drawing.Point(39, 389);
+            this.labelTotalBayar.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelTotalBayar.Name = "labelTotalBayar";
+            this.labelTotalBayar.Size = new System.Drawing.Size(265, 51);
+            this.labelTotalBayar.TabIndex = 38;
+            this.labelTotalBayar.Text = "TOTAL BAYAR";
+            // 
+            // labelStatusOrder
+            // 
+            this.labelStatusOrder.AutoSize = true;
+            this.labelStatusOrder.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelStatusOrder.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelStatusOrder.Location = new System.Drawing.Point(43, 462);
+            this.labelStatusOrder.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.labelStatusOrder.Name = "labelStatusOrder";
+            this.labelStatusOrder.Size = new System.Drawing.Size(203, 45);
+            this.labelStatusOrder.TabIndex = 39;
+            this.labelStatusOrder.Text = "Status Order";
+            // 
+            // buttonReport
+            // 
+            this.buttonReport.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonReport.Location = new System.Drawing.Point(955, 559);
+            this.buttonReport.Margin = new System.Windows.Forms.Padding(6);
+            this.buttonReport.Name = "buttonReport";
+            this.buttonReport.Size = new System.Drawing.Size(200, 67);
+            this.buttonReport.TabIndex = 40;
+            this.buttonReport.Text = "Report";
+            this.buttonReport.UseVisualStyleBackColor = true;
             // 
             // FormDapatDriver
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.ClientSize = new System.Drawing.Size(384, 291);
-            this.Controls.Add(this.panel2);
+            this.ClientSize = new System.Drawing.Size(1457, 839);
+            this.Controls.Add(this.buttonReport);
+            this.Controls.Add(this.panelUser);
+            this.Controls.Add(this.panelDriver);
+            this.Controls.Add(this.buttonCancel);
+            this.Controls.Add(this.buttonSelesai);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.MaximizeBox = false;
             this.Name = "FormDapatDriver";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormDapatDriver";
             this.Load += new System.EventHandler(this.FormDapatDriver_Load);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.panelDriver.ResumeLayout(false);
+            this.panelDriver.PerformLayout();
+            this.panelUser.ResumeLayout(false);
+            this.panelUser.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label labelRating;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.Label labelNama;
-        private System.Windows.Forms.Label labelPlatNomor;
-        private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Button buttonSelesai;
-        private System.Windows.Forms.Label labelGender;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Button buttonBatal;
+        private System.Windows.Forms.Button buttonCancel;
+        private System.Windows.Forms.Panel panelDriver;
+        private System.Windows.Forms.Label labelGenderDriver;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label labelPlatNomor;
+        private System.Windows.Forms.Label labelNamaDriver;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label labelRatingDriver;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Panel panelUser;
+        private System.Windows.Forms.Label labelLokasiAkhir;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label labelWaktuRequest;
+        private System.Windows.Forms.Label labelJarakKM;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Label labelLokasiAwal;
+        private System.Windows.Forms.Label label23;
+        private System.Windows.Forms.Label label24;
+        private System.Windows.Forms.Label labelTotalBayar;
+        private System.Windows.Forms.Label labelStatusOrder;
+        private System.Windows.Forms.Button buttonReport;
     }
 }

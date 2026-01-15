@@ -12,14 +12,16 @@ namespace ClassPOS
         private string kodeDriver;
         private string statusDriver;
         private double ratingDriver;
-        private User userDriver;
+        private string platNomorDriver;
+        private string jenisKelaminDriver;
+        private User namaDriver;
 
         public Driver()
         {
             this.KodeDriver = "";
             this.StatusDriver = "";
             this.RatingDriver = 0;
-            this.UserDriver = new User();
+            this.NamaDriver = new User();
         }
 
         public Driver(string kodeDriver, string statusDriver, double ratingDriver, User user)
@@ -27,13 +29,15 @@ namespace ClassPOS
             this.KodeDriver = kodeDriver;
             this.StatusDriver = statusDriver;
             this.RatingDriver = ratingDriver;
-            this.UserDriver = user;
+            this.NamaDriver = user;
         }
 
         public string KodeDriver { get => kodeDriver; set => kodeDriver = value; }
         public string StatusDriver { get => statusDriver; set => statusDriver = value; }
         public double RatingDriver { get => ratingDriver; set => ratingDriver = value; }
-        public User UserDriver { get => userDriver; set => userDriver = value; }
+        public User NamaDriver { get => namaDriver; set => namaDriver = value; }
+        public string PlatNomorDriver { get => platNomorDriver; set => platNomorDriver = value; }
+        public string JenisKelaminDriver { get => jenisKelaminDriver; set => jenisKelaminDriver = value; }
 
         public static Driver AmbilDriver()
         {
@@ -60,7 +64,7 @@ namespace ClassPOS
                 userDriver.UserID = drHasil["IdUser"].ToString();
                 userDriver.Nama = drHasil["Nama"].ToString();
 
-                driver.UserDriver = userDriver;
+                driver.NamaDriver = userDriver;
             }
 
             return driver; // null = tidak ada driver

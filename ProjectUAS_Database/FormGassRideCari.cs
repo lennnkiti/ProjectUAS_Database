@@ -46,6 +46,9 @@ namespace ProjectUAS_Database
             MessageBox.Show("Menunggu driver menerima pesanan");
             this.Close();
 
+            FormDapatDriver frm = new FormDapatDriver(); //requestorder
+            frm.ShowDialog();
+            this.Hide();
         }
 
         private void labelJarak_Click(object sender, EventArgs e)

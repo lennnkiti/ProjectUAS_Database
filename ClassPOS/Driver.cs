@@ -12,16 +12,14 @@ namespace ClassPOS
         private string kodeDriver;
         private string statusDriver;
         private double ratingDriver;
-        private string platNomorDriver;
-        private string jenisKelaminDriver;
-        private User namaDriver;
+        private User userDriver;
 
         public Driver()
         {
             this.KodeDriver = "";
             this.StatusDriver = "";
             this.RatingDriver = 0;
-            this.NamaDriver = new User();
+            this.UserDriver = new User();
         }
 
         public Driver(string kodeDriver, string statusDriver, double ratingDriver, User user)
@@ -29,15 +27,13 @@ namespace ClassPOS
             this.KodeDriver = kodeDriver;
             this.StatusDriver = statusDriver;
             this.RatingDriver = ratingDriver;
-            this.NamaDriver = user;
+            this.UserDriver = user;
         }
 
         public string KodeDriver { get => kodeDriver; set => kodeDriver = value; }
         public string StatusDriver { get => statusDriver; set => statusDriver = value; }
         public double RatingDriver { get => ratingDriver; set => ratingDriver = value; }
-        public User NamaDriver { get => namaDriver; set => namaDriver = value; }
-        public string PlatNomorDriver { get => platNomorDriver; set => platNomorDriver = value; }
-        public string JenisKelaminDriver { get => jenisKelaminDriver; set => jenisKelaminDriver = value; }
+        public User UserDriver { get => userDriver; set => userDriver = value; }
 
         public static Driver AmbilDriver()
         {
@@ -64,10 +60,23 @@ namespace ClassPOS
                 userDriver.UserID = drHasil["IdUser"].ToString();
                 userDriver.Nama = drHasil["Nama"].ToString();
 
-                driver.NamaDriver = userDriver;
+                driver.UserDriver = userDriver;
             }
 
             return driver; // null = tidak ada driver
+        }
+        public static string AmbilIdKendaraan(string idUserDriver)
+        {
+            string sql =
+                "SELECT IdKendaraan FROM tkendaraan" +
+                "WHERE IdUser = '" + idUserDriver + "'";
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            if (dr.Read())
+                return dr.GetValue(0).ToString();
+            else
+                return null;
         }
 
     }

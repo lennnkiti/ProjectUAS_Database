@@ -13,29 +13,45 @@ namespace ProjectUAS_Database
 {
     public partial class FormDapatDriver: Form
     {
-        private RequestOrder orderAktif;
-        public FormDapatDriver(RequestOrder order)
+        User userLogin;
+        RequestOrder request;
+        public FormDapatDriver(User user)
         {
             InitializeComponent();
-            orderAktif = order;
+            userLogin = user;
         }
 
         private void FormDapatDriver_Load(object sender, EventArgs e)
         {
-            // === PANEL KIRI (ORDER) ===
-            labelLokasiAwal.Text = orderAktif.LokasiAwal.NamaLokasi;
-            labelLokasiAkhir.Text = orderAktif.LokasiAkhir.NamaLokasi;
-            labelJarakKM.Text = orderAktif.JarakKM.ToString("0.00") + " KM";
-            labelWaktuRequest.Text = orderAktif.WaktuOrder.ToString("dd-MM-yyyy HH:mm");
-            labelTotalBayar.Text = "Rp " + orderAktif.TotalHarga.ToString("N0");
-            labelStatusOrder.Text = orderAktif.StatusOrder;
+            request = RequestOrder.AmbilPesananDiterima(userLogin.UserID);
 
-            // === PANEL KANAN (DRIVER) ===
-            labelGenderDriver.Text = orderAktif.Driver.NamaDriver.ToString();
-            labelPlatNomor.Text = orderAktif.Driver.PlatNomorDriver;
-            labelRatingDriver.Text = orderAktif.Driver.RatingDriver.ToString("0.0");
-            labelGenderDriver.Text = orderAktif.Driver.JenisKelaminDriver;
-            panelDriver.Visible = false;
+            if (request == null)
+            {
+                MessageBox.Show("Belum ada driver yang menerima pesanan.");
+                this.Close();
+                return;
+            }
+
+            // DRIVER
+            labelNamaDriver.Text = request.Driver.UserDriver.Nama;
+            labelRatingDriver.Text = "⭐ " + request.Driver.RatingDriver;
+
+            // KENDARAAN
+            labelMerkKendaraan.Text = request.Kendaraan.MerkKendaraan;
+            labelPlatNomor.Text = request.Kendaraan.PlatNomor;
+            labelTahun.Text = request.Kendaraan.TahunProduksi.ToString();
+
+            // PERJALANAN
+            labelLokasiAwal.Text = request.LokasiAwal.NamaLokasi;
+            labelLokasiAkhir.Text = request.LokasiAkhir.NamaLokasi;
+            labelJarakKM.Text = request.JarakKM + " KM";
+            labelTotalBayar.Text = "Rp " + request.TotalHarga.ToString("N0");
+            labelStatusOrder.Text = request.StatusOrder;
+        }
+
+        private void buttonSelesai_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

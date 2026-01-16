@@ -14,6 +14,7 @@ namespace ClassPOS
         private User pemesan;
         private string jenisLayanan;
         private Driver driver;
+        private Kendaraan kendaraan;
 
         private Lokasi lokasiAwal;
         private Lokasi lokasiAkhir;
@@ -37,6 +38,10 @@ namespace ClassPOS
             this.LokasiAkhir = new Lokasi();
             this.WaktuOrder = DateTime.Now;
             this.StatusOrder = "";
+
+            this.Pemesan = new User();
+            this.Driver = new Driver();
+            this.Kendaraan = new Kendaraan();
         }
 
         public RequestOrder(string idRequestOrder, User pemesan, string jenisLayanan, Lokasi lokasiAwal, Lokasi lokasiAkhir, DateTime waktuOrder, string statusOrder)
@@ -62,6 +67,7 @@ namespace ClassPOS
         public bool IsRequestWanita { get => isRequestWanita; set => isRequestWanita = value; }
         public bool IsRequestMotorBaru { get => isRequestMotorBaru; set => isRequestMotorBaru = value; }
         public Driver Driver { get => driver; set => driver = value; }
+        public Kendaraan Kendaraan { get => kendaraan; set => kendaraan = value; }
 
         public static void TambahData(RequestOrder objekTambah)
         {
@@ -135,5 +141,77 @@ namespace ClassPOS
             else
                 return jarak * 1000;
         }
+        public static void TerimaPesanan(string idRequestOrder, string idUserDriver)
+        {
+            string idKendaraan = Driver.AmbilIdKendaraan(idUserDriver);
+            string sql =
+                "UPDATE trequestorder r " +
+                "INNER JOIN tdriver d ON d.IdUser = '" + idUserDriver + "' " +
+                "SET r.StatusRequest = 'Diterima', " +
+                "r.IdKendaraan = '" + idKendaraan + "' " +
+                "WHERE r.IDRequestOrder = '" + idRequestOrder + "' " +
+                "AND r.StatusRequest = 'Menunggu'";
+
+            Koneksi.JalankanPerintahDML(sql);
+        }
+        public static RequestOrder AmbilPesananDiterima(string idUser)
+        {
+            RequestOrder r = null;
+
+            string sql = @"
+    SELECT 
+        r.IDRequestOrder,
+        r.JarakKM,
+        r.TotalHarga,
+        r.StatusRequest,
+
+        u.Nama AS NamaDriver,
+        d.RatingDriver,
+
+        k.MerkKendaraan,
+        k.PlatNomor,
+        k.TahunProduksi,
+
+        l1.NamaLokasi AS LokasiAwal,
+        l2.NamaLokasi AS LokasiAkhir
+    FROM trequestorder r
+    INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan
+    INNER JOIN tdriver d ON k.KodeDriver = d.KodeDriver
+    INNER JOIN tuser u ON d.IdUser = u.IdUser
+    INNER JOIN tlokasi l1 ON r.LokasiAwal = l1.IdLokasi
+    INNER JOIN tlokasi l2 ON r.LokasiAkhir = l2.IdLokasi
+    WHERE r.IdUser = '" + idUser + @"'
+    AND r.StatusRequest = 'Diterima'
+    LIMIT 1";
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            if (dr.Read())
+            {
+                r = new RequestOrder();
+
+                r.JarakKM = double.Parse(dr.GetValue(1).ToString());
+                r.TotalHarga = double.Parse(dr.GetValue(2).ToString());
+                r.StatusOrder = dr.GetValue(3).ToString();
+
+                r.Driver = new Driver();
+                r.Driver.UserDriver.Nama = dr.GetValue(4).ToString();
+                r.Driver.RatingDriver = double.Parse(dr.GetValue(5).ToString());
+
+                r.Kendaraan = new Kendaraan();
+                r.Kendaraan.MerkKendaraan = dr.GetValue(6).ToString();
+                r.Kendaraan.PlatNomor = dr.GetValue(7).ToString();
+                r.Kendaraan.TahunProduksi = DateTime.Parse(dr.GetValue(8).ToString());
+
+                r.LokasiAwal = new Lokasi();
+                r.LokasiAwal.NamaLokasi = dr.GetValue(9).ToString();
+
+                r.LokasiAkhir = new Lokasi();
+                r.LokasiAkhir.NamaLokasi = dr.GetValue(10).ToString();
+            }
+
+            return r;
+        }
+
     }
 }

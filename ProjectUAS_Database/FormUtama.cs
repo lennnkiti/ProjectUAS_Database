@@ -20,6 +20,7 @@ namespace ProjectUAS_Database
             InitializeComponent();
         }
         public User userLogin;
+        
         private void buttonGassKan_Click(object sender, EventArgs e)
         {
             Form form = Application.OpenForms["FormGassKan"];
@@ -90,6 +91,7 @@ namespace ProjectUAS_Database
             {
                 this.Show();
                 labelNama.Text = userLogin.Nama + "!";
+                MessageBox.Show("Selamat datang " + userLogin.UserID);
             }
         }
 
@@ -117,6 +119,22 @@ namespace ProjectUAS_Database
         private void labelHi_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void buttonDapatDriver_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormDapatDriver"];
+            if (form == null)
+            {
+                FormDapatDriver frmDptDriver = new FormDapatDriver(userLogin);
+                frmDptDriver.MdiParent = this.MdiParent;
+                frmDptDriver.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
         }
     }
 }

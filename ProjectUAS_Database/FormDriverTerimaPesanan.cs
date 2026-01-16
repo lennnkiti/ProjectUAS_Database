@@ -16,13 +16,13 @@ namespace ProjectUAS_Database
         public FormDriverTerimaPesanan(User user)
         {
             InitializeComponent();
-            userLogin = user;
+            driverLogin = user;
         }
-        public User userLogin;
+        public User driverLogin;
         private void FormDriverTerimaPesanan_Load(object sender, EventArgs e)
         {
             dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
-            labelDriver.Text = userLogin.Nama;
+            labelDriver.Text = driverLogin.Nama;
 
             if (dataGridViewPesanan.Columns.Count < 8)
             {
@@ -53,7 +53,7 @@ namespace ProjectUAS_Database
 
                 try
                 {
-                    RequestOrderView.TerimaPesanan(idRequest, userLogin.UserID);
+                    RequestOrderView.TerimaPesanan(idRequest, driverLogin.UserID);
 
                     MessageBox.Show("Pesanan berhasil diterima");
                     dataGridViewPesanan.DataSource = RequestOrderView.BacaData();

@@ -73,16 +73,22 @@ namespace ClassPOS
         }
         public static void TerimaPesanan(string idRequestOrder, string idUserDriver)
         {
+            string idKendaraan = Kendaraan.AmbilIdKendaraanByIdUser(idUserDriver);
+
+            if (idKendaraan == null)
+                throw new Exception("Kendaraan driver tidak ditemukan / tidak aktif");
+
             string sql =
-                "UPDATE trequestorder r " +
-                "INNER JOIN tdriver d ON d.tUser_IdUser = '" + idUserDriver + "' " +
-                "SET r.StatusRequest = 'Diterima', " +
-                "r.KodeDriver = d.KodeDriver " +
-                "WHERE r.IDRequestOrder = '" + idRequestOrder + "' " +
-                "AND r.StatusRequest = 'Menunggu'";
+                "UPDATE trequestorder SET " +
+                "StatusRequest = 'Diterima', " +
+                "IdKendaraan = '" + idKendaraan + "' " +
+                "WHERE IDRequestOrder = '" + idRequestOrder + "' " +
+                "AND StatusRequest = 'Menunggu'";
 
             Koneksi.JalankanPerintahDML(sql);
         }
+
+
 
 
     }

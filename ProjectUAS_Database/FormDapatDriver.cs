@@ -51,7 +51,59 @@ namespace ProjectUAS_Database
 
         private void buttonSelesai_Click(object sender, EventArgs e)
         {
+            // konfirmasi
+            DialogResult hasil = MessageBox.Show(
+                "Apakah perjalanan sudah selesai?",
+                "Konfirmasi",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
 
+            if (hasil == DialogResult.Yes)
+            {
+                // update status
+                RequestOrder.SelesaikanPesanan(request.IdRequestOrder);
+
+                MessageBox.Show("Perjalanan selesai.");
+
+                // buka form rating
+                FormBeriRating frm = new FormBeriRating(request);
+                frm.Show();
+
+                this.Close();
+            }
+        }
+
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormCancel"];
+            if (form == null)
+            {
+                FormCancel frmCancel = new FormCancel(userLogin, request);
+                frmCancel.MdiParent = this.MdiParent;
+                frmCancel.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
+        }
+
+        private void buttonReport_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormReport"];
+            if (form == null)
+            {
+                FormReport frmReport = new FormReport(userLogin, request);
+                frmReport.MdiParent = this.MdiParent;
+                frmReport.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
         }
     }
 }

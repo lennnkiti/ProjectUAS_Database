@@ -78,6 +78,18 @@ namespace ClassPOS
             else
                 return null;
         }
+        public static void UpdateRating(string kodeDriver, int ratingBaru)
+        {
+            string sql =
+                "UPDATE tdriver SET " +
+                "RatingTotal = RatingTotal + " + ratingBaru + ", " +
+                "JumlahRating = JumlahRating + 1, " +
+                "RatingRata = (RatingTotal + " + ratingBaru + ") / (JumlahRating + 1) " +
+                "WHERE KodeDriver = '" + kodeDriver + "'";
+
+            Koneksi.JalankanPerintahDML(sql);
+        }
+
 
     }
 }

@@ -19,6 +19,8 @@ namespace ClassPOS
         private int noTelp;
         private string username;
         private string password;
+        private int poin;
+        private double saldo;
         private Status kodeStatus;
 
         public User(string userID, string nama, DateTime tglLahir, string alamat, 
@@ -51,6 +53,22 @@ namespace ClassPOS
             this.KodeStatus = new Status();
         }
 
+        public User(string userID, string nama, DateTime tglLahir, string alamat, string email, string gender, int noTelp, string username, string password, int poin, double saldo, Status kodeStatus)
+        {
+            this.UserID = userID;
+            this.Nama = nama;
+            this.TglLahir = tglLahir;
+            this.Alamat = alamat;
+            this.Email = email;
+            this.Gender = gender;
+            this.NoTelp = noTelp;
+            this.Username = username;
+            this.Password = password;
+            this.Poin = poin;
+            this.Saldo = saldo;
+            this.KodeStatus = kodeStatus;
+        }
+
         public string UserID { get => userID; set => userID = value; }
         public string Nama { get => nama; set => nama = value; }
         public DateTime TglLahir { get => tglLahir; set => tglLahir = value; }
@@ -61,6 +79,8 @@ namespace ClassPOS
         public string Username { get => username; set => username = value; }
         public string Password { get => password; set => password = value; }
         public Status KodeStatus { get => kodeStatus; set => kodeStatus = value; }
+        public int Poin { get => poin; set => poin = value; }
+        public double Saldo { get => saldo; set => saldo = value; }
 
         public static User BacaLogin(string username, string password)
         {
@@ -87,6 +107,8 @@ namespace ClassPOS
                 userLogin.NoTelp = int.Parse(dariHasil.GetValue(6).ToString());
                 userLogin.Username = dariHasil.GetValue(7).ToString();
                 userLogin.Password = dariHasil.GetValue(8).ToString();
+                userLogin.Poin = int.Parse(dariHasil.GetValue(9).ToString());
+                userLogin.Saldo = double.Parse(dariHasil.GetValue(10).ToString());
                 Status vStatus = new Status();
                 userLogin.KodeStatus = vStatus;
                 vStatus.IdStatus = dariHasil.GetValue(11).ToString();
@@ -101,9 +123,6 @@ namespace ClassPOS
         }
         public static void TambahData(User objekTambah)
         {
-            //string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`, `KodeStatus`) VALUES ('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '01');";
-            //Koneksi.JalankanPerintahDML(perintah);
-
             // 1. cek email
             string cekEmail = $"SELECT COUNT(*) FROM tuser WHERE email = '{objekTambah.Email}'";
             MySqlDataReader drEmail = Koneksi.JalankanPerintahSelect(cekEmail);
@@ -119,7 +138,7 @@ namespace ClassPOS
                 throw new Exception("Nomor HP sudah terdaftar.");
 
             // 3. insert data
-            string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`, `KodeStatus`) VALUES('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir.ToString("yyyy-MM-dd")}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '{objekTambah.KodeStatus.IdStatus}');";
+            string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`,`Poin`,`Saldo` `KodeStatus`) VALUES('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir.ToString("yyyy-MM-dd")}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '{0}', '{0}''{objekTambah.KodeStatus.IdStatus}');";
 
             Koneksi.JalankanPerintahDML(perintah);
         }

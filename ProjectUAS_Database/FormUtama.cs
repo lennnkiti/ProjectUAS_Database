@@ -92,28 +92,30 @@ namespace ProjectUAS_Database
                 this.Show();
                 labelNama.Text = userLogin.Nama + "!";
                 MessageBox.Show("Selamat datang " + userLogin.UserID);
+                labelSaldo.Text = userLogin.Saldo.ToString();
+                labelPoin.Text = userLogin.Poin.ToString();
             }
         }
 
         private void buttonGassMon_Click(object sender, EventArgs e)
         {
-            Form form = Application.OpenForms["FormInformasiSaldo"];
+            
+        }
+
+        private void buttonTopUp_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormTopUp"];
             if (form == null)
             {
-                FormInformasiSaldo frmGassRide = new FormInformasiSaldo();
-                frmGassRide.MdiParent = this.MdiParent;
-                frmGassRide.Show();
+                FormTopUp frmTopUp = new FormTopUp(userLogin);
+                frmTopUp.MdiParent = this.MdiParent;
+                frmTopUp.Show();
             }
             else
             {
                 form.Show();
                 form.BringToFront();
             }
-        }
-
-        private void buttonTopUp_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void labelHi_Click(object sender, EventArgs e)

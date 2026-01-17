@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ProjectUAS_Database
 {
-    public partial class FormInformasiSaldo: Form
+    public partial class FormHistory : Form
     {
-        public FormInformasiSaldo()
+        public FormHistory()
         {
             InitializeComponent();
         }

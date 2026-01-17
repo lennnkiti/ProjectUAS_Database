@@ -158,23 +158,7 @@ namespace ClassPOS
         {
             RequestOrder r = null;
 
-            string sql = @"
-    SELECT 
-        r.IDRequestOrder,
-        r.JarakKM,
-        r.TotalHarga,
-        r.StatusRequest,
-
-        u.Nama AS NamaDriver,
-        d.RatingDriver,
-
-        k.MerkKendaraan,
-        k.PlatNomor,
-        k.TahunProduksi,
-
-        l1.NamaLokasi AS LokasiAwal,
-        l2.NamaLokasi AS LokasiAkhir
-    FROM trequestorder r
+            string perintah = @"SELECT r.IDRequestOrder, r.JarakKM, r.TotalHarga, r.StatusRequest, u.Nama, d.RatingRata, k.MerkKendaraan, k.PlatNomor, k.TahunProduksi, l1.NamaLokasi AS LokasiAwal, l2.NamaLokasi AS LokasiAkhir FROM trequestorder r
     INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan
     INNER JOIN tdriver d ON k.KodeDriver = d.KodeDriver
     INNER JOIN tuser u ON d.IdUser = u.IdUser
@@ -184,12 +168,13 @@ namespace ClassPOS
     AND r.StatusRequest = 'Diterima'
     LIMIT 1";
 
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
 
             if (dr.Read())
             {
                 r = new RequestOrder();
 
+                r.IdRequestOrder = dr.GetValue(0).ToString();
                 r.JarakKM = double.Parse(dr.GetValue(1).ToString());
                 r.TotalHarga = double.Parse(dr.GetValue(2).ToString());
                 r.StatusOrder = dr.GetValue(3).ToString();
@@ -212,6 +197,59 @@ namespace ClassPOS
 
             return r;
         }
+        public static void BatalkanPesanan(string idRequestOrder)
+        {
+            {
+                string perintah =
+                    "UPDATE trequestorder SET " +
+                    "StatusRequest = 'Cancel' " +
+                    "WHERE IDRequestOrder = '" + idRequestOrder + "'";
 
+                Koneksi.JalankanPerintahDML(perintah);
+            }
+        }
+        public static void SelesaikanPesanan(string idRequestOrder)
+        {
+            string perintah =
+                "UPDATE trequestorder SET " +
+                "StatusRequest = 'Selesai' " +
+                "WHERE IDRequestOrder = '" + idRequestOrder + "'";
+
+            Koneksi.JalankanPerintahDML(perintah);
+        }
+        public static RequestOrder AmbilRequestAktifByUser(string idUser)
+        {
+            string sql =
+                "SELECT IDRequestOrder, StatusRequest " +
+                "FROM trequestorder " +
+                "WHERE IdUser = '" + idUser + "' " +
+                "AND StatusRequest IN ('Menunggu','Diterima') " +
+                "ORDER BY WaktuRequest DESC " +
+                "LIMIT 1";
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            if (dr.Read())
+            {
+                RequestOrder r = new RequestOrder();
+                r.IdRequestOrder = dr.GetString("IDRequestOrder");
+                r.StatusOrder = dr.GetString("StatusRequest");
+                return r;
+            }
+
+            return null;
+        }
+        public static void UpdateStatus(string idRequestOrder)
+        {
+            {
+                string perintah =
+                    "UPDATE trequestorder SET " +
+                    "StatusRequest = 'Selesai' " +
+                    "WHERE IDRequestOrder = '" + idRequestOrder + "'";
+
+                Koneksi.JalankanPerintahDML(perintah);
+            }
+        }
     }
 }
+

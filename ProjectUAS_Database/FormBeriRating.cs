@@ -45,7 +45,6 @@ namespace ProjectUAS_Database
 
                 MessageBox.Show("Terima kasih telah memberikan rating!");
 
-                MessageBox.Show(requestOrder.IdRequestOrder);
                 NotaGasLivery.TambahData(NotaGasLivery.GenerateNomorNota(), requestOrder.IdRequestOrder, rating);
 
                 this.Close();

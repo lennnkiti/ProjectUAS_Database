@@ -108,39 +108,6 @@ namespace ClassPOS
 
             return id;
         }
-
-        public double HitungJarak()
-        {
-            double dX = LokasiAkhir.Longitude - LokasiAwal.Longitude;
-            double dY = LokasiAkhir.Latitude - LokasiAwal.Latitude;
-            return Math.Sqrt(Math.Pow(dX, 2) + Math.Pow(dY, 2));
-        }
-        public static double HitungJarak(Lokasi a, Lokasi b)
-        {
-            double R = 6371;
-            double dLat = (b.Latitude - a.Latitude) * Math.PI / 180;
-            double dLon = (b.Longitude - a.Longitude) * Math.PI / 180;
-
-            double lat1 = a.Latitude * Math.PI / 180;
-            double lat2 = b.Latitude * Math.PI / 180;
-
-            double h = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
-                       Math.Cos(lat1) * Math.Cos(lat2) *
-                       Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
-
-            double c = 2 * Math.Asin(Math.Sqrt(h));
-            return R * c;
-        }
-
-        public static double HitungHargaJarak(double jarak, DateTime waktu)
-        {
-            int jam = waktu.Hour;
-
-            if ((jam >= 6 && jam <= 8) || (jam >= 16 && jam <= 18))
-                return jarak * 2000;
-            else
-                return jarak * 1000;
-        }
         public static void TerimaPesanan(string idRequestOrder, string idUserDriver)
         {
             string idKendaraan = Driver.AmbilIdKendaraan(idUserDriver);
@@ -197,17 +164,7 @@ namespace ClassPOS
 
             return r;
         }
-        public static void BatalkanPesanan(string idRequestOrder)
-        {
-            {
-                string perintah =
-                    "UPDATE trequestorder SET " +
-                    "StatusRequest = 'Cancel' " +
-                    "WHERE IDRequestOrder = '" + idRequestOrder + "'";
-
-                Koneksi.JalankanPerintahDML(perintah);
-            }
-        }
+        
         public static void SelesaikanPesanan(string idRequestOrder)
         {
             string perintah =
@@ -239,7 +196,7 @@ namespace ClassPOS
 
             return null;
         }
-        public static void UpdateStatus(string idRequestOrder)
+        public static void UpdateStatusSelesai(string idRequestOrder)
         {
             {
                 string perintah =
@@ -249,6 +206,67 @@ namespace ClassPOS
 
                 Koneksi.JalankanPerintahDML(perintah);
             }
+        }
+
+       public static double HitungJarak(Lokasi a, Lokasi b)
+        {
+            double R = 6371;
+            double dLat = (b.Latitude - a.Latitude) * Math.PI / 180;
+            double dLon = (b.Longitude - a.Longitude) * Math.PI / 180;
+
+            double lat1 = a.Latitude * Math.PI / 180;
+            double lat2 = b.Latitude * Math.PI / 180;
+
+            double h = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
+                       Math.Cos(lat1) * Math.Cos(lat2) *
+                       Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+
+            double c = 2 * Math.Asin(Math.Sqrt(h));
+            return R * c;
+        }
+
+        public static double HitungHargaJarak(double jarak, DateTime waktu)
+        {
+            TimeSpan t = waktu.TimeOfDay;
+
+            bool jamSibuk =
+                (t >= new TimeSpan(6, 0, 0) && t < new TimeSpan(8, 0, 2)) ||
+                (t >= new TimeSpan(16, 0, 0) && t < new TimeSpan(18, 0, 2));
+
+            if (jamSibuk)
+                return jarak * 2000;
+
+            return jarak * 1000;
+        }
+        public void HitungTotalHarga()
+        {
+            double jarak = HitungJarak(this.LokasiAwal, this.LokasiAkhir);
+            this.JarakKM = Math.Round(jarak, 2);
+
+            double hargaJarak = HitungHargaJarak(jarak, this.WaktuOrder);
+
+            double tambahan = 0;
+            if (this.IsRequestWanita) tambahan += 1500;
+            if (this.IsRequestMotorBaru) tambahan += 5000;
+
+            double totalMentah = hargaJarak + tambahan;
+
+            // 🔥 BULATKAN KE ATAS KELIPATAN 500
+            this.TotalHarga = Math.Ceiling(totalMentah / 1000) * 1000;
+        }
+
+
+
+        public static void UpdateSaldoPoinUser(User user)
+        {
+            // update database
+            string sql =
+                "UPDATE tuser SET " +
+                "Saldo = " + user.Saldo + ", " +
+                "Poin = " + user.Poin +
+                " WHERE IdUser = '" + user.UserID + "'";
+
+        Koneksi.JalankanPerintahDML(sql);
         }
     }
 }

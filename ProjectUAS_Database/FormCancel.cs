@@ -29,7 +29,8 @@ namespace ProjectUAS_Database
             CancelOrder cancel = new CancelOrder(idCancelOrder, requestOrder, comboBoxAlasan.SelectedItem.ToString(), DateTime.Now);
 
             CancelOrder.TambahData(cancel);
-            CancelOrder.UbahStatusOrder(requestOrder);
+            CancelOrder.BatalkanPesanan(requestOrder);
+
             MessageBox.Show("Pembatalan order berhasil dikirim.", "Info");
             this.Close();
         }

@@ -44,7 +44,7 @@ namespace ClassPOS
             Koneksi.JalankanPerintahDML(perintah);
         }
 
-        public static void UbahStatusOrder(RequestOrder r)
+        public static void BatalkanPesanan(RequestOrder r)
         {
             string perintah =
                 "UPDATE trequestorder SET " +

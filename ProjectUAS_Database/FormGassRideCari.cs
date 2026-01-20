@@ -14,11 +14,12 @@ namespace ProjectUAS_Database
     public partial class FormGassRideCari: Form
     {
         private RequestOrder requestOrder;
-        public FormGassRideCari(RequestOrder req)
+        private User userLogin;
+        public FormGassRideCari(RequestOrder req, User userLogin)
         {
             InitializeComponent();
             requestOrder = req;
-
+            this.userLogin = userLogin;
         }
 
         private void buttonKembali_Click(object sender, EventArgs e)
@@ -27,21 +28,41 @@ namespace ProjectUAS_Database
         }
         private void buttonPesan_Click(object sender, EventArgs e)
         {
-           
+            double total = requestOrder.TotalHarga;
+            MessageBox.Show("Total bayar: " + total);
+            // 1. harus pilih metode bayar
+            if (!radioButtonGasmon.Checked && !radioButtonPoin.Checked)
+            {
+                MessageBox.Show("Pilih metode pembayaran!");
+                return;
+            }
 
-            // CEK SALDO / POIN
-            //if (requestOrder.MetodeBayar == "Gasmon")
-            //{
-            //    if (requestOrder.Pemesan. < request.TotalHarga)
-            //    {
-            //        MessageBox.Show("Saldo tidak cukup");
-            //        return;
-            //    }
-            //}
-            
-            
+            // 2. BAYAR SALDO
+            if (radioButtonGasmon.Checked)
+            {
+                if (!userLogin.SaldoCukup(total))
+                {
+                    MessageBox.Show("Saldo tidak cukup!");
+                    return;
+                }
+
+                userLogin.KurangiSaldo(total);
+            }
+
+            // 3. BAYAR POIN
+            else if (radioButtonPoin.Checked)
+            {
+                if (!userLogin.PoinCukup(total))
+                {
+                    MessageBox.Show("Poin tidak cukup atau nominal harus kelipatan 5.000!");
+                    return;
+                }
+
+                userLogin.KurangiPoin(total);
+            }
             // simpan ke DB
             RequestOrder.TambahData(requestOrder);
+            requestOrder.StatusOrder = "Menunggu";
 
             MessageBox.Show("Menunggu driver menerima pesanan");
             this.Close();
@@ -54,29 +75,18 @@ namespace ProjectUAS_Database
 
         private void FormGassRideCari_Load(object sender, EventArgs e)
         {
-            double jarak = RequestOrder.HitungJarak(requestOrder.LokasiAwal, requestOrder.LokasiAkhir);
-
-            requestOrder.JarakKM = Math.Round(jarak, 2);
-            
-            // Hitung harga jarak
-            double hargaJarak = RequestOrder.HitungHargaJarak(jarak, DateTime.Now);
-
-            // Tambahan
-            double tambahan = 0;
-            if (requestOrder.IsRequestWanita) tambahan += 1500;
-            if (requestOrder.IsRequestMotorBaru) tambahan += 5000;
-
-            requestOrder.TotalHarga = hargaJarak + tambahan;
-
+            requestOrder.HitungTotalHarga();
             // TAMPIL KE UI
             labelJarak.Text = requestOrder.JarakKM + " KM";
-            labelBiayaPerjalanan.Text = "Rp " + hargaJarak.ToString("N0");
+            labelBiayaPerjalanan.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
             labelBiayaDriverWanita.Text = requestOrder.IsRequestWanita ? "Rp 1.500" : "Rp 0";
             labelBiayaMotorBaru.Text = requestOrder.IsRequestMotorBaru ? "Rp 5.000" : "Rp 0";
             labelTotalBayar.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
             labelLokasiAwal.Text = requestOrder.LokasiAwal.NamaLokasi;
             labelLokasiTujuan.Text = requestOrder.LokasiAkhir.NamaLokasi;
             labelNamaUser.Text = requestOrder.Pemesan.Nama;
+            labelSaldo.Text = userLogin.Saldo.ToString("N0");
+            labelPoin.Text = userLogin.Poin.ToString("N0");
         }
 
         private void panel3_Paint(object sender, PaintEventArgs e)

@@ -65,30 +65,6 @@ namespace ProjectUAS_Database
 
         private void buttonLanjut_Click(object sender, EventArgs e)
         {
-            //// ambil lokasi yg diinput user
-            //Lokasi lokasiAwal = (Lokasi)comboBoxTitikJemput.SelectedItem;
-            //Lokasi lokasiTujuan = (Lokasi)comboBoxTitikTujuan.SelectedItem;
-
-            //if (lokasiAwal.IdLokasi == lokasiTujuan.IdLokasi)
-            //{
-            //    MessageBox.Show("Lokasi asal dan tujuan tidak boleh sama!");
-            //    return;
-            //}
-
-            //RequestOrder requestOrder = new RequestOrder();
-            //requestOrder.IdRequestOrder = RequestOrder.GenerateIdRequestOrder();
-            //requestOrder.LokasiAwal = lokasiAwal;
-            //requestOrder.LokasiAkhir = lokasiTujuan;
-            //requestOrder.WaktuOrder = dateTimePickerJamJemput.Value;
-            //requestOrder.JenisLayanan = "GasRide";
-
-            //requestOrder.IsRequestWanita = checkBoxWanita.Checked;
-            //requestOrder.IsRequestMotorBaru = checkBoxMotorBaru.Checked;
-            //requestOrder.Pemesan = FormUtama.userLogin;
-
-            //FormGassRideCari frm = new FormGassRideCari();
-            //frm.ShowDialog();
-
             RequestOrder requestOrder = new RequestOrder();
 
             requestOrder.IdRequestOrder = RequestOrder.GenerateIdRequestOrder();
@@ -99,9 +75,8 @@ namespace ProjectUAS_Database
             requestOrder.WaktuOrder = dateTimePickerJamJemput.Value;
             requestOrder.IsRequestWanita = checkBoxWanita.Checked;
             requestOrder.IsRequestMotorBaru = checkBoxMotorBaru.Checked;
-            requestOrder.StatusOrder = "Menunggu";
 
-            FormGassRideCari frm = new FormGassRideCari(requestOrder);
+            FormGassRideCari frm = new FormGassRideCari(requestOrder, userLogin);
             frm.ShowDialog();
             this.Hide();
         }

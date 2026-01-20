@@ -57,12 +57,6 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>db.settings</DependentUpon>
     </Compile>
-    <Compile Include="FormBatal.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBatal.Designer.cs">
-      <DependentUpon>FormBatal.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormBeriRating.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -155,9 +149,6 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="FormBatal.resx">
-      <DependentUpon>FormBatal.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormBeriRating.resx">
       <DependentUpon>FormBeriRating.cs</DependentUpon>
     </EmbeddedResource>

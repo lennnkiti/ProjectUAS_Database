@@ -35,6 +35,7 @@ namespace ProjectUAS_Database
 
             TopUp.TambahTopUp(topup);
             TopUp.UpdateSaldoUser(topup);
+
             userLogin.Saldo += nominalTopUp;
 
             labelSaldoSekarang.Text = userLogin.Saldo.ToString("N0");

@@ -34,7 +34,7 @@ namespace ProjectUAS_Database
                 textBoxAlamat.Text,
                 textBoxEmail.Text,
                 comboBoxGender.SelectedItem.ToString(),
-                int.Parse(textBoxNomorTelepon.Text),
+                textBoxNomorTelepon.Text,
                 textBoxUsername.Text,
                 textBoxPassword.Text,
                 statusUser);

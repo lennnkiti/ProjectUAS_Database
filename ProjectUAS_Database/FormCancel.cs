@@ -45,7 +45,7 @@ namespace ProjectUAS_Database
 
         private void FormCancel_Load(object sender, EventArgs e)
         {
-            requestOrder = RequestOrder.AmbilRequestAktifByUser(userLogin.UserID);
+            requestOrder = RequestOrder.AmbilPesananDiterima(userLogin.UserID);
             labelNamaDriver.Text = requestOrder.Driver.UserDriver.Nama;
             labelMerkKendaraan.Text = requestOrder.Kendaraan.MerkKendaraan;
             labelPlatNomor.Text = requestOrder.Kendaraan.PlatNomor;

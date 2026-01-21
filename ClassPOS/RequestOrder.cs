@@ -200,28 +200,6 @@ namespace ClassPOS
 
             Koneksi.JalankanPerintahDML(perintah);
         }
-        public static RequestOrder AmbilRequestAktifByUser(string idUser)
-        {
-            string sql =
-                "SELECT IDRequestOrder, StatusRequest " +
-                "FROM trequestorder " +
-                "WHERE IdUser = '" + idUser + "' " +
-                "AND StatusRequest IN ('Menunggu','Diterima') " +
-                "ORDER BY WaktuRequest DESC " +
-                "LIMIT 1";
-
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
-
-            if (dr.Read())
-            {
-                RequestOrder r = new RequestOrder();
-                r.IdRequestOrder = dr.GetString("IDRequestOrder");
-                r.StatusOrder = dr.GetString("StatusRequest");
-                return r;
-            }
-
-            return null;
-        }
 
        public static double HitungJarak(Lokasi a, Lokasi b)
         {

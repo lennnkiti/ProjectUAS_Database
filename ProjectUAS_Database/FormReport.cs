@@ -29,7 +29,7 @@ namespace ProjectUAS_Database
 
         private void FormReport_Load(object sender, EventArgs e)
         {
-            requestOrder = RequestOrder.AmbilRequestAktifByUser(userLogin.UserID);
+            requestOrder = RequestOrder.AmbilPesananDiterima(userLogin.UserID);
 
             labelNamaDriver.Text = requestOrder.Driver.UserDriver.Nama;
             labelMerkKendaraan.Text = requestOrder.Kendaraan.MerkKendaraan;
@@ -55,7 +55,7 @@ namespace ProjectUAS_Database
 
         private void buttonBatal_Click(object sender, EventArgs e)
         {
-
+            this.Close();
         }
 
         private void labelNamaDriver_Click(object sender, EventArgs e)

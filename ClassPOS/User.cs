@@ -173,11 +173,11 @@ namespace ClassPOS
             Saldo -= total;
         }
 
-        public void UpdateSaldoUser(double total)
+        public void UpdateSaldoUser(double total, string userIDInput)
         {
             string sql =
                 "UPDATE tuser SET Saldo = Saldo + " + total +
-                " WHERE IdUser = '" + UserID + "'";
+                " WHERE IdUser = '" + userIDInput + "'";
             Koneksi.JalankanPerintahDML(sql);
         }
 

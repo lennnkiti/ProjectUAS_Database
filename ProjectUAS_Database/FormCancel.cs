@@ -39,7 +39,7 @@ namespace ProjectUAS_Database
                 CancelOrder.TambahData(cancel);
                 CancelOrder.BatalkanPesanan(requestOrder);
             }
-            userLogin.UpdateSaldoUser(requestOrder.TotalHarga);
+            userLogin.UpdateSaldoUser(requestOrder.TotalHarga, userLogin.UserID);
             MessageBox.Show("Pembatalan order berhasil dikirim.", "Info");
             this.Close();
         }

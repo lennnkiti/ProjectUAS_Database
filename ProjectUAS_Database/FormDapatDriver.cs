@@ -50,6 +50,7 @@ namespace ProjectUAS_Database
             labelWaktuRequest.Text = request.WaktuOrder.ToString();
             labelTotalBayar.Text = "Rp " + request.TotalHarga.ToString("N0");
             labelStatusOrder.Text = request.StatusOrder;
+
         }
 
         private void buttonSelesai_Click(object sender, EventArgs e)
@@ -66,7 +67,9 @@ namespace ProjectUAS_Database
             {
 
                 MessageBox.Show("Perjalanan selesai.");
+                request.Driver.UserDriver.UpdateSaldoUser((request.TotalHarga * 0.2), request.Driver.UserDriver.UserID);
 
+                MessageBox.Show("Saldo di tf ke ID" + request.Driver.UserDriver.UserID);
                 // buka form rating
                 FormBeriRating frm = new FormBeriRating(request);
                 frm.Show();

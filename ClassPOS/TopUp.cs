@@ -34,7 +34,7 @@ namespace ClassPOS
         {
             // 1. simpan history
             string sql1 =
-                "INSERT INTO thistoryTopUp(IdTopUp, IdUser, NominalTopUp, WaktuTopUp, MetodeBayar) VALUES (" +
+                "INSERT INTO thistoryTopUp(IdTopUp, IdUser, UangMasuk, WaktuTopUp, MetodeBayar) VALUES (" +
                 "'" + t.IdTopUp + "', " +
                 "'" + t.UserTopUp.UserID + "', " +
                 t.NominalTopUp + ", " +
@@ -46,7 +46,7 @@ namespace ClassPOS
 
         public void TopupSaldo(TopUp nominalTopup)
         {
-            userTopUp.UpdateSaldoUser(nominalTopUp);
+            userTopUp.UpdateSaldoUser(nominalTopUp, userTopUp.UserID);
         }
 
         public static string GenerateIdTopUp()

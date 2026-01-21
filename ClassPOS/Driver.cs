@@ -84,7 +84,7 @@ namespace ClassPOS
                 "UPDATE tdriver SET " +
                 "RatingTotal = RatingTotal + " + ratingBaru + ", " +
                 "JumlahRating = JumlahRating + 1, " +
-                "RatingRata = (RatingTotal + " + ratingBaru + ") / (JumlahRating + 1) " +
+                "RatingDriver = (RatingTotal + " + ratingBaru + ") / (JumlahRating + 1) " +
                 "WHERE KodeDriver = '" + kodeDriver + "'";
 
             Koneksi.JalankanPerintahDML(sql);
@@ -102,8 +102,6 @@ namespace ClassPOS
 
             return 0;
         }
-
-
 
     }
 }

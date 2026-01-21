@@ -26,11 +26,18 @@ namespace ProjectUAS_Database
         {
             string idCancelOrder = CancelOrder.GenerateIdCancelOrder();
 
-            CancelOrder cancel = new CancelOrder(idCancelOrder, requestOrder, comboBoxAlasan.SelectedItem.ToString(), DateTime.Now);
-
-            CancelOrder.TambahData(cancel);
-            CancelOrder.BatalkanPesanan(requestOrder);
-
+            if (comboBoxAlasan.SelectedItem.ToString() == "Other")
+            {
+                CancelOrder cancel = new CancelOrder(idCancelOrder, requestOrder, textBoxOtherReason.Text, DateTime.Now);
+                CancelOrder.TambahData(cancel);
+                CancelOrder.BatalkanPesanan(requestOrder);
+            }
+            else
+            {
+                CancelOrder cancel = new CancelOrder(idCancelOrder, requestOrder, comboBoxAlasan.SelectedItem.ToString(), DateTime.Now);
+                CancelOrder.TambahData(cancel);
+                CancelOrder.BatalkanPesanan(requestOrder);
+            }
             MessageBox.Show("Pembatalan order berhasil dikirim.", "Info");
             this.Close();
         }
@@ -41,12 +48,24 @@ namespace ProjectUAS_Database
             labelNamaDriver.Text = requestOrder.Driver.UserDriver.Nama;
             labelMerkKendaraan.Text = requestOrder.Kendaraan.MerkKendaraan;
             labelPlatNomor.Text = requestOrder.Kendaraan.PlatNomor;
-
+            textBoxOtherReason.Visible = false;
         }
 
         private void buttonBatal_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void comboBoxAlasan_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBoxAlasan.SelectedItem.ToString() == "Other")
+            {
+                textBoxOtherReason.Visible = true;
+            }
+            else
+            {
+                textBoxOtherReason.Visible = false;
+            }
         }
     }
 }

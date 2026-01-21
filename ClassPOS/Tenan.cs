@@ -9,6 +9,7 @@ namespace ClassPOS
 {
     public class Tenan
     {
+        private string idTenan;
         private string namaTenan;
         private double ratingTenan;
         private string lokasiTenan;
@@ -26,9 +27,11 @@ namespace ClassPOS
             this.LokasiTenan = lokasiTenan;
         }
 
+        public string IdTenan { get => idTenan; set => idTenan = value; }
         public string NamaTenan { get => namaTenan; set => namaTenan = value; }
         public double RatingTenan { get => ratingTenan; set => ratingTenan = value; }
         public string LokasiTenan { get => lokasiTenan; set => lokasiTenan = value; }
+        
 
         public static List<Tenan> BacaData(string kolom, string nilai)
         {
@@ -37,11 +40,11 @@ namespace ClassPOS
 
             if (kolom == "")
             {
-                perintah = "SELECT NamaTenan, RatingTenan, LokasiTenan FROM ttenan";
+                perintah = "SELECT IdTenan, NamaTenan, RatingTenan, LokasiTenan FROM ttenan";
             }
             else
             {
-                perintah = "SELECT NamaTenan, RatingTenan, LokasiTenan FROM ttenan WHERE " + kolom +
+                perintah = "SELECT IdTenan, NamaTenan, RatingTenan, LokasiTenan FROM ttenan WHERE " + kolom +
                       " LIKE '%" + nilai + "%'";
             }
 
@@ -49,9 +52,10 @@ namespace ClassPOS
             while (drHasil.Read())
             {
                 Tenan tenan  = new Tenan();
-                tenan.NamaTenan = drHasil.GetValue(0).ToString();
-                tenan.RatingTenan = double.Parse(drHasil.GetValue(1).ToString());
-                tenan.LokasiTenan = drHasil.GetValue(2).ToString();
+                tenan.IdTenan = drHasil.GetValue(0).ToString();
+                tenan.NamaTenan = drHasil.GetValue(1).ToString();
+                tenan.RatingTenan = double.Parse(drHasil.GetValue(2).ToString());
+                tenan.LokasiTenan = drHasil.GetValue(3).ToString();
                 listHasil.Add(tenan);
             }
             drHasil.Close();

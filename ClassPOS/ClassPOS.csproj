@@ -51,6 +51,7 @@
     <Compile Include="Kendaraan.cs" />
     <Compile Include="Koneksi.cs" />
     <Compile Include="Lokasi.cs" />
+    <Compile Include="MenuMakanan.cs" />
     <Compile Include="NotaGasLivery.cs" />
     <Compile Include="NotaGasLiveryView.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

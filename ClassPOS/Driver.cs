@@ -90,6 +90,20 @@ namespace ClassPOS
             Koneksi.JalankanPerintahDML(sql);
         }
 
+        public static double AmbilSaldo(string idDriver)
+        {
+            string sql =
+                "SELECT Saldo FROM tuser WHERE IdUser = '" + idDriver + "'";
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            if (dr.Read())
+                return dr.GetDouble("Saldo");
+
+            return 0;
+        }
+
+
 
     }
 }

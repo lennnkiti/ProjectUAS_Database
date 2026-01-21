@@ -45,6 +45,7 @@ namespace ProjectUAS_Database
             labelLokasiAwal.Text = request.LokasiAwal.NamaLokasi;
             labelLokasiAkhir.Text = request.LokasiAkhir.NamaLokasi;
             labelJarakKM.Text = request.JarakKM + " KM";
+            labelWaktuRequest.Text = request.WaktuOrder.ToString();
             labelTotalBayar.Text = "Rp " + request.TotalHarga.ToString("N0");
             labelStatusOrder.Text = request.StatusOrder;
         }
@@ -61,8 +62,6 @@ namespace ProjectUAS_Database
 
             if (hasil == DialogResult.Yes)
             {
-                // update status
-                RequestOrder.SelesaikanPesanan(request.IdRequestOrder);
 
                 MessageBox.Show("Perjalanan selesai.");
 

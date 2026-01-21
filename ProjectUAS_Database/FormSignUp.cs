@@ -25,7 +25,6 @@ namespace ProjectUAS_Database
                 string idUser = User.GenerateIdUser();
 
                 Status statusUser = new Status();
-                statusUser.IdStatus = "01";
 
                 User userSignUp = new User(
                 idUser,

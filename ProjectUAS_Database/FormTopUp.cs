@@ -41,6 +41,7 @@ namespace ProjectUAS_Database
             labelSaldoSekarang.Text = userLogin.Saldo.ToString("N0");
 
             MessageBox.Show("Top up berhasil!");
+            
 
         }
 
@@ -48,6 +49,7 @@ namespace ProjectUAS_Database
         {
             labelNamaUser.Text = userLogin.Nama;
             labelSaldoSekarang.Text = userLogin.Saldo.ToString("C2");
+            
         }
     }
 }

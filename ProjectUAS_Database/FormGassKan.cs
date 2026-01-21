@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClassPOS;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -29,12 +30,51 @@ namespace ProjectUAS_Database
 
         private void FormGassKan_Load(object sender, EventArgs e)
         {
-
+            List<Tenan> listTenan = Tenan.BacaData("","");
+            dataGridViewTenan.DataSource = listTenan;
+            if (dataGridViewTenan.Columns.Count < 4)
+            {
+                //menambah button edit pada dgv:
+                DataGridViewButtonColumn btnPesan = new DataGridViewButtonColumn();
+                btnPesan.Text = "Pesan"; //tulisan di button
+                btnPesan.HeaderText = "Terima Pesanan"; //judul colom
+                btnPesan.UseColumnTextForButtonValue = true; //agar muncul di button
+                btnPesan.Name = "btnPesan"; //nama objek button
+                dataGridViewTenan.Columns.Add(btnPesan); //tambah button ke grid
+            }
         }
 
         private void buttonTambah_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void dataGridViewTenan_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.ColumnIndex == dataGridViewTenan.Columns["btnPesan"].Index)
+            {
+
+            }
+        }
+
+        private void label28_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtCari_TextChanged(object sender, EventArgs e)
+        {
+            string kolom, nilai;
+
+            // kolom yang mau dicari
+            kolom = "NamaTenan";
+            nilai = txtCari.Text;
+
+            // eksekusi SELECT dengan LIKE
+            List<Tenan> listHasil = Tenan.BacaData(kolom, nilai);
+
+            // tampilkan ke DataGridView
+            dataGridViewTenan.DataSource = listHasil;
         }
     }
 }

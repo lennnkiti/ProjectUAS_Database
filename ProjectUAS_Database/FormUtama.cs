@@ -20,7 +20,7 @@ namespace ProjectUAS_Database
             InitializeComponent();
         }
         public User userLogin;
-        
+        public RequestOrder request;
         private void buttonGassKan_Click(object sender, EventArgs e)
         {
             Form form = Application.OpenForms["FormGassKan"];
@@ -82,7 +82,6 @@ namespace ProjectUAS_Database
             FormLogin frmLogin = new FormLogin();
             frmLogin.Owner = this;
             frmLogin.ShowDialog();
-
             if (userLogin == null)
             {
                 this.Close();
@@ -104,18 +103,37 @@ namespace ProjectUAS_Database
 
         private void buttonTopUp_Click(object sender, EventArgs e)
         {
-            Form form = Application.OpenForms["FormTopUp"];
-            if (form == null)
+            if (userLogin.KodeStatus.IdStatus == "01")
             {
-                FormTopUp frmTopUp = new FormTopUp(userLogin);
-                frmTopUp.MdiParent = this.MdiParent;
-                frmTopUp.Show();
+                Form form = Application.OpenForms["FormTopUp"];
+                if (form == null)
+                {
+                    FormTopUp frmTopUp = new FormTopUp(userLogin);
+                    frmTopUp.MdiParent = this.MdiParent;
+                    frmTopUp.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
             }
-            else
+            else if (userLogin.KodeStatus.IdStatus == "02")
             {
-                form.Show();
-                form.BringToFront();
+                Form form = Application.OpenForms["FormTarikHonorDriver"];
+                if (form == null)
+                {
+                    FormTarikHonorDriver frmGassRide = new FormTarikHonorDriver();
+                    frmGassRide.MdiParent = this.MdiParent;
+                    frmGassRide.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
             }
+           
         }
 
         private void labelHi_Click(object sender, EventArgs e)
@@ -129,6 +147,22 @@ namespace ProjectUAS_Database
             if (form == null)
             {
                 FormDapatDriver frmDptDriver = new FormDapatDriver(userLogin);
+                frmDptDriver.MdiParent = this.MdiParent;
+                frmDptDriver.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormHistory"];
+            if (form == null)
+            {
+                FormHistory frmDptDriver = new FormHistory(userLogin);
                 frmDptDriver.MdiParent = this.MdiParent;
                 frmDptDriver.Show();
             }

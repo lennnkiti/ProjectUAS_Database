@@ -35,8 +35,7 @@
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
+            this.labelDriverWanita = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.checkBoxBukanWanita = new System.Windows.Forms.CheckBox();
@@ -92,7 +91,7 @@
             this.dateTimePickerJamJemput.CustomFormat = "yyyy-MM-dd HH:mm";
             this.dateTimePickerJamJemput.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dateTimePickerJamJemput.Location = new System.Drawing.Point(195, 123);
-            this.dateTimePickerJamJemput.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dateTimePickerJamJemput.Margin = new System.Windows.Forms.Padding(4);
             this.dateTimePickerJamJemput.Name = "dateTimePickerJamJemput";
             this.dateTimePickerJamJemput.ShowUpDown = true;
             this.dateTimePickerJamJemput.Size = new System.Drawing.Size(277, 22);
@@ -134,29 +133,17 @@
             this.label11.TabIndex = 31;
             this.label11.Text = ":";
             // 
-            // label12
+            // labelDriverWanita
             // 
-            this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label12.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(29, 213);
-            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(143, 28);
-            this.label12.TabIndex = 32;
-            this.label12.Text = "Driver Wanita?";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label13.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(185, 213);
-            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(17, 28);
-            this.label13.TabIndex = 32;
-            this.label13.Text = ":";
+            this.labelDriverWanita.AutoSize = true;
+            this.labelDriverWanita.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelDriverWanita.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelDriverWanita.Location = new System.Drawing.Point(29, 213);
+            this.labelDriverWanita.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelDriverWanita.Name = "labelDriverWanita";
+            this.labelDriverWanita.Size = new System.Drawing.Size(143, 28);
+            this.labelDriverWanita.TabIndex = 32;
+            this.labelDriverWanita.Text = "Driver Wanita?";
             // 
             // label14
             // 
@@ -188,12 +175,11 @@
             this.panel2.Controls.Add(this.label11);
             this.panel2.Controls.Add(this.label8);
             this.panel2.Controls.Add(this.label10);
-            this.panel2.Controls.Add(this.label13);
             this.panel2.Controls.Add(this.dateTimePickerJamJemput);
             this.panel2.Controls.Add(this.label9);
-            this.panel2.Controls.Add(this.label12);
+            this.panel2.Controls.Add(this.labelDriverWanita);
             this.panel2.Location = new System.Drawing.Point(16, 15);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(509, 379);
             this.panel2.TabIndex = 36;
@@ -203,7 +189,7 @@
             // 
             this.checkBoxBukanWanita.AutoSize = true;
             this.checkBoxBukanWanita.Location = new System.Drawing.Point(355, 223);
-            this.checkBoxBukanWanita.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.checkBoxBukanWanita.Margin = new System.Windows.Forms.Padding(2);
             this.checkBoxBukanWanita.Name = "checkBoxBukanWanita";
             this.checkBoxBukanWanita.Size = new System.Drawing.Size(64, 20);
             this.checkBoxBukanWanita.TabIndex = 44;
@@ -214,7 +200,7 @@
             // 
             this.checkBoxWanita.AutoSize = true;
             this.checkBoxWanita.Location = new System.Drawing.Point(245, 223);
-            this.checkBoxWanita.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.checkBoxWanita.Margin = new System.Windows.Forms.Padding(2);
             this.checkBoxWanita.Name = "checkBoxWanita";
             this.checkBoxWanita.Size = new System.Drawing.Size(47, 20);
             this.checkBoxWanita.TabIndex = 43;
@@ -225,7 +211,7 @@
             // 
             this.checkBoxTidakMotorBaru.AutoSize = true;
             this.checkBoxTidakMotorBaru.Location = new System.Drawing.Point(355, 178);
-            this.checkBoxTidakMotorBaru.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.checkBoxTidakMotorBaru.Margin = new System.Windows.Forms.Padding(2);
             this.checkBoxTidakMotorBaru.Name = "checkBoxTidakMotorBaru";
             this.checkBoxTidakMotorBaru.Size = new System.Drawing.Size(64, 20);
             this.checkBoxTidakMotorBaru.TabIndex = 42;
@@ -236,7 +222,7 @@
             // 
             this.checkBoxMotorBaru.AutoSize = true;
             this.checkBoxMotorBaru.Location = new System.Drawing.Point(245, 177);
-            this.checkBoxMotorBaru.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.checkBoxMotorBaru.Margin = new System.Windows.Forms.Padding(2);
             this.checkBoxMotorBaru.Name = "checkBoxMotorBaru";
             this.checkBoxMotorBaru.Size = new System.Drawing.Size(47, 20);
             this.checkBoxMotorBaru.TabIndex = 41;
@@ -263,7 +249,7 @@
             // 
             this.buttonKembali.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonKembali.Location = new System.Drawing.Point(35, 315);
-            this.buttonKembali.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonKembali.Margin = new System.Windows.Forms.Padding(4);
             this.buttonKembali.Name = "buttonKembali";
             this.buttonKembali.Size = new System.Drawing.Size(133, 43);
             this.buttonKembali.TabIndex = 36;
@@ -275,7 +261,7 @@
             // 
             this.buttonLanjut.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonLanjut.Location = new System.Drawing.Point(340, 315);
-            this.buttonLanjut.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonLanjut.Margin = new System.Windows.Forms.Padding(4);
             this.buttonLanjut.Name = "buttonLanjut";
             this.buttonLanjut.Size = new System.Drawing.Size(133, 43);
             this.buttonLanjut.TabIndex = 35;
@@ -303,7 +289,7 @@
             this.ClientSize = new System.Drawing.Size(545, 408);
             this.Controls.Add(this.panel2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.Name = "FormGassRideLanjut";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -323,8 +309,7 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label labelDriverWanita;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button buttonLanjut;

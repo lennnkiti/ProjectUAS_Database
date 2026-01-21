@@ -1,9 +1,10 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
-using MySql.Data.MySqlClient;
 
 
 namespace ClassPOS
@@ -19,7 +20,7 @@ namespace ClassPOS
         private string noTelp;
         private string username;
         private string password;
-        private int poin;
+        private double poin;
         private double saldo;
         private Status kodeStatus;
 
@@ -79,7 +80,7 @@ namespace ClassPOS
         public string Username { get => username; set => username = value; }
         public string Password { get => password; set => password = value; }
         public Status KodeStatus { get => kodeStatus; set => kodeStatus = value; }
-        public int Poin { get => poin; set => poin = value; }
+        public double Poin { get => poin; set => poin = value; }
         public double Saldo { get => saldo; set => saldo = value; }
 
         public static User BacaLogin(string username, string password)
@@ -139,7 +140,6 @@ namespace ClassPOS
 
             // 3. insert data
             string perintah = $"INSERT INTO `mydb`.`tuser` (`IdUser`, `Nama`, `TglLahir`, `Alamat`, `Email`, `Gender`, `NomorTelp`, `Username`, `Password`, `Poin`, `Saldo`, `KodeStatus`) VALUES('{objekTambah.UserID}', '{objekTambah.Nama}', '{objekTambah.TglLahir.ToString("yyyy-MM-dd")}', '{objekTambah.Alamat}', '{objekTambah.Email}', '{objekTambah.Gender}', '{objekTambah.NoTelp}', '{objekTambah.Username}', '{objekTambah.Password}', '{0}', '{0}', '{objekTambah.KodeStatus.IdStatus}');";
-
             Koneksi.JalankanPerintahDML(perintah);
         }
 
@@ -178,21 +178,28 @@ namespace ClassPOS
             if (total % 5000 != 0)
                 return false;
 
-            int poinDipakai = (int)(total / 500);
-            return Poin >= poinDipakai;
+            return Poin >= total;
         }
         public void KurangiPoin(double total)
         {
-            int poinDipakai = (int)(total / 500);
-
             string sql =
-                "UPDATE tuser SET Poin = Poin - " + poinDipakai +
+                "UPDATE tuser SET Poin = Poin - " + total +
                 " WHERE IdUser = '" + UserID + "'";
 
             Koneksi.JalankanPerintahDML(sql);
-            Poin -= poinDipakai;
+            Poin -= total;
         }
+        public static void TambahPoinTransaksi(User user, double totalHarga)
+        {
+            // Hitung poin: (Total / 1000) * 10
+            int poinBaru = ((int)totalHarga / 1000) * 10;
 
+            string sql = "UPDATE tuser SET Poin = Poin + " + poinBaru +
+                         " WHERE IdUser = '" + user.UserID + "'"; //
+
+            Koneksi.JalankanPerintahDML(sql);
+            user.Poin += poinBaru;
+        }
         public override string ToString()
         {
             return Nama;

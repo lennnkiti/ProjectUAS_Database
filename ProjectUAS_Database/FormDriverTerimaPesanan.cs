@@ -24,7 +24,7 @@ namespace ProjectUAS_Database
             dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
             labelDriver.Text = driverLogin.Nama;
 
-            if (dataGridViewPesanan.Columns.Count < 8)
+            if (dataGridViewPesanan.Columns.Count < 9)
             {
                 //menambah button edit pada dgv:
                 DataGridViewButtonColumn btnUbah = new DataGridViewButtonColumn();

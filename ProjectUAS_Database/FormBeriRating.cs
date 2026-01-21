@@ -30,8 +30,6 @@ namespace ProjectUAS_Database
 
         private void buttonSelesai_Click(object sender, EventArgs e)
         {
-            int rating = int.Parse(comboBoxRating.SelectedItem.ToString());
-
             if (comboBoxRating.SelectedItem == null)
             {
                 MessageBox.Show("Silakan pilih rating terlebih dahulu.");
@@ -39,13 +37,20 @@ namespace ProjectUAS_Database
             }
             else
             {
+                int rating = int.Parse(comboBoxRating.SelectedItem.ToString());
+                NotaGasLivery.TambahData(NotaGasLivery.GenerateNomorNota(), requestOrder.IdRequestOrder, rating);
+
+                RequestOrder.SelesaikanPesanan(requestOrder.IdRequestOrder);
+
                 NotaGasLivery.UpdateRating(requestOrder.IdRequestOrder, rating);
 
                 Driver.UpdateRating(requestOrder.Driver.KodeDriver, rating);
 
+                User.TambahPoinTransaksi(requestOrder.Pemesan, requestOrder.TotalHarga);
+
                 MessageBox.Show("Terima kasih telah memberikan rating!");
 
-                NotaGasLivery.TambahData(NotaGasLivery.GenerateNomorNota(), requestOrder.IdRequestOrder, rating);
+                
 
                 this.Close();
             }

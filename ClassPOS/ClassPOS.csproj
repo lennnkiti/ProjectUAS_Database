@@ -48,7 +48,6 @@
     <Compile Include="CancelOrder.cs" />
     <Compile Include="DetailNotaGasRide.cs" />
     <Compile Include="Driver.cs" />
-    <Compile Include="GassMon.cs" />
     <Compile Include="Kendaraan.cs" />
     <Compile Include="Koneksi.cs" />
     <Compile Include="Lokasi.cs" />
@@ -59,6 +58,7 @@
     <Compile Include="RequestOrder.cs" />
     <Compile Include="RequestOrderView.cs" />
     <Compile Include="Status.cs" />
+    <Compile Include="Tenan.cs" />
     <Compile Include="TopUp.cs" />
     <Compile Include="User.cs" />
   </ItemGroup>

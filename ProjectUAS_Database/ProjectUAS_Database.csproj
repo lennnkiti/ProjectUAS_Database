@@ -75,6 +75,12 @@
     <Compile Include="FormDapatDriver.Designer.cs">
       <DependentUpon>FormDapatDriver.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormDetailNotaPesanan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDetailNotaPesanan.Designer.cs">
+      <DependentUpon>FormDetailNotaPesanan.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormDriverTerimaPesanan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -86,6 +92,18 @@
     </Compile>
     <Compile Include="FormGassKan.Designer.cs">
       <DependentUpon>FormGassKan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormGassKanCari.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormGassKanCari.Designer.cs">
+      <DependentUpon>FormGassKanCari.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormGassKanLanjut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormGassKanLanjut.Designer.cs">
+      <DependentUpon>FormGassKanLanjut.cs</DependentUpon>
     </Compile>
     <Compile Include="FormGassRideCari.cs">
       <SubType>Form</SubType>
@@ -117,17 +135,23 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormNotaUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormNotaUser.Designer.cs">
+      <DependentUpon>FormNotaUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormTarikHonorDriver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormTarikHonorDriver.Designer.cs">
+      <DependentUpon>FormTarikHonorDriver.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormTopUp.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormTopUp.Designer.cs">
       <DependentUpon>FormTopUp.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormNotaGasRide.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormNotaGasRide.Designer.cs">
-      <DependentUpon>FormNotaGasRide.cs</DependentUpon>
     </Compile>
     <Compile Include="FormReport.cs">
       <SubType>Form</SubType>
@@ -158,11 +182,17 @@
     <EmbeddedResource Include="FormDapatDriver.resx">
       <DependentUpon>FormDapatDriver.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormDetailNotaPesanan.resx">
+      <DependentUpon>FormDetailNotaPesanan.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormDriverTerimaPesanan.resx">
       <DependentUpon>FormDriverTerimaPesanan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormGassKan.resx">
       <DependentUpon>FormGassKan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormGassKanLanjut.resx">
+      <DependentUpon>FormGassKanLanjut.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormGassRideCari.resx">
       <DependentUpon>FormGassRideCari.cs</DependentUpon>
@@ -179,11 +209,14 @@
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormNotaUser.resx">
+      <DependentUpon>FormNotaUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormTarikHonorDriver.resx">
+      <DependentUpon>FormTarikHonorDriver.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormTopUp.resx">
       <DependentUpon>FormTopUp.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormNotaGasRide.resx">
-      <DependentUpon>FormNotaGasRide.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormReport.resx">
       <DependentUpon>FormReport.cs</DependentUpon>

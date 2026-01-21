@@ -10,16 +10,11 @@ using System.Windows.Forms;
 
 namespace ProjectUAS_Database
 {
-    public partial class FormNotaGasRide : Form
+    public partial class FormGassKanLanjut : Form
     {
-        public FormNotaGasRide()
+        public FormGassKanLanjut()
         {
             InitializeComponent();
-        }
-
-        private void FormNotaGasRide_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

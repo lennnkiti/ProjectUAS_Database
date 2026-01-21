@@ -144,6 +144,7 @@
             this.buttonBatal.TabIndex = 77;
             this.buttonBatal.Text = "Batal";
             this.buttonBatal.UseVisualStyleBackColor = true;
+            this.buttonBatal.Click += new System.EventHandler(this.buttonBatal_Click);
             // 
             // comboBoxAlasan
             // 

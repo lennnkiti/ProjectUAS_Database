@@ -44,6 +44,19 @@ namespace ProjectUAS_Database
         
         private void FormGassRideLanjut_Load(object sender, EventArgs e)
         {
+            if (userLogin.Gender == "Wanita")
+            {
+                checkBoxWanita.Visible = true;
+                checkBoxBukanWanita.Visible = true;
+                labelDriverWanita.Visible = true;
+                
+            }
+            else
+            {
+                checkBoxWanita.Visible = false;
+                checkBoxBukanWanita.Visible = false;
+                labelDriverWanita.Visible = false;
+            }
             List<Lokasi> listLokasi = Lokasi.BacaData();
             
             comboBoxTitikJemput.DataSource = Lokasi.BacaData();

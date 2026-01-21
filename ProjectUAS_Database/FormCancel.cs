@@ -43,5 +43,10 @@ namespace ProjectUAS_Database
             labelPlatNomor.Text = requestOrder.Kendaraan.PlatNomor;
 
         }
+
+        private void buttonBatal_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

@@ -29,13 +29,14 @@ namespace ProjectUAS_Database
         private void buttonPesan_Click(object sender, EventArgs e)
         {
             double total = requestOrder.TotalHarga;
-            MessageBox.Show("Total bayar: " + total);
-            // 1. harus pilih metode bayar
             if (!radioButtonGasmon.Checked && !radioButtonPoin.Checked)
             {
                 MessageBox.Show("Pilih metode pembayaran!");
                 return;
             }
+            MessageBox.Show("Total bayar: " + total);
+            // 1. harus pilih metode bayar
+            
 
             // 2. BAYAR SALDO
             if (radioButtonGasmon.Checked)
@@ -45,8 +46,9 @@ namespace ProjectUAS_Database
                     MessageBox.Show("Saldo tidak cukup!");
                     return;
                 }
-
+                requestOrder.MetodePembayaran = "GasMon";
                 userLogin.KurangiSaldo(total);
+                requestOrder.StatusOrder = "Menunggu";
             }
 
             // 3. BAYAR POIN
@@ -57,12 +59,13 @@ namespace ProjectUAS_Database
                     MessageBox.Show("Poin tidak cukup atau nominal harus kelipatan 5.000!");
                     return;
                 }
-
+                requestOrder.MetodePembayaran = "Poin";
                 userLogin.KurangiPoin(total);
+                requestOrder.StatusOrder = "Menunggu";
             }
             // simpan ke DB
             RequestOrder.TambahData(requestOrder);
-            requestOrder.StatusOrder = "Menunggu";
+            
 
             MessageBox.Show("Menunggu driver menerima pesanan");
             this.Close();
@@ -75,6 +78,21 @@ namespace ProjectUAS_Database
 
         private void FormGassRideCari_Load(object sender, EventArgs e)
         {
+            if (userLogin.Gender == "Wanita")
+            {
+                labelDriverWanita.Visible = true;
+                labelBiayaDriverWanita.Visible = true;
+                labelTitikDua.Visible = true;
+                labelRPDriverWanita.Visible = true;
+            }
+            else
+            {
+                labelTambahanBiaya.Visible = false;
+                labelDriverWanita.Visible = false;
+                labelBiayaDriverWanita.Visible = false;
+                labelTitikDua.Visible = false;
+                labelRPDriverWanita.Visible = false;
+            }
             requestOrder.HitungTotalHarga();
             // TAMPIL KE UI
             labelJarak.Text = requestOrder.JarakKM + " KM";
@@ -90,6 +108,11 @@ namespace ProjectUAS_Database
         }
 
         private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label27_Click(object sender, EventArgs e)
         {
 
         }

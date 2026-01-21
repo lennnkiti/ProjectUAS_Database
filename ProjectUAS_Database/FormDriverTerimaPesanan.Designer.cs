@@ -31,58 +31,50 @@
             this.label1 = new System.Windows.Forms.Label();
             this.labelDriver = new System.Windows.Forms.Label();
             this.dataGridViewPesanan = new System.Windows.Forms.DataGridView();
-            this.buttonRefresh = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPesanan)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(743, 43);
+            this.label1.Location = new System.Drawing.Point(495, 28);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(216, 25);
+            this.label1.Size = new System.Drawing.Size(136, 16);
             this.label1.TabIndex = 0;
             this.label1.Text = "SELAMAT DATANG, ";
             // 
             // labelDriver
             // 
             this.labelDriver.AutoSize = true;
-            this.labelDriver.Location = new System.Drawing.Point(954, 43);
+            this.labelDriver.Location = new System.Drawing.Point(636, 28);
+            this.labelDriver.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labelDriver.Name = "labelDriver";
-            this.labelDriver.Size = new System.Drawing.Size(98, 25);
+            this.labelDriver.Size = new System.Drawing.Size(61, 16);
             this.labelDriver.TabIndex = 1;
             this.labelDriver.Text = "KONTOL";
             // 
             // dataGridViewPesanan
             // 
             this.dataGridViewPesanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewPesanan.Location = new System.Drawing.Point(34, 120);
+            this.dataGridViewPesanan.Location = new System.Drawing.Point(23, 77);
+            this.dataGridViewPesanan.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridViewPesanan.Name = "dataGridViewPesanan";
             this.dataGridViewPesanan.RowHeadersWidth = 82;
             this.dataGridViewPesanan.RowTemplate.Height = 33;
-            this.dataGridViewPesanan.Size = new System.Drawing.Size(1083, 396);
+            this.dataGridViewPesanan.Size = new System.Drawing.Size(722, 253);
             this.dataGridViewPesanan.TabIndex = 2;
             this.dataGridViewPesanan.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
-            // buttonRefresh
-            // 
-            this.buttonRefresh.Location = new System.Drawing.Point(34, 605);
-            this.buttonRefresh.Name = "buttonRefresh";
-            this.buttonRefresh.Size = new System.Drawing.Size(180, 61);
-            this.buttonRefresh.TabIndex = 3;
-            this.buttonRefresh.Text = "Refresh";
-            this.buttonRefresh.UseVisualStyleBackColor = true;
-            this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
-            // 
             // FormDriverTerimaPesanan
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1158, 783);
-            this.Controls.Add(this.buttonRefresh);
+            this.ClientSize = new System.Drawing.Size(772, 501);
             this.Controls.Add(this.dataGridViewPesanan);
             this.Controls.Add(this.labelDriver);
             this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FormDriverTerimaPesanan";
             this.Text = "FormDriverTerimaPesanan";
             this.Load += new System.EventHandler(this.FormDriverTerimaPesanan_Load);
@@ -97,6 +89,5 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label labelDriver;
         private System.Windows.Forms.DataGridView dataGridViewPesanan;
-        private System.Windows.Forms.Button buttonRefresh;
     }
 }

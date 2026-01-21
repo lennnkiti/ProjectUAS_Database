@@ -43,17 +43,14 @@
             this.label10 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.comboBoxDiskon = new System.Windows.Forms.ComboBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
             this.label34 = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
             this.label28 = new System.Windows.Forms.Label();
             this.labelBiayaMotorBaru = new System.Windows.Forms.Label();
-            this.label30 = new System.Windows.Forms.Label();
-            this.label31 = new System.Windows.Forms.Label();
-            this.label32 = new System.Windows.Forms.Label();
-            this.label27 = new System.Windows.Forms.Label();
+            this.labelRPDriverWanita = new System.Windows.Forms.Label();
+            this.labelTitikDua = new System.Windows.Forms.Label();
+            this.labelTambahanBiaya = new System.Windows.Forms.Label();
+            this.labelDriverWanita = new System.Windows.Forms.Label();
             this.labelBiayaDriverWanita = new System.Windows.Forms.Label();
             this.label26 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
@@ -62,7 +59,7 @@
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
-            this.label18 = new System.Windows.Forms.Label();
+            this.labelTambahanBiayaMot = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.label21 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
@@ -93,17 +90,14 @@
             this.panel3.Controls.Add(this.label10);
             this.panel3.Controls.Add(this.label8);
             this.panel3.Controls.Add(this.label5);
-            this.panel3.Controls.Add(this.comboBoxDiskon);
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.label34);
             this.panel3.Controls.Add(this.label33);
             this.panel3.Controls.Add(this.label28);
             this.panel3.Controls.Add(this.labelBiayaMotorBaru);
-            this.panel3.Controls.Add(this.label30);
-            this.panel3.Controls.Add(this.label31);
-            this.panel3.Controls.Add(this.label32);
-            this.panel3.Controls.Add(this.label27);
+            this.panel3.Controls.Add(this.labelRPDriverWanita);
+            this.panel3.Controls.Add(this.labelTitikDua);
+            this.panel3.Controls.Add(this.labelTambahanBiaya);
+            this.panel3.Controls.Add(this.labelDriverWanita);
             this.panel3.Controls.Add(this.labelBiayaDriverWanita);
             this.panel3.Controls.Add(this.label26);
             this.panel3.Controls.Add(this.label24);
@@ -112,7 +106,7 @@
             this.panel3.Controls.Add(this.label6);
             this.panel3.Controls.Add(this.label7);
             this.panel3.Controls.Add(this.label17);
-            this.panel3.Controls.Add(this.label18);
+            this.panel3.Controls.Add(this.labelTambahanBiayaMot);
             this.panel3.Controls.Add(this.label19);
             this.panel3.Controls.Add(this.label21);
             this.panel3.Controls.Add(this.label23);
@@ -152,7 +146,7 @@
             this.labelLokasiTujuan.AutoSize = true;
             this.labelLokasiTujuan.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelLokasiTujuan.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelLokasiTujuan.Location = new System.Drawing.Point(229, 307);
+            this.labelLokasiTujuan.Location = new System.Drawing.Point(207, 289);
             this.labelLokasiTujuan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelLokasiTujuan.Name = "labelLokasiTujuan";
             this.labelLokasiTujuan.Size = new System.Drawing.Size(141, 28);
@@ -164,7 +158,7 @@
             this.labelLokasiAwal.AutoSize = true;
             this.labelLokasiAwal.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelLokasiAwal.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelLokasiAwal.Location = new System.Drawing.Point(226, 252);
+            this.labelLokasiAwal.Location = new System.Drawing.Point(212, 261);
             this.labelLokasiAwal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelLokasiAwal.Name = "labelLokasiAwal";
             this.labelLokasiAwal.Size = new System.Drawing.Size(124, 28);
@@ -174,7 +168,7 @@
             // radioButtonPoin
             // 
             this.radioButtonPoin.AutoSize = true;
-            this.radioButtonPoin.Location = new System.Drawing.Point(347, 339);
+            this.radioButtonPoin.Location = new System.Drawing.Point(322, 428);
             this.radioButtonPoin.Margin = new System.Windows.Forms.Padding(2);
             this.radioButtonPoin.Name = "radioButtonPoin";
             this.radioButtonPoin.Size = new System.Drawing.Size(55, 20);
@@ -186,7 +180,7 @@
             // radioButtonGasmon
             // 
             this.radioButtonGasmon.AutoSize = true;
-            this.radioButtonGasmon.Location = new System.Drawing.Point(240, 339);
+            this.radioButtonGasmon.Location = new System.Drawing.Point(239, 428);
             this.radioButtonGasmon.Margin = new System.Windows.Forms.Padding(2);
             this.radioButtonGasmon.Name = "radioButtonGasmon";
             this.radioButtonGasmon.Size = new System.Drawing.Size(79, 20);
@@ -213,7 +207,7 @@
             this.labelPoin.AutoSize = true;
             this.labelPoin.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelPoin.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelPoin.Location = new System.Drawing.Point(229, 420);
+            this.labelPoin.Location = new System.Drawing.Point(232, 374);
             this.labelPoin.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelPoin.Name = "labelPoin";
             this.labelPoin.Size = new System.Drawing.Size(48, 28);
@@ -237,7 +231,7 @@
             this.label13.AutoSize = true;
             this.label13.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label13.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(29, 420);
+            this.label13.Location = new System.Drawing.Point(29, 374);
             this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(52, 28);
@@ -249,7 +243,7 @@
             this.labelSaldo.AutoSize = true;
             this.labelSaldo.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelSaldo.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelSaldo.Location = new System.Drawing.Point(283, 374);
+            this.labelSaldo.Location = new System.Drawing.Point(283, 331);
             this.labelSaldo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelSaldo.Name = "labelSaldo";
             this.labelSaldo.Size = new System.Drawing.Size(84, 28);
@@ -261,7 +255,7 @@
             this.label10.AutoSize = true;
             this.label10.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label10.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(235, 374);
+            this.label10.Location = new System.Drawing.Point(235, 331);
             this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(48, 28);
@@ -285,50 +279,12 @@
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(29, 374);
+            this.label5.Location = new System.Drawing.Point(32, 331);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(62, 28);
             this.label5.TabIndex = 55;
             this.label5.Text = "Saldo";
-            // 
-            // comboBoxDiskon
-            // 
-            this.comboBoxDiskon.FormattingEnabled = true;
-            this.comboBoxDiskon.Items.AddRange(new object[] {
-            "10%",
-            "20%",
-            "30%",
-            "50%"});
-            this.comboBoxDiskon.Location = new System.Drawing.Point(235, 282);
-            this.comboBoxDiskon.Margin = new System.Windows.Forms.Padding(4);
-            this.comboBoxDiskon.Name = "comboBoxDiskon";
-            this.comboBoxDiskon.Size = new System.Drawing.Size(212, 24);
-            this.comboBoxDiskon.TabIndex = 53;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(208, 280);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(17, 28);
-            this.label2.TabIndex = 51;
-            this.label2.Text = ":";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(29, 280);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(75, 28);
-            this.label1.TabIndex = 50;
-            this.label1.Text = "Diskon";
             // 
             // label34
             // 
@@ -347,7 +303,7 @@
             this.label33.AutoSize = true;
             this.label33.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label33.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label33.Location = new System.Drawing.Point(29, 336);
+            this.label33.Location = new System.Drawing.Point(29, 420);
             this.label33.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label33.Name = "label33";
             this.label33.Size = new System.Drawing.Size(112, 28);
@@ -359,7 +315,7 @@
             this.label28.AutoSize = true;
             this.label28.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.label28.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label28.Location = new System.Drawing.Point(29, 216);
+            this.label28.Location = new System.Drawing.Point(29, 150);
             this.label28.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label28.Name = "label28";
             this.label28.Size = new System.Drawing.Size(115, 28);
@@ -371,67 +327,68 @@
             this.labelBiayaMotorBaru.AutoSize = true;
             this.labelBiayaMotorBaru.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelBiayaMotorBaru.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelBiayaMotorBaru.Location = new System.Drawing.Point(276, 216);
+            this.labelBiayaMotorBaru.Location = new System.Drawing.Point(283, 148);
             this.labelBiayaMotorBaru.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelBiayaMotorBaru.Name = "labelBiayaMotorBaru";
             this.labelBiayaMotorBaru.Size = new System.Drawing.Size(60, 28);
             this.labelBiayaMotorBaru.TabIndex = 45;
             this.labelBiayaMotorBaru.Text = "5000";
             // 
-            // label30
+            // labelRPDriverWanita
             // 
-            this.label30.AutoSize = true;
-            this.label30.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label30.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label30.Location = new System.Drawing.Point(235, 216);
-            this.label30.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label30.Name = "label30";
-            this.label30.Size = new System.Drawing.Size(48, 28);
-            this.label30.TabIndex = 46;
-            this.label30.Text = "Rp. ";
+            this.labelRPDriverWanita.AutoSize = true;
+            this.labelRPDriverWanita.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelRPDriverWanita.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelRPDriverWanita.Location = new System.Drawing.Point(235, 216);
+            this.labelRPDriverWanita.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelRPDriverWanita.Name = "labelRPDriverWanita";
+            this.labelRPDriverWanita.Size = new System.Drawing.Size(48, 28);
+            this.labelRPDriverWanita.TabIndex = 46;
+            this.labelRPDriverWanita.Text = "Rp. ";
             // 
-            // label31
+            // labelTitikDua
             // 
-            this.label31.AutoSize = true;
-            this.label31.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label31.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label31.Location = new System.Drawing.Point(208, 216);
-            this.label31.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label31.Name = "label31";
-            this.label31.Size = new System.Drawing.Size(17, 28);
-            this.label31.TabIndex = 44;
-            this.label31.Text = ":";
+            this.labelTitikDua.AutoSize = true;
+            this.labelTitikDua.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelTitikDua.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTitikDua.Location = new System.Drawing.Point(208, 216);
+            this.labelTitikDua.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelTitikDua.Name = "labelTitikDua";
+            this.labelTitikDua.Size = new System.Drawing.Size(17, 28);
+            this.labelTitikDua.TabIndex = 44;
+            this.labelTitikDua.Text = ":";
             // 
-            // label32
+            // labelTambahanBiaya
             // 
-            this.label32.AutoSize = true;
-            this.label32.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label32.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label32.Location = new System.Drawing.Point(29, 189);
-            this.label32.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(158, 28);
-            this.label32.TabIndex = 43;
-            this.label32.Text = "Tambahan Biaya";
+            this.labelTambahanBiaya.AutoSize = true;
+            this.labelTambahanBiaya.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelTambahanBiaya.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTambahanBiaya.Location = new System.Drawing.Point(29, 189);
+            this.labelTambahanBiaya.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelTambahanBiaya.Name = "labelTambahanBiaya";
+            this.labelTambahanBiaya.Size = new System.Drawing.Size(158, 28);
+            this.labelTambahanBiaya.TabIndex = 43;
+            this.labelTambahanBiaya.Text = "Tambahan Biaya";
             // 
-            // label27
+            // labelDriverWanita
             // 
-            this.label27.AutoSize = true;
-            this.label27.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label27.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label27.Location = new System.Drawing.Point(29, 148);
-            this.label27.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(134, 28);
-            this.label27.TabIndex = 42;
-            this.label27.Text = "Driver Wanita";
+            this.labelDriverWanita.AutoSize = true;
+            this.labelDriverWanita.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelDriverWanita.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelDriverWanita.Location = new System.Drawing.Point(29, 217);
+            this.labelDriverWanita.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelDriverWanita.Name = "labelDriverWanita";
+            this.labelDriverWanita.Size = new System.Drawing.Size(134, 28);
+            this.labelDriverWanita.TabIndex = 42;
+            this.labelDriverWanita.Text = "Driver Wanita";
+            this.labelDriverWanita.Click += new System.EventHandler(this.label27_Click);
             // 
             // labelBiayaDriverWanita
             // 
             this.labelBiayaDriverWanita.AutoSize = true;
             this.labelBiayaDriverWanita.BackColor = System.Drawing.Color.PaleGoldenrod;
             this.labelBiayaDriverWanita.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelBiayaDriverWanita.Location = new System.Drawing.Point(276, 148);
+            this.labelBiayaDriverWanita.Location = new System.Drawing.Point(276, 216);
             this.labelBiayaDriverWanita.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelBiayaDriverWanita.Name = "labelBiayaDriverWanita";
             this.labelBiayaDriverWanita.Size = new System.Drawing.Size(60, 28);
@@ -523,17 +480,17 @@
             this.label17.TabIndex = 31;
             this.label17.Text = ":";
             // 
-            // label18
+            // labelTambahanBiayaMot
             // 
-            this.label18.AutoSize = true;
-            this.label18.BackColor = System.Drawing.Color.PaleGoldenrod;
-            this.label18.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(29, 122);
-            this.label18.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(158, 28);
-            this.label18.TabIndex = 26;
-            this.label18.Text = "Tambahan Biaya";
+            this.labelTambahanBiayaMot.AutoSize = true;
+            this.labelTambahanBiayaMot.BackColor = System.Drawing.Color.PaleGoldenrod;
+            this.labelTambahanBiayaMot.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTambahanBiayaMot.Location = new System.Drawing.Point(29, 122);
+            this.labelTambahanBiayaMot.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelTambahanBiayaMot.Name = "labelTambahanBiayaMot";
+            this.labelTambahanBiayaMot.Size = new System.Drawing.Size(158, 28);
+            this.labelTambahanBiayaMot.TabIndex = 26;
+            this.labelTambahanBiayaMot.Text = "Tambahan Biaya";
             // 
             // label19
             // 
@@ -675,10 +632,10 @@
         private System.Windows.Forms.Label label33;
         private System.Windows.Forms.Label label28;
         private System.Windows.Forms.Label labelBiayaMotorBaru;
-        private System.Windows.Forms.Label label30;
-        private System.Windows.Forms.Label label31;
-        private System.Windows.Forms.Label label32;
-        private System.Windows.Forms.Label label27;
+        private System.Windows.Forms.Label labelRPDriverWanita;
+        private System.Windows.Forms.Label labelTitikDua;
+        private System.Windows.Forms.Label labelTambahanBiaya;
+        private System.Windows.Forms.Label labelDriverWanita;
         private System.Windows.Forms.Label labelBiayaDriverWanita;
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.Label label24;
@@ -687,7 +644,7 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.Label labelTambahanBiayaMot;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.Label label23;
@@ -697,9 +654,6 @@
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label20;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ComboBox comboBoxDiskon;
         private System.Windows.Forms.Label labelSaldo;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label8;

@@ -11,43 +11,41 @@ namespace ClassPOS
     {
         private string nomorNota;
         private RequestOrder request;
-        private DateTime tanggalTransaksi;
         private DateTime waktuSelesai;
+        private string metodePembayaran;
+        private double totalHarga;
         private double rating;
+        private List<DetailNotaGasRide> listDetail;
 
-        public NotaGasLivery(string nomorNota, RequestOrder request, DateTime tanggalTransaksi, DateTime waktuSelesai, double rating)
+        public NotaGasLivery()
+        {
+            this.NomorNota = "";
+            this.Request = null;
+            this.TotalHarga = 0;
+            this.WaktuSelesai = DateTime.Now;
+            this.Rating = 0;
+            this.MetodePembayaran = "";
+            this.ListDetail = new List<DetailNotaGasRide>();
+        }
+
+        public NotaGasLivery(string nomorNota, RequestOrder request, double totalHarga, DateTime waktuSelesai, double rating, string metodePembayaran, List<DetailNotaGasRide> listDetail)
         {
             this.NomorNota = nomorNota;
             this.Request = request;
-            this.TanggalTransaksi = tanggalTransaksi;
+            this.TotalHarga = totalHarga;
             this.WaktuSelesai = waktuSelesai;
             this.Rating = rating;
+            this.MetodePembayaran = metodePembayaran;
+            this.ListDetail = listDetail;
         }
 
         public string NomorNota { get => nomorNota; set => nomorNota = value; }
         public RequestOrder Request { get => request; set => request = value; }
-        public DateTime TanggalTransaksi { get => tanggalTransaksi; set => tanggalTransaksi = value; }
         public DateTime WaktuSelesai { get => waktuSelesai; set => waktuSelesai = value; }
         public double Rating { get => rating; set => rating = value; }
-
-        public static void BuatNotaDariRequest(RequestOrder req)
-        {
-            string sql =
-                "INSERT INTO tnotagaslivery " +
-                "(NomorNota, IDRequestOrder, IdUser, KodeDriver, IdKendaraan, " +
-                "LokasiAwal, LokasiAkhir, JarakKM, TotalHarga, WaktuTransaksi) VALUES (" +
-                "'" + GenerateNomorNota() + "', " +
-                "'" + req.IdRequestOrder + "', " +
-                "'" + req.Pemesan.UserID + "', " +
-                "'" + req.Driver.KodeDriver + "', " +
-                "'" + req.Kendaraan.IdKendaraan + "', " +
-                "'" + req.LokasiAwal.IdLokasi + "', " +
-                "'" + req.LokasiAkhir.IdLokasi + "', " +
-                req.JarakKM + ", " +
-                req.TotalHarga + ", NOW())";
-
-            Koneksi.JalankanPerintahDML(sql);
-        }
+        public double TotalHarga { get => totalHarga; set => totalHarga = value; }
+        public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
+        public List<DetailNotaGasRide> ListDetail { get => listDetail; set => listDetail = value; }
 
         public static string GenerateNomorNota()
         {
@@ -83,17 +81,15 @@ namespace ClassPOS
         {
             string sql =
                 "INSERT INTO tnotagaslivery " +
-                "(NomorNota, TanggalTransaksi, WaktuTransaksiAkhir, MetodePembayaran, Rating, IDRequestOrder) VALUES (" +
+                "(NomorNota, WaktuTransaksiAkhir, Rating, IDRequestOrder) VALUES (" +
                 "'" + nomorNota + "', " +
-                "'" + DateTime.Now.ToString("yyyy-MM-dd") + "', " +
                 "'" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "', " +
-                "'GasMon', " +
                 rating + ", " +
                 "'" + idRequestOrder + "')";
 
             Koneksi.JalankanPerintahDML(sql);
         }
 
-        
+
     }
 }

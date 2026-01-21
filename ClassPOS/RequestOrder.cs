@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Schema;
@@ -15,6 +16,7 @@ namespace ClassPOS
         private string jenisLayanan;
         private Driver driver;
         private Kendaraan kendaraan;
+        private string metodePembayaran;
 
         private Lokasi lokasiAwal;
         private Lokasi lokasiAkhir;
@@ -68,12 +70,32 @@ namespace ClassPOS
         public bool IsRequestMotorBaru { get => isRequestMotorBaru; set => isRequestMotorBaru = value; }
         public Driver Driver { get => driver; set => driver = value; }
         public Kendaraan Kendaraan { get => kendaraan; set => kendaraan = value; }
+        public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
 
         public static void TambahData(RequestOrder objekTambah)
         {
-            // 1. Susun perintah SQL
-            // Sesuaikan nama kolom dengan tabel trequestorder di database-mu
-            string perintah = $"INSERT INTO trequestorder(IDRequestOrder, IdUser, JenisLayanan, LokasiAwal, LokasiAkhir, WaktuRequest, StatusRequest, JarakKM, TotalHarga) " +
+            string wanita = "0";
+            string motorBaru = "0";
+
+            // 2. Pengecekan basic menggunakan IF-ELSE
+            if (objekTambah.IsRequestWanita == true)
+            {
+                wanita = "1";
+            }
+            else
+            {
+                wanita = "0";
+            }
+
+            if (objekTambah.IsRequestMotorBaru == true)
+            {
+                motorBaru = "1";
+            }
+            else
+            {
+                motorBaru = "0";
+            }
+            string perintah = $"INSERT INTO trequestorder(IDRequestOrder, IdUser, JenisLayanan, LokasiAwal, LokasiAkhir, WaktuRequest, StatusRequest, JarakKM, TotalHarga, MetodePembayaran, DriverWanita, MotorBaru) " +
                          "VALUES ('" + objekTambah.IdRequestOrder + "', '" +
                                        objekTambah.Pemesan.UserID + "', '" +
                                        objekTambah.JenisLayanan + "', '" +
@@ -82,10 +104,14 @@ namespace ClassPOS
                                        objekTambah.WaktuOrder.ToString("yyyy-MM-dd HH:mm:ss") + "', '" +
                                        objekTambah.StatusOrder + "', '" +
                                        objekTambah.JarakKM + "', '" +
-                                       objekTambah.TotalHarga + "')";
-
-            // 2. Jalankan perintah melalui class Koneksi
+                                       objekTambah.TotalHarga + "', '" +
+                                       objekTambah.MetodePembayaran + "', " +
+                                    wanita + ", " +
+                                    motorBaru + ")";
             Koneksi.JalankanPerintahDML(perintah);
+            
+            // 2. Jalankan perintah melalui class Koneksi
+
 
             // Catatan: Jika kamu menambahkan kolom request khusus (Wanita/Motor Baru) 
             // di tabel database, jangan lupa masukkan juga ke query di atas.
@@ -196,17 +222,6 @@ namespace ClassPOS
 
             return null;
         }
-        public static void UpdateStatusSelesai(string idRequestOrder)
-        {
-            {
-                string perintah =
-                    "UPDATE trequestorder SET " +
-                    "StatusRequest = 'Selesai' " +
-                    "WHERE IDRequestOrder = '" + idRequestOrder + "'";
-
-                Koneksi.JalankanPerintahDML(perintah);
-            }
-        }
 
        public static double HitungJarak(Lokasi a, Lokasi b)
         {
@@ -230,8 +245,8 @@ namespace ClassPOS
             TimeSpan t = waktu.TimeOfDay;
 
             bool jamSibuk =
-                (t >= new TimeSpan(6, 0, 0) && t < new TimeSpan(8, 0, 2)) ||
-                (t >= new TimeSpan(16, 0, 0) && t < new TimeSpan(18, 0, 2));
+                (t >= new TimeSpan(6, 0, 0) && t < new TimeSpan(8, 0, 59)) ||
+                (t >= new TimeSpan(16, 0, 0) && t < new TimeSpan(18, 0, 59));
 
             if (jamSibuk)
                 return jarak * 2000;

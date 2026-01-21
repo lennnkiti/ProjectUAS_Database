@@ -20,7 +20,7 @@ namespace ProjectUAS_Database
 
         private void buttonSignUp_Click(object sender, EventArgs e)
         {
-            if(radioButtonUser.Checked == true)
+             if(radioButtonUser.Checked == true)
             {
                 if (textBoxPassword.Text == textBoxReEnterPassword.Text)
                 {

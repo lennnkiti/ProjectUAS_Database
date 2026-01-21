@@ -196,7 +196,7 @@
             this.label3.Location = new System.Drawing.Point(61, 32);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(479, 51);
+            this.label3.Size = new System.Drawing.Size(474, 49);
             this.label3.TabIndex = 14;
             this.label3.Text = "SignIn To Your Account!";
             // 
@@ -225,7 +225,9 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.panel3);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.MaximizeBox = false;
             this.Name = "FormLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "LOGIN";

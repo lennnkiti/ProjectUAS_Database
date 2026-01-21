@@ -38,7 +38,7 @@
             // dgvDataHistory
             // 
             this.dgvDataHistory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDataHistory.Location = new System.Drawing.Point(129, 110);
+            this.dgvDataHistory.Location = new System.Drawing.Point(129, 137);
             this.dgvDataHistory.Name = "dgvDataHistory";
             this.dgvDataHistory.RowHeadersWidth = 51;
             this.dgvDataHistory.RowTemplate.Height = 24;
@@ -48,21 +48,21 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.SystemColors.Window;
+            this.panel1.BackColor = System.Drawing.Color.Khaki;
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(205, 13);
+            this.panel1.Location = new System.Drawing.Point(129, 31);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(439, 76);
+            this.panel1.Size = new System.Drawing.Size(600, 76);
             this.panel1.TabIndex = 66;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.SystemColors.Window;
+            this.label1.BackColor = System.Drawing.Color.Khaki;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(151, 14);
+            this.label1.Location = new System.Drawing.Point(223, 18);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(146, 41);
@@ -73,7 +73,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(848, 494);
+            this.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.ClientSize = new System.Drawing.Size(848, 531);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.dgvDataHistory);
             this.Name = "FormHistory";

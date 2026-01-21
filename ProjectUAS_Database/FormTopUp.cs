@@ -34,7 +34,7 @@ namespace ProjectUAS_Database
             TopUp topup = new TopUp(TopUp.GenerateIdTopUp(), userLogin, nominalTopUp, DateTime.Now, metodePembayaran);
 
             TopUp.TambahTopUp(topup);
-            TopUp.UpdateSaldoUser(topup);
+            topup.TopupSaldo(topup);
 
             userLogin.Saldo += nominalTopUp;
 

@@ -173,6 +173,14 @@ namespace ClassPOS
             Saldo -= total;
         }
 
+        public void UpdateSaldoUser(double total)
+        {
+            string sql =
+                "UPDATE tuser SET Saldo = Saldo + " + total +
+                " WHERE IdUser = '" + UserID + "'";
+            Koneksi.JalankanPerintahDML(sql);
+        }
+
         public bool PoinCukup(double total)
         {
             if (total % 5000 != 0)

@@ -43,12 +43,10 @@ namespace ClassPOS
 
             Koneksi.JalankanPerintahDML(sql1);
         }
-        public static void UpdateSaldoUser(TopUp topup)
+
+        public void TopupSaldo(TopUp nominalTopup)
         {
-            string sql =
-                "UPDATE tuser SET Saldo = Saldo + " + topup.NominalTopUp +
-                " WHERE IdUser = '" + topup.UserTopUp.UserID + "'";
-            Koneksi.JalankanPerintahDML(sql);
+            userTopUp.UpdateSaldoUser(nominalTopUp);
         }
 
         public static string GenerateIdTopUp()

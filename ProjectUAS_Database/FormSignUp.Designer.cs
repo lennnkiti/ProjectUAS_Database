@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormSignUp));
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
             this.labelHeader = new System.Windows.Forms.Label();
             this.textBoxAlamat = new System.Windows.Forms.TextBox();
             this.labelPassword = new System.Windows.Forms.Label();
@@ -53,10 +55,9 @@
             this.radioButtonUser = new System.Windows.Forms.RadioButton();
             this.radioButtonDriver = new System.Windows.Forms.RadioButton();
             this.radioButtonTenan = new System.Windows.Forms.RadioButton();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -65,25 +66,46 @@
             // panel1
             // 
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
-            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.panel1.Controls.Add(this.label9);
             this.panel1.Controls.Add(this.label8);
             this.panel1.Location = new System.Drawing.Point(37, 42);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1020, 724);
+            this.panel1.Size = new System.Drawing.Size(1020, 748);
             this.panel1.TabIndex = 15;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 22.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Location = new System.Drawing.Point(58, 125);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(348, 50);
+            this.label9.TabIndex = 1;
+            this.label9.Text = "Simplifying your life";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Font = new System.Drawing.Font("Times New Roman", 60F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(21, 12);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(536, 114);
+            this.label8.TabIndex = 0;
+            this.label8.Text = "Gass-Livery";
             // 
             // labelHeader
             // 
             this.labelHeader.AutoSize = true;
             this.labelHeader.BackColor = System.Drawing.Color.Transparent;
-            this.labelHeader.Font = new System.Drawing.Font("Microsoft Sans Serif", 25.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelHeader.Font = new System.Drawing.Font("Times New Roman", 25.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelHeader.ForeColor = System.Drawing.Color.Black;
             this.labelHeader.Location = new System.Drawing.Point(134, 28);
             this.labelHeader.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelHeader.Name = "labelHeader";
-            this.labelHeader.Size = new System.Drawing.Size(372, 52);
+            this.labelHeader.Size = new System.Drawing.Size(342, 49);
             this.labelHeader.TabIndex = 14;
             this.labelHeader.Text = "Get Started Now!";
             // 
@@ -272,7 +294,7 @@
             this.buttonSignUp.BackColor = System.Drawing.Color.Khaki;
             this.buttonSignUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
             this.buttonSignUp.ForeColor = System.Drawing.Color.Black;
-            this.buttonSignUp.Location = new System.Drawing.Point(36, 502);
+            this.buttonSignUp.Location = new System.Drawing.Point(36, 522);
             this.buttonSignUp.Margin = new System.Windows.Forms.Padding(4);
             this.buttonSignUp.Name = "buttonSignUp";
             this.buttonSignUp.Size = new System.Drawing.Size(541, 44);
@@ -306,7 +328,7 @@
             this.radioButtonUser.AutoSize = true;
             this.radioButtonUser.BackColor = System.Drawing.Color.Beige;
             this.radioButtonUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioButtonUser.Location = new System.Drawing.Point(172, 432);
+            this.radioButtonUser.Location = new System.Drawing.Point(172, 446);
             this.radioButtonUser.Name = "radioButtonUser";
             this.radioButtonUser.Size = new System.Drawing.Size(74, 29);
             this.radioButtonUser.TabIndex = 31;
@@ -319,7 +341,7 @@
             this.radioButtonDriver.AutoSize = true;
             this.radioButtonDriver.BackColor = System.Drawing.Color.Beige;
             this.radioButtonDriver.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioButtonDriver.Location = new System.Drawing.Point(322, 432);
+            this.radioButtonDriver.Location = new System.Drawing.Point(322, 446);
             this.radioButtonDriver.Name = "radioButtonDriver";
             this.radioButtonDriver.Size = new System.Drawing.Size(84, 29);
             this.radioButtonDriver.TabIndex = 32;
@@ -332,35 +354,13 @@
             this.radioButtonTenan.AutoSize = true;
             this.radioButtonTenan.BackColor = System.Drawing.Color.Beige;
             this.radioButtonTenan.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioButtonTenan.Location = new System.Drawing.Point(487, 432);
+            this.radioButtonTenan.Location = new System.Drawing.Point(487, 446);
             this.radioButtonTenan.Name = "radioButtonTenan";
             this.radioButtonTenan.Size = new System.Drawing.Size(90, 29);
             this.radioButtonTenan.TabIndex = 33;
             this.radioButtonTenan.TabStop = true;
             this.radioButtonTenan.Text = "Tenan";
             this.radioButtonTenan.UseVisualStyleBackColor = false;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.Font = new System.Drawing.Font("Times New Roman", 60F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(28, 39);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(536, 114);
-            this.label8.TabIndex = 0;
-            this.label8.Text = "Gass-Livery";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 22.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(65, 152);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(348, 50);
-            this.label9.TabIndex = 1;
-            this.label9.Text = "Simplifying your life";
             // 
             // panel2
             // 
@@ -398,15 +398,24 @@
             this.panel3.Controls.Add(this.label7);
             this.panel3.Location = new System.Drawing.Point(1088, 173);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(617, 593);
+            this.panel3.Size = new System.Drawing.Size(617, 617);
             this.panel3.TabIndex = 35;
+            // 
+            // panel4
+            // 
+            this.panel4.Location = new System.Drawing.Point(1711, 282);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(27, 100);
+            this.panel4.TabIndex = 36;
             // 
             // FormSignUp
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSize = true;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.ClientSize = new System.Drawing.Size(1735, 795);
+            this.ClientSize = new System.Drawing.Size(1741, 840);
+            this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel3);
@@ -455,5 +464,6 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Panel panel4;
     }
 }

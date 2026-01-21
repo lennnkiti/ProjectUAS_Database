@@ -51,12 +51,12 @@
             // 
             this.labelNamaUser.AutoSize = true;
             this.labelNamaUser.BackColor = System.Drawing.Color.Beige;
-            this.labelNamaUser.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelNamaUser.Font = new System.Drawing.Font("Segoe UI Black", 17F, System.Drawing.FontStyle.Bold);
             this.labelNamaUser.ForeColor = System.Drawing.Color.Black;
-            this.labelNamaUser.Location = new System.Drawing.Point(20, 17);
+            this.labelNamaUser.Location = new System.Drawing.Point(23, 17);
             this.labelNamaUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelNamaUser.Name = "labelNamaUser";
-            this.labelNamaUser.Size = new System.Drawing.Size(155, 31);
+            this.labelNamaUser.Size = new System.Drawing.Size(196, 40);
             this.labelNamaUser.TabIndex = 63;
             this.labelNamaUser.Text = "NAMA USER";
             // 
@@ -96,11 +96,10 @@
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Khaki;
             this.label1.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label1.Location = new System.Drawing.Point(121, 14);
+            this.label1.Location = new System.Drawing.Point(153, 20);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(280, 32);
@@ -260,7 +259,6 @@
             this.Text = "FormInformasiSaldo";
             this.Load += new System.EventHandler(this.FormTopUp_Load);
             this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.ResumeLayout(false);

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -20,98 +21,76 @@ namespace ProjectUAS_Database
 
         private void buttonSignUp_Click(object sender, EventArgs e)
         {
-             if(radioButtonUser.Checked == true)
+            try
             {
-                if (textBoxPassword.Text == textBoxReEnterPassword.Text)
+                if (radioButtonUser.Checked == true)
                 {
-                    string idUser = User.GenerateIdUser();
+                    if (textBoxPassword.Text == textBoxReEnterPassword.Text)
+                    {
+                        string idUser = User.GenerateIdUser();
 
-                    Status statusUser = new Status();
-                    statusUser.IdStatus = "01";
+                        Status statusUser = new Status();
+                        statusUser.IdStatus = "01";
 
-                    User userSignUp = new User(
-                    idUser,
-                    textBoxNama.Text,
-                    dateTimePickerTanggalLahir.Value,
-                    textBoxAlamat.Text,
-                    textBoxEmail.Text,
-                    comboBoxGender.SelectedItem.ToString(),
-                    textBoxNomorTelepon.Text,
-                    textBoxUsername.Text,
-                    textBoxPassword.Text,
-                    statusUser);
+                        User userSignUp = new User(
+                        idUser,
+                        textBoxNama.Text,
+                        dateTimePickerTanggalLahir.Value,
+                        textBoxAlamat.Text,
+                        textBoxEmail.Text,
+                        comboBoxGender.SelectedItem.ToString(),
+                        textBoxNomorTelepon.Text,
+                        textBoxUsername.Text,
+                        textBoxPassword.Text,
+                        statusUser);
 
-                    User.TambahData(userSignUp);
+                        User.TambahData(userSignUp);
 
-                    MessageBox.Show("Registrasi berhasil! Silakan login.");
-                    this.Close();
+                        MessageBox.Show("Registrasi berhasil! Silakan login.");
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
+                    }
                 }
-                else
+                else if (radioButtonDriver.Checked == true)
                 {
-                    MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
+                    if (textBoxPassword.Text == textBoxReEnterPassword.Text)
+                    {
+                        string idUser = User.GenerateIdUser();
+
+                        Status statusUser = new Status();
+                        statusUser.IdStatus = "02";
+
+                        User userSignUp = new User(
+                        idUser,
+                        textBoxNama.Text,
+                        dateTimePickerTanggalLahir.Value,
+                        textBoxAlamat.Text,
+                        textBoxEmail.Text,
+                        comboBoxGender.SelectedItem.ToString(),
+                        textBoxNomorTelepon.Text,
+                        textBoxUsername.Text,
+                        textBoxPassword.Text,
+                        statusUser);
+
+                        User.TambahData(userSignUp);
+
+                        MessageBox.Show("Registrasi berhasil! Silakan login.");
+
+                    }
+                    else
+                    {
+                        MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
+                    }
                 }
+                
+                
             }
-            else if (radioButtonDriver.Checked == true)
+           catch (Exception ex)
             {
-                if (textBoxPassword.Text == textBoxReEnterPassword.Text)
-                {
-                    string idUser = User.GenerateIdUser();
-
-                    Status statusUser = new Status();
-                    statusUser.IdStatus = "02";
-
-                    User userSignUp = new User(
-                    idUser,
-                    textBoxNama.Text,
-                    dateTimePickerTanggalLahir.Value,
-                    textBoxAlamat.Text,
-                    textBoxEmail.Text,
-                    comboBoxGender.SelectedItem.ToString(),
-                    textBoxNomorTelepon.Text,
-                    textBoxUsername.Text,
-                    textBoxPassword.Text,
-                    statusUser);
-
-                    User.TambahData(userSignUp);
-
-                    MessageBox.Show("Registrasi berhasil! Silakan login.");
-                    this.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
-                }
-            }
-            else if (radioButtonTenan.Checked == true)
-            {
-                if (textBoxPassword.Text == textBoxReEnterPassword.Text)
-                {
-                    string idUser = User.GenerateIdUser();
-
-                    Status statusUser = new Status();
-                    statusUser.IdStatus = "03";
-
-                    User userSignUp = new User(
-                    idUser,
-                    textBoxNama.Text,
-                    dateTimePickerTanggalLahir.Value,
-                    textBoxAlamat.Text,
-                    textBoxEmail.Text,
-                    comboBoxGender.SelectedItem.ToString(),
-                    textBoxNomorTelepon.Text,
-                    textBoxUsername.Text,
-                    textBoxPassword.Text,
-                    statusUser);
-
-                    User.TambahData(userSignUp);
-
-                    MessageBox.Show("Registrasi berhasil! Silakan login.");
-                    this.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
-                }
+                MessageBox.Show("Terjadi kesalahan: " + ex.Message);
             }
 
         }
@@ -119,6 +98,146 @@ namespace ProjectUAS_Database
         private void FormSignUp_Load(object sender, EventArgs e)
         {
             this.StartPosition = FormStartPosition.CenterScreen;
+        }
+
+        private void labelHeader_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxAlamat_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labelPassword_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxNama_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labelUserName_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxEmail_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxNomorTelepon_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxUsername_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxPassword_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxReEnterPassword_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dateTimePickerTanggalLahir_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBoxGender_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButtonUser_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButtonDriver_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void radioButtonTenan_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panel4_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -27,6 +27,15 @@ namespace ClassPOS
             this.DriverKendaraan = new Driver();
         }
 
+        public Kendaraan(string idKendaraan, string platNomor, string merkKendaraan, string statusKendaraan, DateTime tahunProduksi, Driver driverKendaraan)
+        {
+            this.IdKendaraan = idKendaraan;
+            this.PlatNomor = platNomor;
+            this.MerkKendaraan = merkKendaraan;
+            this.StatusKendaraan = statusKendaraan;
+            this.TahunProduksi = tahunProduksi;
+            this.DriverKendaraan = driverKendaraan;
+        }
         public string IdKendaraan { get => idKendaraan; set => idKendaraan = value; }
         public string PlatNomor { get => platNomor; set => platNomor = value; }
         public string MerkKendaraan { get => merkKendaraan; set => merkKendaraan = value; }
@@ -50,6 +59,34 @@ namespace ClassPOS
             else
                 return null;
         }
+        public static void TambahData(Kendaraan objekTambah)
+        {
+            string tglSql = objekTambah.TahunProduksi.ToString("yyyy-MM-dd");
 
+            string perintah = $"INSERT INTO tkendaraan (IdKendaraan, MerkKendaraan, TahunProduksi, StatusKendaraan, KodeDriver, PlatNomor) " +
+                              $"VALUES ('{objekTambah.IdKendaraan}', '{objekTambah.MerkKendaraan}', '{tglSql}', " +
+                              $"'{objekTambah.StatusKendaraan}', '{objekTambah.DriverKendaraan.KodeDriver}', '{objekTambah.PlatNomor}')";
+
+            Koneksi.JalankanPerintahDML(perintah);
+        }
+        public static string GenerateIdKendaraan()
+        {
+            string idBaru = "01"; 
+
+            string perintah = "SELECT MAX(IdKendaraan) FROM tkendaraan";
+            MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
+
+            if (drHasil.Read() && drHasil[0] != DBNull.Value)
+            {
+                // Ambil ID terakhir, ubah ke int, lalu tambah 1
+                int lastNumber = int.Parse(drHasil.GetString(0));
+                int nextNumber = lastNumber + 1;
+
+                // Format balik ke string 2 digit (misal: 02, 03, dst)
+                idBaru = nextNumber.ToString("D2");
+            }
+            drHasil.Close(); // WAJIB TUTUP biar nggak error 'Connection already open'
+            return idBaru;
+        }
     }
 }

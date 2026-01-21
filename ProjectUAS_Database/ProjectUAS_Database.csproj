@@ -93,17 +93,17 @@
     <Compile Include="FormGassKan.Designer.cs">
       <DependentUpon>FormGassKan.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGassKanCari.cs">
+    <Compile Include="FormKonfirmasiGassKan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGassKanCari.Designer.cs">
-      <DependentUpon>FormGassKanCari.cs</DependentUpon>
+    <Compile Include="FormKonfirmasiGassKan.Designer.cs">
+      <DependentUpon>FormKonfirmasiGassKan.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGassKanLanjut.cs">
+    <Compile Include="FormTenanDipilih.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGassKanLanjut.Designer.cs">
-      <DependentUpon>FormGassKanLanjut.cs</DependentUpon>
+    <Compile Include="FormTenanDipilih.Designer.cs">
+      <DependentUpon>FormTenanDipilih.cs</DependentUpon>
     </Compile>
     <Compile Include="FormGassRideCari.cs">
       <SubType>Form</SubType>
@@ -128,6 +128,18 @@
     </Compile>
     <Compile Include="FormInformasiPoin.Designer.cs">
       <DependentUpon>FormInformasiPoin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormInputDataTenan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormInputDataTenan.Designer.cs">
+      <DependentUpon>FormInputDataTenan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormInputKendaraanDriver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormInputKendaraanDriver.Designer.cs">
+      <DependentUpon>FormInputKendaraanDriver.cs</DependentUpon>
     </Compile>
     <Compile Include="FormLogin.cs">
       <SubType>Form</SubType>
@@ -191,8 +203,11 @@
     <EmbeddedResource Include="FormGassKan.resx">
       <DependentUpon>FormGassKan.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGassKanLanjut.resx">
-      <DependentUpon>FormGassKanLanjut.cs</DependentUpon>
+    <EmbeddedResource Include="FormKonfirmasiGassKan.resx">
+      <DependentUpon>FormKonfirmasiGassKan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormTenanDipilih.resx">
+      <DependentUpon>FormTenanDipilih.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormGassRideCari.resx">
       <DependentUpon>FormGassRideCari.cs</DependentUpon>
@@ -205,6 +220,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormInformasiPoin.resx">
       <DependentUpon>FormInformasiPoin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormInputDataTenan.resx">
+      <DependentUpon>FormInputDataTenan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormInputKendaraanDriver.resx">
+      <DependentUpon>FormInputKendaraanDriver.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>

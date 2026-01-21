@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClassPOS;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,13 +11,15 @@ using System.Windows.Forms;
 
 namespace ProjectUAS_Database
 {
-    public partial class FormGassKanLanjut : Form
+    public partial class FormTenanDipilih : Form
     {
-        public FormGassKanLanjut()
+        public FormTenanDipilih(Tenan tenan)
         {
             InitializeComponent();
-        }
+            tenanDipilih = tenan;
 
+        }
+        Tenan tenanDipilih;
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
 
@@ -24,7 +27,8 @@ namespace ProjectUAS_Database
 
         private void FormGassKanLanjut_Load(object sender, EventArgs e)
         {
-            
+            labelNamaTenan.Text = tenanDipilih.NamaTenan;
+
         }
     }
 }

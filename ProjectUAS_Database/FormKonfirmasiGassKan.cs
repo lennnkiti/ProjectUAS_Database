@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ProjectUAS_Database
 {
-    public partial class FormGassKanCari : Form
+    public partial class FormKonfirmasiGassKan : Form
     {
-        public FormGassKanCari()
+        public FormKonfirmasiGassKan()
         {
             InitializeComponent();
         }

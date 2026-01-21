@@ -13,6 +13,7 @@ namespace ClassPOS
         private string statusDriver;
         private double ratingDriver;
         private User userDriver;
+        private double saldoDriver;
 
         public Driver()
         {
@@ -20,20 +21,23 @@ namespace ClassPOS
             this.StatusDriver = "";
             this.RatingDriver = 0;
             this.UserDriver = new User();
+            this.SaldoDriver = 0;
         }
 
-        public Driver(string kodeDriver, string statusDriver, double ratingDriver, User user)
+        public Driver(string kodeDriver, User userDriver, string statusDriver, double ratingDriver, double saldoDriver)
         {
             this.KodeDriver = kodeDriver;
             this.StatusDriver = statusDriver;
             this.RatingDriver = ratingDriver;
-            this.UserDriver = user;
+            this.UserDriver = userDriver;
+            this.SaldoDriver = saldoDriver;
         }
 
         public string KodeDriver { get => kodeDriver; set => kodeDriver = value; }
         public string StatusDriver { get => statusDriver; set => statusDriver = value; }
         public double RatingDriver { get => ratingDriver; set => ratingDriver = value; }
         public User UserDriver { get => userDriver; set => userDriver = value; }
+        public double SaldoDriver { get => saldoDriver; set => saldoDriver = value; }
 
         public static Driver AmbilDriver()
         {
@@ -102,6 +106,40 @@ namespace ClassPOS
 
             return 0;
         }
+        // 1. Generate Kode Otomatis (D01, D02, dst)
+        public static string GenerateKode()
+        {
+            string kodeBaru = "D01";
+            // Cek kode terakhir di tabel tdriver
+            string sql = "SELECT MAX(KodeDriver) FROM tdriver";
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
 
+            if (dr.Read() && dr[0] != DBNull.Value)
+            {
+                string kodeLama = dr.GetString(0);
+                // Ambil angka setelah 'D', tambah 1, lalu format ke 2 digit
+                int angka = int.Parse(kodeLama.Substring(1)) + 1;
+                kodeBaru = "D" + angka.ToString("D2");
+            }
+            dr.Close();
+            return kodeBaru;
+        }
+
+        // 2. Tambah Data ke Database
+        public static void TambahData(Driver objekTambah)
+        {
+            // Masukkan data ke tdriver menggunakan IdUser dari objek User
+            string sql = $"INSERT INTO tdriver (KodeDriver, IdUser, StatusDriver, RatingDriver, SaldoDriver) " +
+                         $"VALUES ('{objekTambah.KodeDriver}', '{objekTambah.UserDriver.UserID}', {objekTambah.StatusDriver}, {objekTambah.RatingDriver}, {objekTambah.SaldoDriver})";
+
+            Koneksi.JalankanPerintahDML(sql);
+        }
+
+        // 3. Method Hitung Tips (Sesuai permintaan: pakai method)
+        public static double HitungTips(double totalTransaksi)
+        {
+            // Rumus: 20% dari nilai transaksi
+            return totalTransaksi * 0.2;
+        }
     }
 }

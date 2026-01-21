@@ -29,9 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormSignUp));
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
             this.labelHeader = new System.Windows.Forms.Label();
             this.textBoxAlamat = new System.Windows.Forms.TextBox();
             this.labelPassword = new System.Windows.Forms.Label();
@@ -54,47 +51,16 @@
             this.comboBoxGender = new System.Windows.Forms.ComboBox();
             this.radioButtonUser = new System.Windows.Forms.RadioButton();
             this.radioButtonDriver = new System.Windows.Forms.RadioButton();
-            this.radioButtonTenan = new System.Windows.Forms.RadioButton();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.panel1.SuspendLayout();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
-            this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.label8);
-            this.panel1.Location = new System.Drawing.Point(37, 42);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1020, 748);
-            this.panel1.TabIndex = 15;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 22.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(58, 125);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(348, 50);
-            this.label9.TabIndex = 1;
-            this.label9.Text = "Simplifying your life";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.Font = new System.Drawing.Font("Times New Roman", 60F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(21, 12);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(536, 114);
-            this.label8.TabIndex = 0;
-            this.label8.Text = "Gass-Livery";
             // 
             // labelHeader
             // 
@@ -108,6 +74,7 @@
             this.labelHeader.Size = new System.Drawing.Size(342, 49);
             this.labelHeader.TabIndex = 14;
             this.labelHeader.Text = "Get Started Now!";
+            this.labelHeader.Click += new System.EventHandler(this.labelHeader_Click);
             // 
             // textBoxAlamat
             // 
@@ -117,6 +84,7 @@
             this.textBoxAlamat.Name = "textBoxAlamat";
             this.textBoxAlamat.Size = new System.Drawing.Size(311, 23);
             this.textBoxAlamat.TabIndex = 12;
+            this.textBoxAlamat.TextChanged += new System.EventHandler(this.textBoxAlamat_TextChanged);
             // 
             // labelPassword
             // 
@@ -130,6 +98,7 @@
             this.labelPassword.TabIndex = 11;
             this.labelPassword.Text = "Tgl Lahir : ";
             this.labelPassword.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.labelPassword.Click += new System.EventHandler(this.labelPassword_Click);
             // 
             // textBoxNama
             // 
@@ -139,6 +108,7 @@
             this.textBoxNama.Name = "textBoxNama";
             this.textBoxNama.Size = new System.Drawing.Size(311, 23);
             this.textBoxNama.TabIndex = 10;
+            this.textBoxNama.TextChanged += new System.EventHandler(this.textBoxNama_TextChanged);
             // 
             // labelUserName
             // 
@@ -152,6 +122,7 @@
             this.labelUserName.TabIndex = 9;
             this.labelUserName.Text = "Nama : ";
             this.labelUserName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.labelUserName.Click += new System.EventHandler(this.labelUserName_Click);
             // 
             // label1
             // 
@@ -165,6 +136,7 @@
             this.label1.TabIndex = 16;
             this.label1.Text = "Alamat : ";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label2
             // 
@@ -178,6 +150,7 @@
             this.label2.TabIndex = 17;
             this.label2.Text = "Email : ";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // label3
             // 
@@ -191,6 +164,7 @@
             this.label3.TabIndex = 18;
             this.label3.Text = "Gender : ";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // label4
             // 
@@ -204,6 +178,7 @@
             this.label4.TabIndex = 19;
             this.label4.Text = "No. HP : ";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // label5
             // 
@@ -217,6 +192,7 @@
             this.label5.TabIndex = 20;
             this.label5.Text = "Username : ";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label5.Click += new System.EventHandler(this.label5_Click);
             // 
             // label6
             // 
@@ -230,6 +206,7 @@
             this.label6.TabIndex = 21;
             this.label6.Text = "Password : ";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
             // label7
             // 
@@ -243,6 +220,7 @@
             this.label7.TabIndex = 22;
             this.label7.Text = "Re-Enter Password : ";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
             // textBoxEmail
             // 
@@ -252,6 +230,7 @@
             this.textBoxEmail.Name = "textBoxEmail";
             this.textBoxEmail.Size = new System.Drawing.Size(311, 23);
             this.textBoxEmail.TabIndex = 23;
+            this.textBoxEmail.TextChanged += new System.EventHandler(this.textBoxEmail_TextChanged);
             // 
             // textBoxNomorTelepon
             // 
@@ -261,6 +240,7 @@
             this.textBoxNomorTelepon.Name = "textBoxNomorTelepon";
             this.textBoxNomorTelepon.Size = new System.Drawing.Size(311, 23);
             this.textBoxNomorTelepon.TabIndex = 24;
+            this.textBoxNomorTelepon.TextChanged += new System.EventHandler(this.textBoxNomorTelepon_TextChanged);
             // 
             // textBoxUsername
             // 
@@ -270,6 +250,7 @@
             this.textBoxUsername.Name = "textBoxUsername";
             this.textBoxUsername.Size = new System.Drawing.Size(311, 23);
             this.textBoxUsername.TabIndex = 25;
+            this.textBoxUsername.TextChanged += new System.EventHandler(this.textBoxUsername_TextChanged);
             // 
             // textBoxPassword
             // 
@@ -279,6 +260,7 @@
             this.textBoxPassword.Name = "textBoxPassword";
             this.textBoxPassword.Size = new System.Drawing.Size(311, 23);
             this.textBoxPassword.TabIndex = 26;
+            this.textBoxPassword.TextChanged += new System.EventHandler(this.textBoxPassword_TextChanged);
             // 
             // textBoxReEnterPassword
             // 
@@ -288,6 +270,7 @@
             this.textBoxReEnterPassword.Name = "textBoxReEnterPassword";
             this.textBoxReEnterPassword.Size = new System.Drawing.Size(311, 23);
             this.textBoxReEnterPassword.TabIndex = 27;
+            this.textBoxReEnterPassword.TextChanged += new System.EventHandler(this.textBoxReEnterPassword_TextChanged);
             // 
             // buttonSignUp
             // 
@@ -310,6 +293,7 @@
             this.dateTimePickerTanggalLahir.Name = "dateTimePickerTanggalLahir";
             this.dateTimePickerTanggalLahir.Size = new System.Drawing.Size(311, 22);
             this.dateTimePickerTanggalLahir.TabIndex = 29;
+            this.dateTimePickerTanggalLahir.ValueChanged += new System.EventHandler(this.dateTimePickerTanggalLahir_ValueChanged);
             // 
             // comboBoxGender
             // 
@@ -322,6 +306,7 @@
             this.comboBoxGender.Name = "comboBoxGender";
             this.comboBoxGender.Size = new System.Drawing.Size(311, 24);
             this.comboBoxGender.TabIndex = 30;
+            this.comboBoxGender.SelectedIndexChanged += new System.EventHandler(this.comboBoxGender_SelectedIndexChanged);
             // 
             // radioButtonUser
             // 
@@ -335,6 +320,7 @@
             this.radioButtonUser.TabStop = true;
             this.radioButtonUser.Text = "User";
             this.radioButtonUser.UseVisualStyleBackColor = false;
+            this.radioButtonUser.CheckedChanged += new System.EventHandler(this.radioButtonUser_CheckedChanged);
             // 
             // radioButtonDriver
             // 
@@ -348,19 +334,7 @@
             this.radioButtonDriver.TabStop = true;
             this.radioButtonDriver.Text = "Driver";
             this.radioButtonDriver.UseVisualStyleBackColor = false;
-            // 
-            // radioButtonTenan
-            // 
-            this.radioButtonTenan.AutoSize = true;
-            this.radioButtonTenan.BackColor = System.Drawing.Color.Beige;
-            this.radioButtonTenan.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioButtonTenan.Location = new System.Drawing.Point(487, 446);
-            this.radioButtonTenan.Name = "radioButtonTenan";
-            this.radioButtonTenan.Size = new System.Drawing.Size(90, 29);
-            this.radioButtonTenan.TabIndex = 33;
-            this.radioButtonTenan.TabStop = true;
-            this.radioButtonTenan.Text = "Tenan";
-            this.radioButtonTenan.UseVisualStyleBackColor = false;
+            this.radioButtonDriver.CheckedChanged += new System.EventHandler(this.radioButtonDriver_CheckedChanged);
             // 
             // panel2
             // 
@@ -370,11 +344,11 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(617, 107);
             this.panel2.TabIndex = 34;
+            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Beige;
-            this.panel3.Controls.Add(this.radioButtonTenan);
             this.panel3.Controls.Add(this.textBoxNama);
             this.panel3.Controls.Add(this.radioButtonDriver);
             this.panel3.Controls.Add(this.labelUserName);
@@ -400,6 +374,7 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(617, 617);
             this.panel3.TabIndex = 35;
+            this.panel3.Paint += new System.Windows.Forms.PaintEventHandler(this.panel3_Paint);
             // 
             // panel4
             // 
@@ -407,6 +382,43 @@
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(27, 100);
             this.panel4.TabIndex = 36;
+            this.panel4.Paint += new System.Windows.Forms.PaintEventHandler(this.panel4_Paint);
+            // 
+            // panel1
+            // 
+            this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
+            this.panel1.Controls.Add(this.label9);
+            this.panel1.Controls.Add(this.label8);
+            this.panel1.Location = new System.Drawing.Point(37, 42);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(1020, 748);
+            this.panel1.TabIndex = 15;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 22.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Location = new System.Drawing.Point(58, 125);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(348, 50);
+            this.label9.TabIndex = 1;
+            this.label9.Text = "Simplifying your life";
+            this.label9.Click += new System.EventHandler(this.label9_Click);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Font = new System.Drawing.Font("Times New Roman", 60F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(21, 12);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(536, 114);
+            this.label8.TabIndex = 0;
+            this.label8.Text = "Gass-Livery";
+            this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // FormSignUp
             // 
@@ -424,12 +436,12 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormSignUp";
             this.Load += new System.EventHandler(this.FormSignUp_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -459,7 +471,6 @@
         private System.Windows.Forms.ComboBox comboBoxGender;
         private System.Windows.Forms.RadioButton radioButtonUser;
         private System.Windows.Forms.RadioButton radioButtonDriver;
-        private System.Windows.Forms.RadioButton radioButtonTenan;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Panel panel2;

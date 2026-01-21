@@ -1,6 +1,6 @@
 ﻿namespace ProjectUAS_Database
 {
-    partial class FormGassKanCari
+    partial class FormKonfirmasiGassKan
     {
         /// <summary>
         /// Required designer variable.
@@ -28,10 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            this.SuspendLayout();
+            // 
+            // FormGassKanCari
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1404, 864);
+            this.Name = "FormGassKanCari";
             this.Text = "FormGassKanCari";
+            this.ResumeLayout(false);
+
         }
 
         #endregion

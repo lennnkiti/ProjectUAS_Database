@@ -17,7 +17,7 @@ namespace ProjectUAS_Database
         {
             InitializeComponent();
         }
-
+        public Tenan tenan;
         private void buttonKembali_Click(object sender, EventArgs e)
         {
 
@@ -27,7 +27,10 @@ namespace ProjectUAS_Database
         {
             List<Tenan> listTenan = Tenan.BacaData("","");
             dataGridViewTenan.DataSource = listTenan;
-            if (dataGridViewTenan.Columns.Count < 4)
+
+
+
+            if (dataGridViewTenan.Columns.Count < 7)
             {
                 //menambah button edit pada dgv:
                 DataGridViewButtonColumn btnPesan = new DataGridViewButtonColumn();
@@ -36,6 +39,7 @@ namespace ProjectUAS_Database
                 btnPesan.UseColumnTextForButtonValue = true; //agar muncul di button
                 btnPesan.Name = "btnPesan"; //nama objek button
                 dataGridViewTenan.Columns.Add(btnPesan); //tambah button ke grid
+
             }
         }
 
@@ -48,6 +52,9 @@ namespace ProjectUAS_Database
         {
             if (e.ColumnIndex == dataGridViewTenan.Columns["btnPesan"].Index)
             {
+                FormTenanDipilih formTenanDipilih = new FormTenanDipilih(tenan);
+                formTenanDipilih.ShowDialog();
+
 
             }
         }

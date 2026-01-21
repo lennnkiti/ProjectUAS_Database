@@ -36,13 +36,13 @@
             this.labelTotalHarga = new System.Windows.Forms.Label();
             this.labelRating = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.labelJenisLayanan = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.labelJenisLayanan = new System.Windows.Forms.Label();
             this.buttonKeluar = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -144,55 +144,15 @@
             this.panel1.Size = new System.Drawing.Size(713, 329);
             this.panel1.TabIndex = 83;
             // 
-            // labelJenisLayanan
+            // label7
             // 
-            this.labelJenisLayanan.AutoSize = true;
-            this.labelJenisLayanan.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.labelJenisLayanan.Location = new System.Drawing.Point(366, 264);
-            this.labelJenisLayanan.Name = "labelJenisLayanan";
-            this.labelJenisLayanan.Size = new System.Drawing.Size(221, 32);
-            this.labelJenisLayanan.TabIndex = 83;
-            this.labelJenisLayanan.Text = "Nilai Jenis Layanan";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.label1.Location = new System.Drawing.Point(140, 24);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(189, 31);
-            this.label1.TabIndex = 84;
-            this.label1.Text = "Nomor Nota    :";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(192, 70);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(137, 31);
-            this.label2.TabIndex = 85;
-            this.label2.Text = "Tanggal    :";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.label4.Location = new System.Drawing.Point(48, 119);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(281, 31);
-            this.label4.TabIndex = 86;
-            this.label4.Text = "Metode Pembayaran    :";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.label5.Location = new System.Drawing.Point(149, 170);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(180, 31);
-            this.label5.TabIndex = 87;
-            this.label5.Text = "Total Harga    :";
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
+            this.label7.Location = new System.Drawing.Point(129, 265);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(200, 31);
+            this.label7.TabIndex = 89;
+            this.label7.Text = "Jenis Layanan    :";
             // 
             // label6
             // 
@@ -204,15 +164,55 @@
             this.label6.TabIndex = 88;
             this.label6.Text = "Rating    :";
             // 
-            // label7
+            // label5
             // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.label7.Location = new System.Drawing.Point(129, 265);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(200, 31);
-            this.label7.TabIndex = 89;
-            this.label7.Text = "Jenis Layanan    :";
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
+            this.label5.Location = new System.Drawing.Point(149, 170);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(180, 31);
+            this.label5.TabIndex = 87;
+            this.label5.Text = "Total Harga    :";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
+            this.label4.Location = new System.Drawing.Point(48, 119);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(281, 31);
+            this.label4.TabIndex = 86;
+            this.label4.Text = "Metode Pembayaran    :";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
+            this.label2.Location = new System.Drawing.Point(192, 70);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(137, 31);
+            this.label2.TabIndex = 85;
+            this.label2.Text = "Tanggal    :";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
+            this.label1.Location = new System.Drawing.Point(140, 24);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(189, 31);
+            this.label1.TabIndex = 84;
+            this.label1.Text = "Nomor Nota    :";
+            // 
+            // labelJenisLayanan
+            // 
+            this.labelJenisLayanan.AutoSize = true;
+            this.labelJenisLayanan.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.labelJenisLayanan.Location = new System.Drawing.Point(366, 264);
+            this.labelJenisLayanan.Name = "labelJenisLayanan";
+            this.labelJenisLayanan.Size = new System.Drawing.Size(221, 32);
+            this.labelJenisLayanan.TabIndex = 83;
+            this.labelJenisLayanan.Text = "Nilai Jenis Layanan";
             // 
             // buttonKeluar
             // 
@@ -224,7 +224,7 @@
             this.buttonKeluar.Name = "buttonKeluar";
             this.buttonKeluar.Size = new System.Drawing.Size(157, 49);
             this.buttonKeluar.TabIndex = 84;
-            this.buttonKeluar.Text = "&KELUAR";
+            this.buttonKeluar.Text = "EXIT";
             this.buttonKeluar.UseVisualStyleBackColor = false;
             // 
             // FormNotaUser

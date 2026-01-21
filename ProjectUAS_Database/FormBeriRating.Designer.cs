@@ -66,7 +66,7 @@
             this.buttonSelesai.Name = "buttonSelesai";
             this.buttonSelesai.Size = new System.Drawing.Size(133, 43);
             this.buttonSelesai.TabIndex = 36;
-            this.buttonSelesai.Text = "Selesai";
+            this.buttonSelesai.Text = "Done";
             this.buttonSelesai.UseVisualStyleBackColor = false;
             this.buttonSelesai.Click += new System.EventHandler(this.buttonSelesai_Click);
             // 

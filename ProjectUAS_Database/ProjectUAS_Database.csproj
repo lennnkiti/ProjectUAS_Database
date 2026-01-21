@@ -272,5 +272,23 @@
   <ItemGroup>
     <None Include="Resources\wallet.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\refresh.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mobile-shopping.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mobileShopping.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\refresh1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mobileShopping1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\refresh11.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

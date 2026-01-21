@@ -82,15 +82,12 @@ namespace ProjectUAS_Database
             {
                 labelDriverWanita.Visible = true;
                 labelBiayaDriverWanita.Visible = true;
-                labelTitikDua.Visible = true;
                 labelRPDriverWanita.Visible = true;
             }
             else
             {
-                labelTambahanBiaya.Visible = false;
                 labelDriverWanita.Visible = false;
                 labelBiayaDriverWanita.Visible = false;
-                labelTitikDua.Visible = false;
                 labelRPDriverWanita.Visible = false;
             }
             requestOrder.HitungTotalHarga();

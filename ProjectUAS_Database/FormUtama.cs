@@ -91,8 +91,7 @@ namespace ProjectUAS_Database
                 this.Show();
                 labelNama.Text = userLogin.Nama + "!";
                 MessageBox.Show("Selamat datang " + userLogin.UserID);
-                labelSaldo.Text = userLogin.Saldo.ToString();
-                labelPoin.Text = userLogin.Poin.ToString();
+                RefreshSaldoPoin();
             }
         }
 
@@ -110,7 +109,8 @@ namespace ProjectUAS_Database
                 {
                     FormTopUp frmTopUp = new FormTopUp(userLogin);
                     frmTopUp.MdiParent = this.MdiParent;
-                    frmTopUp.Show();
+                    frmTopUp.ShowDialog();
+                    RefreshSaldoPoin();
                 }
                 else
                 {
@@ -125,7 +125,8 @@ namespace ProjectUAS_Database
                 {
                     FormTarikHonorDriver frmGassRide = new FormTarikHonorDriver();
                     frmGassRide.MdiParent = this.MdiParent;
-                    frmGassRide.Show();
+                    frmGassRide.ShowDialog();
+                    RefreshSaldoPoin();
                 }
                 else
                 {
@@ -133,7 +134,12 @@ namespace ProjectUAS_Database
                     form.BringToFront();
                 }
             }
-           
+        }
+
+        public void RefreshSaldoPoin()
+        {
+            labelSaldo.Text = userLogin.Saldo.ToString();
+            labelPoin.Text = userLogin.Poin.ToString();
         }
 
         private void labelHi_Click(object sender, EventArgs e)

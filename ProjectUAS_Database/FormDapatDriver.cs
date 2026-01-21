@@ -15,10 +15,12 @@ namespace ProjectUAS_Database
     {
         User userLogin;
         RequestOrder request;
-        public FormDapatDriver(User user)
+        
+        public FormDapatDriver(User user, RequestOrder requestOrder)
         {
             InitializeComponent();
             userLogin = user;
+            request = requestOrder;
         }
 
         private void FormDapatDriver_Load(object sender, EventArgs e)
@@ -81,6 +83,7 @@ namespace ProjectUAS_Database
                 FormCancel frmCancel = new FormCancel(userLogin, request);
                 frmCancel.MdiParent = this.MdiParent;
                 frmCancel.Show();
+                this.Close();
             }
             else
             {

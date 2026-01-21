@@ -15,6 +15,7 @@ namespace ProjectUAS_Database
     {
         RequestOrder requestOrder;
         User userLogin;
+
         public FormCancel(User user, RequestOrder request)
         {
             InitializeComponent();

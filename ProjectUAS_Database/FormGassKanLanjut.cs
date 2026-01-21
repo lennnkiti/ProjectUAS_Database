@@ -16,5 +16,15 @@ namespace ProjectUAS_Database
         {
             InitializeComponent();
         }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void FormGassKanLanjut_Load(object sender, EventArgs e)
+        {
+            
+        }
     }
 }

@@ -50,6 +50,9 @@
             this.buttonSignUp = new System.Windows.Forms.Button();
             this.dateTimePickerTanggalLahir = new System.Windows.Forms.DateTimePicker();
             this.comboBoxGender = new System.Windows.Forms.ComboBox();
+            this.radioButtonUser = new System.Windows.Forms.RadioButton();
+            this.radioButtonDriver = new System.Windows.Forms.RadioButton();
+            this.radioButtonTenan = new System.Windows.Forms.RadioButton();
             this.SuspendLayout();
             // 
             // panel1
@@ -57,7 +60,7 @@
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
             this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.panel1.Location = new System.Drawing.Point(16, 6);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1000, 840);
             this.panel1.TabIndex = 15;
@@ -79,7 +82,7 @@
             // 
             this.textBoxAlamat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxAlamat.Location = new System.Drawing.Point(1294, 239);
-            this.textBoxAlamat.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxAlamat.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxAlamat.Name = "textBoxAlamat";
             this.textBoxAlamat.Size = new System.Drawing.Size(311, 23);
             this.textBoxAlamat.TabIndex = 12;
@@ -100,7 +103,7 @@
             // 
             this.textBoxNama.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxNama.Location = new System.Drawing.Point(1294, 164);
-            this.textBoxNama.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxNama.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxNama.Name = "textBoxNama";
             this.textBoxNama.Size = new System.Drawing.Size(311, 23);
             this.textBoxNama.TabIndex = 10;
@@ -205,7 +208,7 @@
             // 
             this.textBoxEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxEmail.Location = new System.Drawing.Point(1294, 279);
-            this.textBoxEmail.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxEmail.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxEmail.Name = "textBoxEmail";
             this.textBoxEmail.Size = new System.Drawing.Size(311, 23);
             this.textBoxEmail.TabIndex = 23;
@@ -214,7 +217,7 @@
             // 
             this.textBoxNomorTelepon.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxNomorTelepon.Location = new System.Drawing.Point(1294, 358);
-            this.textBoxNomorTelepon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxNomorTelepon.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxNomorTelepon.Name = "textBoxNomorTelepon";
             this.textBoxNomorTelepon.Size = new System.Drawing.Size(311, 23);
             this.textBoxNomorTelepon.TabIndex = 24;
@@ -223,7 +226,7 @@
             // 
             this.textBoxUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxUsername.Location = new System.Drawing.Point(1294, 400);
-            this.textBoxUsername.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxUsername.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxUsername.Name = "textBoxUsername";
             this.textBoxUsername.Size = new System.Drawing.Size(311, 23);
             this.textBoxUsername.TabIndex = 25;
@@ -232,7 +235,7 @@
             // 
             this.textBoxPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxPassword.Location = new System.Drawing.Point(1294, 442);
-            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxPassword.Name = "textBoxPassword";
             this.textBoxPassword.Size = new System.Drawing.Size(311, 23);
             this.textBoxPassword.TabIndex = 26;
@@ -241,7 +244,7 @@
             // 
             this.textBoxReEnterPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxReEnterPassword.Location = new System.Drawing.Point(1294, 481);
-            this.textBoxReEnterPassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxReEnterPassword.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxReEnterPassword.Name = "textBoxReEnterPassword";
             this.textBoxReEnterPassword.Size = new System.Drawing.Size(311, 23);
             this.textBoxReEnterPassword.TabIndex = 27;
@@ -251,8 +254,8 @@
             this.buttonSignUp.BackColor = System.Drawing.Color.LightSkyBlue;
             this.buttonSignUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonSignUp.ForeColor = System.Drawing.SystemColors.HighlightText;
-            this.buttonSignUp.Location = new System.Drawing.Point(1186, 544);
-            this.buttonSignUp.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonSignUp.Location = new System.Drawing.Point(1182, 566);
+            this.buttonSignUp.Margin = new System.Windows.Forms.Padding(4);
             this.buttonSignUp.Name = "buttonSignUp";
             this.buttonSignUp.Size = new System.Drawing.Size(399, 44);
             this.buttonSignUp.TabIndex = 28;
@@ -263,7 +266,7 @@
             // dateTimePickerTanggalLahir
             // 
             this.dateTimePickerTanggalLahir.Location = new System.Drawing.Point(1294, 202);
-            this.dateTimePickerTanggalLahir.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dateTimePickerTanggalLahir.Margin = new System.Windows.Forms.Padding(2);
             this.dateTimePickerTanggalLahir.Name = "dateTimePickerTanggalLahir";
             this.dateTimePickerTanggalLahir.Size = new System.Drawing.Size(311, 22);
             this.dateTimePickerTanggalLahir.TabIndex = 29;
@@ -275,16 +278,52 @@
             "Pria",
             "Wanita"});
             this.comboBoxGender.Location = new System.Drawing.Point(1294, 317);
-            this.comboBoxGender.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBoxGender.Margin = new System.Windows.Forms.Padding(2);
             this.comboBoxGender.Name = "comboBoxGender";
             this.comboBoxGender.Size = new System.Drawing.Size(311, 24);
             this.comboBoxGender.TabIndex = 30;
+            // 
+            // radioButtonUser
+            // 
+            this.radioButtonUser.AutoSize = true;
+            this.radioButtonUser.Location = new System.Drawing.Point(1178, 522);
+            this.radioButtonUser.Name = "radioButtonUser";
+            this.radioButtonUser.Size = new System.Drawing.Size(57, 20);
+            this.radioButtonUser.TabIndex = 31;
+            this.radioButtonUser.TabStop = true;
+            this.radioButtonUser.Text = "User";
+            this.radioButtonUser.UseVisualStyleBackColor = true;
+            // 
+            // radioButtonDriver
+            // 
+            this.radioButtonDriver.AutoSize = true;
+            this.radioButtonDriver.Location = new System.Drawing.Point(1337, 522);
+            this.radioButtonDriver.Name = "radioButtonDriver";
+            this.radioButtonDriver.Size = new System.Drawing.Size(64, 20);
+            this.radioButtonDriver.TabIndex = 32;
+            this.radioButtonDriver.TabStop = true;
+            this.radioButtonDriver.Text = "Driver";
+            this.radioButtonDriver.UseVisualStyleBackColor = true;
+            // 
+            // radioButtonTenan
+            // 
+            this.radioButtonTenan.AutoSize = true;
+            this.radioButtonTenan.Location = new System.Drawing.Point(1524, 522);
+            this.radioButtonTenan.Name = "radioButtonTenan";
+            this.radioButtonTenan.Size = new System.Drawing.Size(67, 20);
+            this.radioButtonTenan.TabIndex = 33;
+            this.radioButtonTenan.TabStop = true;
+            this.radioButtonTenan.Text = "Tenan";
+            this.radioButtonTenan.UseVisualStyleBackColor = true;
             // 
             // FormSignUp
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1685, 646);
+            this.Controls.Add(this.radioButtonTenan);
+            this.Controls.Add(this.radioButtonDriver);
+            this.Controls.Add(this.radioButtonUser);
             this.Controls.Add(this.comboBoxGender);
             this.Controls.Add(this.dateTimePickerTanggalLahir);
             this.Controls.Add(this.buttonSignUp);
@@ -306,7 +345,7 @@
             this.Controls.Add(this.labelPassword);
             this.Controls.Add(this.textBoxNama);
             this.Controls.Add(this.labelUserName);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormSignUp";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormSignUp";
@@ -339,5 +378,8 @@
         private System.Windows.Forms.Button buttonSignUp;
         private System.Windows.Forms.DateTimePicker dateTimePickerTanggalLahir;
         private System.Windows.Forms.ComboBox comboBoxGender;
+        private System.Windows.Forms.RadioButton radioButtonUser;
+        private System.Windows.Forms.RadioButton radioButtonDriver;
+        private System.Windows.Forms.RadioButton radioButtonTenan;
     }
 }

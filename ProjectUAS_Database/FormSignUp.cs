@@ -20,33 +20,100 @@ namespace ProjectUAS_Database
 
         private void buttonSignUp_Click(object sender, EventArgs e)
         {
-            if (textBoxPassword.Text == textBoxReEnterPassword.Text)
+            if(radioButtonUser.Checked == true)
             {
-                string idUser = User.GenerateIdUser();
+                if (textBoxPassword.Text == textBoxReEnterPassword.Text)
+                {
+                    string idUser = User.GenerateIdUser();
 
-                Status statusUser = new Status();
+                    Status statusUser = new Status();
+                    statusUser.IdStatus = "01";
 
-                User userSignUp = new User(
-                idUser,
-                textBoxNama.Text,
-                dateTimePickerTanggalLahir.Value,
-                textBoxAlamat.Text,
-                textBoxEmail.Text,
-                comboBoxGender.SelectedItem.ToString(),
-                textBoxNomorTelepon.Text,
-                textBoxUsername.Text,
-                textBoxPassword.Text,
-                statusUser);
+                    User userSignUp = new User(
+                    idUser,
+                    textBoxNama.Text,
+                    dateTimePickerTanggalLahir.Value,
+                    textBoxAlamat.Text,
+                    textBoxEmail.Text,
+                    comboBoxGender.SelectedItem.ToString(),
+                    textBoxNomorTelepon.Text,
+                    textBoxUsername.Text,
+                    textBoxPassword.Text,
+                    statusUser);
 
-                User.TambahData(userSignUp);
+                    User.TambahData(userSignUp);
 
-                MessageBox.Show("Registrasi berhasil! Silakan login.");
-                this.Close();
+                    MessageBox.Show("Registrasi berhasil! Silakan login.");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
+                }
             }
-            else
+            else if (radioButtonDriver.Checked == true)
             {
-                MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
-            } 
+                if (textBoxPassword.Text == textBoxReEnterPassword.Text)
+                {
+                    string idUser = User.GenerateIdUser();
+
+                    Status statusUser = new Status();
+                    statusUser.IdStatus = "02";
+
+                    User userSignUp = new User(
+                    idUser,
+                    textBoxNama.Text,
+                    dateTimePickerTanggalLahir.Value,
+                    textBoxAlamat.Text,
+                    textBoxEmail.Text,
+                    comboBoxGender.SelectedItem.ToString(),
+                    textBoxNomorTelepon.Text,
+                    textBoxUsername.Text,
+                    textBoxPassword.Text,
+                    statusUser);
+
+                    User.TambahData(userSignUp);
+
+                    MessageBox.Show("Registrasi berhasil! Silakan login.");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
+                }
+            }
+            else if (radioButtonTenan.Checked == true)
+            {
+                if (textBoxPassword.Text == textBoxReEnterPassword.Text)
+                {
+                    string idUser = User.GenerateIdUser();
+
+                    Status statusUser = new Status();
+                    statusUser.IdStatus = "03";
+
+                    User userSignUp = new User(
+                    idUser,
+                    textBoxNama.Text,
+                    dateTimePickerTanggalLahir.Value,
+                    textBoxAlamat.Text,
+                    textBoxEmail.Text,
+                    comboBoxGender.SelectedItem.ToString(),
+                    textBoxNomorTelepon.Text,
+                    textBoxUsername.Text,
+                    textBoxPassword.Text,
+                    statusUser);
+
+                    User.TambahData(userSignUp);
+
+                    MessageBox.Show("Registrasi berhasil! Silakan login.");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
+                }
+            }
+
         }
 
         private void FormSignUp_Load(object sender, EventArgs e)

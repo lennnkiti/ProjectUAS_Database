@@ -23,11 +23,6 @@ namespace ProjectUAS_Database
 
         }
 
-        private void buttonLanjut_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void FormGassKan_Load(object sender, EventArgs e)
         {
             List<Tenan> listTenan = Tenan.BacaData("","");

@@ -51,5 +51,15 @@ namespace ProjectUAS_Database
             labelSaldoSekarang.Text = userLogin.Saldo.ToString("C2");
             
         }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBoxMetodePembayaran_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

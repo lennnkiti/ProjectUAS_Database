@@ -51,12 +51,12 @@
             // 
             this.labelNamaUser.AutoSize = true;
             this.labelNamaUser.BackColor = System.Drawing.Color.Beige;
-            this.labelNamaUser.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelNamaUser.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelNamaUser.ForeColor = System.Drawing.Color.Black;
             this.labelNamaUser.Location = new System.Drawing.Point(20, 17);
             this.labelNamaUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelNamaUser.Name = "labelNamaUser";
-            this.labelNamaUser.Size = new System.Drawing.Size(151, 25);
+            this.labelNamaUser.Size = new System.Drawing.Size(155, 31);
             this.labelNamaUser.TabIndex = 63;
             this.labelNamaUser.Text = "NAMA USER";
             // 
@@ -98,12 +98,12 @@
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Khaki;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.label1.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label1.Location = new System.Drawing.Point(132, 10);
+            this.label1.Location = new System.Drawing.Point(121, 14);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(263, 37);
+            this.label1.Size = new System.Drawing.Size(280, 32);
             this.label1.TabIndex = 65;
             this.label1.Text = "INFORMASI SALDO";
             // 

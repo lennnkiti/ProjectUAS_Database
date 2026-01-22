@@ -106,11 +106,11 @@
             // 
             this.labelTahun.AutoSize = true;
             this.labelTahun.BackColor = System.Drawing.Color.Beige;
-            this.labelTahun.Font = new System.Drawing.Font("Segoe UI Historic", 12F, System.Drawing.FontStyle.Bold);
-            this.labelTahun.Location = new System.Drawing.Point(181, 30);
+            this.labelTahun.Font = new System.Drawing.Font("Segoe UI Historic", 10F, System.Drawing.FontStyle.Bold);
+            this.labelTahun.Location = new System.Drawing.Point(200, 34);
             this.labelTahun.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelTahun.Name = "labelTahun";
-            this.labelTahun.Size = new System.Drawing.Size(70, 28);
+            this.labelTahun.Size = new System.Drawing.Size(63, 23);
             this.labelTahun.TabIndex = 41;
             this.labelTahun.Text = "Tahun";
             // 

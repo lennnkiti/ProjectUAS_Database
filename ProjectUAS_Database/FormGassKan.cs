@@ -22,7 +22,7 @@ namespace ProjectUAS_Database
         public Tenan tenan;
         private void buttonKembali_Click(object sender, EventArgs e)
         {
-
+            this.Close();
         }
 
         private void FormGassKan_Load(object sender, EventArgs e)

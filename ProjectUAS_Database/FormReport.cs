@@ -48,42 +48,12 @@ namespace ProjectUAS_Database
 
         }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private void buttonBatal_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void labelNamaDriver_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void labelMerkKendaraan_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void labelPlatNomor_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void label6_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBoxLaporan_TextChanged(object sender, EventArgs e)
         {
 
         }

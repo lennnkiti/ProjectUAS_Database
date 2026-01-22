@@ -20,10 +20,6 @@ namespace ProjectUAS_Database
         }
         public User userLogin;
         public NotaGasLivery notaGasLivery;
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
 
         private void FormHistory_Load(object sender, EventArgs e)
         {
@@ -40,7 +36,6 @@ namespace ProjectUAS_Database
                 btnNota.Name = "btnNotaPesanan"; //nama objek button
                 dgvDataHistory.Columns.Add(btnNota); //tambah button ke grid
             }
-
         }
 
         private void dgvDataHistory_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -52,11 +47,6 @@ namespace ProjectUAS_Database
                 frm.ShowDialog();
                 FormHistory_Load(this, e); //refresh datagrid
             }
-        }
-
-        private void btnDetailPesanan_Click(object sender, EventArgs e)
-        {
-            
         }
 
         private void buttonBatal_Click(object sender, EventArgs e)

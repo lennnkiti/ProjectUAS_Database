@@ -41,8 +41,6 @@ namespace ProjectUAS_Database
             labelSaldoSekarang.Text = userLogin.Saldo.ToString("N0");
 
             MessageBox.Show("Top up berhasil!");
-            
-
         }
 
         private void FormTopUp_Load(object sender, EventArgs e)
@@ -50,11 +48,6 @@ namespace ProjectUAS_Database
             labelNamaUser.Text = userLogin.Nama;
             labelSaldoSekarang.Text = userLogin.Saldo.ToString("C2");
             
-        }
-
-        private void label8_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void comboBoxMetodePembayaran_SelectedIndexChanged(object sender, EventArgs e)

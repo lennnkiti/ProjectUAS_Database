@@ -180,7 +180,7 @@ namespace ClassPOS
 
         public static string GenerateIdPenarikan()
         {
-            int maxId = 0; // Mulai dari 0
+            int maxId = 0; 
 
             // Ambil semua ID yang ada di tabel
             string sql = "SELECT IdPenarikan FROM thistorypenarikan";
@@ -192,41 +192,32 @@ namespace ClassPOS
                 {
                     string idLama = dr.GetString(0);
 
-                    // Coba paksa ubah jadi angka
-                    // Kalau isinya "WD" dia bakal gagal (false) dan dilewati
-                    // Kalau isinya "1", "2", "100" dia bakal sukses
                     if (int.TryParse(idLama, out int angka))
                     {
                         if (angka > maxId)
                         {
-                            maxId = angka; // Simpan angka terbesar yang ketemu
+                            maxId = angka;
                         }
                     }
                 }
             }
             dr.Close();
-
-            // ID Baru adalah angka terbesar + 1
-            // Hasilnya bakal jadi string: "1", "2", "3", dst.
             return (maxId + 1).ToString();
         }
 
         public static void SimpanHistoryPenarikan(string idPenarikan, DateTime waktu, double nominal, string kodeDriver)
         {
-            
+
             string sql = $"INSERT INTO thistorypenarikan (IdPenarikan, TanggalPenarikan, JumlahPenarikan, KodeDriver) " +
                          $"VALUES ('{idPenarikan}', '{waktu.ToString("yyyy-MM-dd HH:mm:ss")}', {nominal}, '{kodeDriver}')";
 
             Koneksi.JalankanPerintahDML(sql);
         }
 
-        // Di dalam class Driver
-
         public static List<RiwayatPenarikanDriver> AmbilHistoryPenarikan(string idUser)
         {
             List<RiwayatPenarikanDriver> list = new List<RiwayatPenarikanDriver>();
 
-            // Query bersih: Cuma ambil ID, Tanggal, dan Jumlah
             string sql = @"
         SELECT h.IdPenarikan, h.TanggalPenarikan, h.JumlahPenarikan 
         FROM thistorypenarikan h
@@ -243,8 +234,6 @@ namespace ClassPOS
                 riwayat.IdPenarikan = dr["IdPenarikan"].ToString();
                 riwayat.Waktu = DateTime.Parse(dr["TanggalPenarikan"].ToString());
                 riwayat.Nominal = Convert.ToDouble(dr["JumlahPenarikan"]);
-
-                // GAK ADA LAGI MAPPING STATUS DISINI
 
                 list.Add(riwayat);
             }

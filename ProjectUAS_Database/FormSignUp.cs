@@ -75,18 +75,14 @@ namespace ProjectUAS_Database
                         textBoxPassword.Text,
                         statusUser);
 
-                        User.TambahData(userSignUp);
-
-                        MessageBox.Show("Registrasi berhasil! Silakan login.");
-
+                        User.TambahData(userSignUp)
+                        MessageBox.Show("Registrasi berhasil! Silakan login.")
                     }
                     else
                     {
                         MessageBox.Show("Password dan Re-Enter Password tidak sesuai.");
                     }
                 }
-                
-                
             }
            catch (Exception ex)
             {

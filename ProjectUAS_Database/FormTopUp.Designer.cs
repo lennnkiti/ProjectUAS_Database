@@ -55,7 +55,7 @@
             this.labelNamaUser.Location = new System.Drawing.Point(23, 17);
             this.labelNamaUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelNamaUser.Name = "labelNamaUser";
-            this.labelNamaUser.Size = new System.Drawing.Size(196, 40);
+            this.labelNamaUser.Size = new System.Drawing.Size(155, 31);
             this.labelNamaUser.TabIndex = 63;
             this.labelNamaUser.Text = "NAMA USER";
             // 
@@ -67,7 +67,7 @@
             this.label6.Location = new System.Drawing.Point(40, 174);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(0, 32);
+            this.label6.Size = new System.Drawing.Size(0, 25);
             this.label6.TabIndex = 61;
             // 
             // label17
@@ -78,7 +78,7 @@
             this.label17.Location = new System.Drawing.Point(224, 145);
             this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(0, 32);
+            this.label17.Size = new System.Drawing.Size(0, 25);
             this.label17.TabIndex = 62;
             // 
             // labelSaldoSekarang
@@ -89,7 +89,7 @@
             this.labelSaldoSekarang.Location = new System.Drawing.Point(372, 96);
             this.labelSaldoSekarang.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelSaldoSekarang.Name = "labelSaldoSekarang";
-            this.labelSaldoSekarang.Size = new System.Drawing.Size(89, 32);
+            this.labelSaldoSekarang.Size = new System.Drawing.Size(75, 25);
             this.labelSaldoSekarang.TabIndex = 67;
             this.labelSaldoSekarang.Text = "150000";
             // 
@@ -101,7 +101,7 @@
             this.label3.Location = new System.Drawing.Point(91, 96);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(183, 32);
+            this.label3.Size = new System.Drawing.Size(143, 25);
             this.label3.TabIndex = 65;
             this.label3.Text = "Saldo Sekarang";
             // 
@@ -113,7 +113,7 @@
             this.label2.Location = new System.Drawing.Point(315, 96);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(49, 32);
+            this.label2.Size = new System.Drawing.Size(40, 25);
             this.label2.TabIndex = 69;
             this.label2.Text = "Rp.";
             // 
@@ -125,7 +125,7 @@
             this.label5.Location = new System.Drawing.Point(260, 145);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(0, 32);
+            this.label5.Size = new System.Drawing.Size(0, 25);
             this.label5.TabIndex = 70;
             // 
             // comboBoxTopUp
@@ -141,7 +141,7 @@
             this.comboBoxTopUp.Location = new System.Drawing.Point(321, 157);
             this.comboBoxTopUp.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.comboBoxTopUp.Name = "comboBoxTopUp";
-            this.comboBoxTopUp.Size = new System.Drawing.Size(171, 31);
+            this.comboBoxTopUp.Size = new System.Drawing.Size(171, 27);
             this.comboBoxTopUp.TabIndex = 71;
             // 
             // comboBoxMetodePembayaran
@@ -154,7 +154,7 @@
             this.comboBoxMetodePembayaran.Location = new System.Drawing.Point(321, 211);
             this.comboBoxMetodePembayaran.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.comboBoxMetodePembayaran.Name = "comboBoxMetodePembayaran";
-            this.comboBoxMetodePembayaran.Size = new System.Drawing.Size(171, 31);
+            this.comboBoxMetodePembayaran.Size = new System.Drawing.Size(171, 27);
             this.comboBoxMetodePembayaran.TabIndex = 72;
             this.comboBoxMetodePembayaran.SelectedIndexChanged += new System.EventHandler(this.comboBoxMetodePembayaran_SelectedIndexChanged);
             // 
@@ -179,7 +179,7 @@
             this.label7.Location = new System.Drawing.Point(84, 152);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(190, 32);
+            this.label7.Size = new System.Drawing.Size(150, 25);
             this.label7.TabIndex = 74;
             this.label7.Text = "Nominal Top Up";
             // 
@@ -191,10 +191,9 @@
             this.label8.Location = new System.Drawing.Point(33, 206);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(241, 32);
+            this.label8.Size = new System.Drawing.Size(190, 25);
             this.label8.TabIndex = 75;
             this.label8.Text = "Metode Pembayaran";
-            this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // panel2
             // 
@@ -241,7 +240,7 @@
             // 
             // FormTopUp
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(587, 507);

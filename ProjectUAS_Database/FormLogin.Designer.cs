@@ -129,7 +129,7 @@
             this.labelSignUp.BackColor = System.Drawing.Color.Beige;
             this.labelSignUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelSignUp.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.labelSignUp.Location = new System.Drawing.Point(269, 234);
+            this.labelSignUp.Location = new System.Drawing.Point(265, 234);
             this.labelSignUp.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelSignUp.Name = "labelSignUp";
             this.labelSignUp.Size = new System.Drawing.Size(126, 25);

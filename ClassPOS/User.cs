@@ -132,7 +132,7 @@ namespace ClassPOS
                 throw new Exception("Email sudah terdaftar.");
 
             // 2. cek no telp
-            string cekTelp = $"SELECT COUNT(*) FROM tuser WHERE nomortelp = {objekTambah.NoTelp}";
+            string cekTelp = $"SELECT COUNT(*) FROM tuser WHERE nomortelp = '{objekTambah.NoTelp}'";
             MySqlDataReader drTelp = Koneksi.JalankanPerintahSelect(cekTelp);
             drTelp.Read();
             if (Convert.ToInt32(drTelp[0]) > 0)

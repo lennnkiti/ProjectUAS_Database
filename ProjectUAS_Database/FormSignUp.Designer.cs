@@ -312,6 +312,7 @@
             // 
             this.radioButtonUser.AutoSize = true;
             this.radioButtonUser.BackColor = System.Drawing.Color.Beige;
+            this.radioButtonUser.Checked = true;
             this.radioButtonUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.radioButtonUser.Location = new System.Drawing.Point(172, 446);
             this.radioButtonUser.Name = "radioButtonUser";
@@ -331,7 +332,6 @@
             this.radioButtonDriver.Name = "radioButtonDriver";
             this.radioButtonDriver.Size = new System.Drawing.Size(84, 29);
             this.radioButtonDriver.TabIndex = 32;
-            this.radioButtonDriver.TabStop = true;
             this.radioButtonDriver.Text = "Driver";
             this.radioButtonDriver.UseVisualStyleBackColor = false;
             this.radioButtonDriver.CheckedChanged += new System.EventHandler(this.radioButtonDriver_CheckedChanged);

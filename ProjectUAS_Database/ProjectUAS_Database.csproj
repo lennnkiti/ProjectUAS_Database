@@ -117,12 +117,6 @@
     <Compile Include="FormHistory.Designer.cs">
       <DependentUpon>FormHistory.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormInformasiPoin.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormInformasiPoin.Designer.cs">
-      <DependentUpon>FormInformasiPoin.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormInputKendaraanDriver.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -202,9 +196,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormHistory.resx">
       <DependentUpon>FormHistory.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormInformasiPoin.resx">
-      <DependentUpon>FormInformasiPoin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormInputKendaraanDriver.resx">
       <DependentUpon>FormInputKendaraanDriver.cs</DependentUpon>

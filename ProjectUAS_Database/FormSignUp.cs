@@ -18,7 +18,6 @@ namespace ProjectUAS_Database
         {
             InitializeComponent();
         }
-
         private void buttonSignUp_Click(object sender, EventArgs e)
         {
             try
@@ -76,7 +75,19 @@ namespace ProjectUAS_Database
                         statusUser);
 
                         User.TambahData(userSignUp);
-                        MessageBox.Show("Registrasi berhasil! Silakan login.");
+                        MessageBox.Show("Registrasi berhasil! Silakan Mengisi Data Driver");
+
+                        string kodeDriver = Driver.GenerateKode();
+                        Driver driverBaru = new Driver();
+                        driverBaru.KodeDriver = kodeDriver;
+                        driverBaru.UserDriver = userSignUp;
+                        driverBaru.StatusDriver = "1"; // Status aktif saat daftar
+                        driverBaru.RatingDriver = 0;
+                        driverBaru.SaldoDriver = 0;
+                        Driver.TambahData(driverBaru); // Simpan driver dulu ke DB
+
+                        FormInputKendaraanDriver formInputKendaraanDriver = new FormInputKendaraanDriver(driverBaru);
+                        formInputKendaraanDriver.ShowDialog();
                     }
                     else
                     {

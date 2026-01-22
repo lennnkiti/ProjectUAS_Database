@@ -32,13 +32,13 @@
             this.labelNamaDriver = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
-            this.numericUpDownNominalTarik = new System.Windows.Forms.NumericUpDown();
             this.label3 = new System.Windows.Forms.Label();
             this.dateTimePickerTarik = new System.Windows.Forms.DateTimePicker();
             this.labelSaldoDriver = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.buttonTarik = new System.Windows.Forms.Button();
             this.buttonClose = new System.Windows.Forms.Button();
+            this.numericUpDownNominalTarik = new System.Windows.Forms.NumericUpDown();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownNominalTarik)).BeginInit();
             this.SuspendLayout();
@@ -79,7 +79,7 @@
             this.panel1.Controls.Add(this.labelSaldoDriver);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Location = new System.Drawing.Point(21, 53);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(491, 151);
             this.panel1.TabIndex = 2;
@@ -94,20 +94,6 @@
             this.label4.Size = new System.Drawing.Size(180, 28);
             this.label4.TabIndex = 5;
             this.label4.Text = "Nominal Tarik    : ";
-            // 
-            // numericUpDownNominalTarik
-            // 
-            this.numericUpDownNominalTarik.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
-            this.numericUpDownNominalTarik.Location = new System.Drawing.Point(292, 109);
-            this.numericUpDownNominalTarik.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.numericUpDownNominalTarik.Maximum = new decimal(new int[] {
-            -1981284352,
-            -1966660860,
-            0,
-            0});
-            this.numericUpDownNominalTarik.Name = "numericUpDownNominalTarik";
-            this.numericUpDownNominalTarik.Size = new System.Drawing.Size(159, 27);
-            this.numericUpDownNominalTarik.TabIndex = 4;
             // 
             // label3
             // 
@@ -124,7 +110,7 @@
             // 
             this.dateTimePickerTarik.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.dateTimePickerTarik.Location = new System.Drawing.Point(292, 61);
-            this.dateTimePickerTarik.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dateTimePickerTarik.Margin = new System.Windows.Forms.Padding(4);
             this.dateTimePickerTarik.Name = "dateTimePickerTarik";
             this.dateTimePickerTarik.Size = new System.Drawing.Size(157, 27);
             this.dateTimePickerTarik.TabIndex = 2;
@@ -156,7 +142,7 @@
             this.buttonTarik.BackColor = System.Drawing.Color.Khaki;
             this.buttonTarik.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
             this.buttonTarik.Location = new System.Drawing.Point(337, 225);
-            this.buttonTarik.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonTarik.Margin = new System.Windows.Forms.Padding(4);
             this.buttonTarik.Name = "buttonTarik";
             this.buttonTarik.Size = new System.Drawing.Size(175, 44);
             this.buttonTarik.TabIndex = 3;
@@ -169,13 +155,27 @@
             this.buttonClose.BackColor = System.Drawing.Color.Khaki;
             this.buttonClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
             this.buttonClose.Location = new System.Drawing.Point(21, 225);
-            this.buttonClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonClose.Margin = new System.Windows.Forms.Padding(4);
             this.buttonClose.Name = "buttonClose";
             this.buttonClose.Size = new System.Drawing.Size(175, 44);
             this.buttonClose.TabIndex = 4;
             this.buttonClose.Text = "Close";
             this.buttonClose.UseVisualStyleBackColor = false;
             this.buttonClose.Click += new System.EventHandler(this.buttonClose_Click);
+            // 
+            // numericUpDownNominalTarik
+            // 
+            this.numericUpDownNominalTarik.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.numericUpDownNominalTarik.Location = new System.Drawing.Point(292, 109);
+            this.numericUpDownNominalTarik.Margin = new System.Windows.Forms.Padding(4);
+            this.numericUpDownNominalTarik.Maximum = new decimal(new int[] {
+            -1981284352,
+            -1966660860,
+            0,
+            0});
+            this.numericUpDownNominalTarik.Name = "numericUpDownNominalTarik";
+            this.numericUpDownNominalTarik.Size = new System.Drawing.Size(159, 27);
+            this.numericUpDownNominalTarik.TabIndex = 4;
             // 
             // FormTarikHonorDriver
             // 

@@ -21,10 +21,10 @@ namespace ProjectUAS_Database
         public User driverLogin;
         private void FormDriverTerimaPesanan_Load(object sender, EventArgs e)
         {
-            dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
+            dataGridViewPesanan.DataSource = RequestOrderView.BacaData(driverLogin);
             labelDriver.Text = driverLogin.Nama;
 
-            if (dataGridViewPesanan.Columns.Count < 9)
+            if (dataGridViewPesanan.Columns.Count < 10)
             {
                 //menambah button edit pada dgv:
                 DataGridViewButtonColumn btnUbah = new DataGridViewButtonColumn();
@@ -54,9 +54,9 @@ namespace ProjectUAS_Database
                 try
                 {
                     RequestOrderView.TerimaPesanan(idRequest, driverLogin.UserID);
-
-                    MessageBox.Show("Pesanan berhasil diterima");
                     dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
+                    MessageBox.Show("Pesanan berhasil diterima");
+                    
                 }
                 catch (Exception ex)
                 {
@@ -67,8 +67,7 @@ namespace ProjectUAS_Database
 
         private void buttonRefresh_Click(object sender, EventArgs e)
         {
-            dataGridViewPesanan.DataSource = null;
-            dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
+            dataGridViewPesanan.DataSource = RequestOrderView.BacaData(driverLogin);
 
         }
 

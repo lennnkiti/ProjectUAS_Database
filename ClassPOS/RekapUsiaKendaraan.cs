@@ -27,38 +27,34 @@ namespace ClassPOS
         public string KelompokUsia { get => kelompokUsia; set => kelompokUsia = value; }
         public int Jumlah { get => jumlah; set => jumlah = value; }
 
-        public static List<RekapUsiaKendaraan> BacaRekapUsia()
+        public static List<RekapUsiaKendaraan>AmbilRekapUsia()
         {
             List<RekapUsiaKendaraan> listHasil = new List<RekapUsiaKendaraan>();
 
-            string sql =
-                "SELECT " +
-                "CASE " +
-                "WHEN TIMESTAMPDIFF(YEAR, TahunProduksi, CURDATE()) <= 1 THEN '1 Tahun' " +
-                "WHEN TIMESTAMPDIFF(YEAR, TahunProduksi, CURDATE()) BETWEEN 2 AND 3 THEN '3 Tahun' " +
-                "WHEN TIMESTAMPDIFF(YEAR, TahunProduksi, CURDATE()) BETWEEN 4 AND 5 THEN '> 5 Tahun' " +
-                "WHEN TIMESTAMPDIFF(YEAR, TahunProduksi, CURDATE()) > 10 THEN '> 10 Tahun' " +
-                "END AS KelompokUsia, " +
-                "COUNT(*) AS Jumlah " +
-                "FROM tkendaraan " +
-                "GROUP BY KelompokUsia";
+            // Query langsung ke tkendaraan tanpa join ke transaksi agar semua kategori muncul
+            string sql = "SELECT " +
+                         "CASE " +
+                         "  WHEN (2026 - YEAR(TahunProduksi)) < 3 THEN 'Motor Baru (< 3 Thn)' " +
+                         "  WHEN (2026 - YEAR(TahunProduksi)) < 5 THEN 'Motor Aman (3-4 Thn)' " +
+                         "  WHEN (2026 - YEAR(TahunProduksi)) < 10 THEN 'Motor Reminder (5-9 Thn)' " +
+                         "  ELSE 'Motor Tua (>= 10 Thn)' " +
+                         "END AS KelompokUsia, " +
+                         "COUNT(IdKendaraan) " +
+                         "FROM tkendaraan " +
+                         "GROUP BY KelompokUsia " +
+                         "ORDER BY KelompokUsia ASC";
 
             MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
 
             while (dr.Read())
             {
-                RekapUsiaKendaraan r = new RekapUsiaKendaraan(
-                    dr.GetString(0),
-                    dr.GetInt32(1)
-                );
-
+                RekapUsiaKendaraan r = new RekapUsiaKendaraan();
+                r.KelompokUsia = dr.GetValue(0).ToString();
+                r.Jumlah = int.Parse(dr.GetValue(1).ToString());
                 listHasil.Add(r);
             }
-
             dr.Close();
             return listHasil;
         }
-
-
     }
 }

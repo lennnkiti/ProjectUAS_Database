@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.buttonSelesai = new System.Windows.Forms.Button();
-            this.comboBoxRating = new System.Windows.Forms.ComboBox();
+            this.comboBoxRatingDriver = new System.Windows.Forms.ComboBox();
             this.buttonReport = new System.Windows.Forms.Button();
             this.labelMerkKendaraan = new System.Windows.Forms.Label();
             this.labelPlatNomor = new System.Windows.Forms.Label();
@@ -39,6 +39,7 @@
             this.labelPlat = new System.Windows.Forms.Label();
             this.labelNama = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -55,20 +56,20 @@
             this.buttonSelesai.UseVisualStyleBackColor = false;
             this.buttonSelesai.Click += new System.EventHandler(this.buttonSelesai_Click);
             // 
-            // comboBoxRating
+            // comboBoxRatingDriver
             // 
-            this.comboBoxRating.FormattingEnabled = true;
-            this.comboBoxRating.Items.AddRange(new object[] {
+            this.comboBoxRatingDriver.FormattingEnabled = true;
+            this.comboBoxRatingDriver.Items.AddRange(new object[] {
             "1",
             "2",
             "3",
             "4",
             "5"});
-            this.comboBoxRating.Location = new System.Drawing.Point(28, 156);
-            this.comboBoxRating.Margin = new System.Windows.Forms.Padding(4);
-            this.comboBoxRating.Name = "comboBoxRating";
-            this.comboBoxRating.Size = new System.Drawing.Size(407, 24);
-            this.comboBoxRating.TabIndex = 37;
+            this.comboBoxRatingDriver.Location = new System.Drawing.Point(250, 146);
+            this.comboBoxRatingDriver.Margin = new System.Windows.Forms.Padding(4);
+            this.comboBoxRatingDriver.Name = "comboBoxRatingDriver";
+            this.comboBoxRatingDriver.Size = new System.Drawing.Size(185, 24);
+            this.comboBoxRatingDriver.TabIndex = 37;
             // 
             // buttonReport
             // 
@@ -116,10 +117,11 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.Beige;
+            this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.labelMerk);
             this.panel2.Controls.Add(this.labelPlat);
             this.panel2.Controls.Add(this.labelNama);
-            this.panel2.Controls.Add(this.comboBoxRating);
+            this.panel2.Controls.Add(this.comboBoxRatingDriver);
             this.panel2.Controls.Add(this.labelNamaDriver);
             this.panel2.Controls.Add(this.labelMerkKendaraan);
             this.panel2.Controls.Add(this.labelPlatNomor);
@@ -172,6 +174,16 @@
             this.label3.Text = "RATING";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.label1.Location = new System.Drawing.Point(82, 142);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(150, 28);
+            this.label1.TabIndex = 50;
+            this.label1.Text = "Rating Driver :";
+            // 
             // FormBeriRating
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -197,7 +209,7 @@
 
         #endregion
         private System.Windows.Forms.Button buttonSelesai;
-        private System.Windows.Forms.ComboBox comboBoxRating;
+        private System.Windows.Forms.ComboBox comboBoxRatingDriver;
         private System.Windows.Forms.Button buttonReport;
         private System.Windows.Forms.Label labelMerkKendaraan;
         private System.Windows.Forms.Label labelPlatNomor;
@@ -207,5 +219,6 @@
         private System.Windows.Forms.Label labelNama;
         private System.Windows.Forms.Label labelMerk;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label1;
     }
 }

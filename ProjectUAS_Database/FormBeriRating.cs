@@ -34,7 +34,7 @@ namespace ProjectUAS_Database
 
         private void buttonSelesai_Click(object sender, EventArgs e)
         {
-            if (comboBoxRating.SelectedItem == null)
+            if (comboBoxRatingDriver.SelectedItem == null)
             {
                 MessageBox.Show("Silakan pilih rating terlebih dahulu.");
                 return;
@@ -42,58 +42,51 @@ namespace ProjectUAS_Database
 
             try
             {
-                int rating = int.Parse(comboBoxRating.SelectedItem.ToString());
+                int rating = int.Parse(comboBoxRatingDriver.SelectedItem.ToString());
 
-                // === STEP 1: BIKIN OBJECT NOTA DULUAN ===
+                // === STEP 1: BUAT OBJEK NOTA ===
                 NotaGasLivery notaObjek = new NotaGasLivery();
                 notaObjek.NomorNota = NotaGasLivery.GenerateNomorNota();
                 notaObjek.WaktuSelesai = DateTime.Now;
                 notaObjek.Rating = rating;
-
-                // Ambil data dari RequestOrder yang udah ada
                 notaObjek.Request = this.requestOrder;
-                notaObjek.Request.TotalHarga = this.requestOrder.TotalHarga;
+
+                // Pastikan properti ini ada di class NotaGasLivery
                 notaObjek.MetodePembayaran = this.requestOrder.MetodePembayaran;
 
-                // === STEP 2: CEK KALAU GASKAN, MASUKIN LIST MAKANANNYA ===
-                // GANTI: requestOrder.Kategori --> JADI: requestOrder.JenisLayanan
-
+                // === STEP 2: HANDLE DETAIL GASKAN ===
                 if (this.requestOrder.JenisLayanan == "GasKan" && this.listKeranjang != null)
                 {
                     notaObjek.ListDetailGasKan = this.listKeranjang;
                 }
 
-                // === STEP 3: SIMPAN KE DATABASE (HEADER + DETAIL OTOMATIS) ===
-                // Ini akan manggil method pintar yang kita buat sebelumnya di Class NotaGasLivery
+                // === STEP 3: SIMPAN KE DATABASE (PENTING!) ===
+                // Method ini harus menyimpan Header ke tnotagaslivery 
+                // DAN Detail ke tdetailnotagaskan
                 NotaGasLivery.TambahData(notaObjek);
 
-
-                // === STEP 4: UPDATE STATUS LAINNYA (TETAP PERTAHANKAN INI) ===
+                // === STEP 4: UPDATE STATUS & POIN ===
                 RequestOrder.SelesaikanPesanan(requestOrder.IdRequestOrder);
-
-                // Update Rating Driver
                 Driver.UpdateRating(requestOrder.Driver.KodeDriver, rating);
-
-                // Tambah Poin User
                 User.TambahPoinTransaksi(requestOrder.Pemesan, requestOrder.TotalHarga);
 
-                MessageBox.Show("Terima kasih telah memberikan rating!");
+                MessageBox.Show("Pesanan Selesai. Terima kasih!");
 
-                // === STEP 5: BUKA FORM NOTA USER ===
-                // Pass object notaObjek yang udah lengkap tadi
-                FormNotaUser formNota = new FormNotaUser(notaObjek);
+                // === STEP 5: BUKA FORM NOTA (PERBAIKAN DI SINI) ===
+                FormNotaUser formNota = new FormNotaUser();
 
-                // Kalau di FormNotaUser butuh User Login juga
+                // Oper NomorNota yang baru saja di-generate ke form tujuan
+                formNota.notaDipilih = notaObjek.NomorNota;
                 formNota.userLogin = this.userLogin;
 
-                formNota.Show();
-
+                formNota.ShowDialog(); // Gunakan ShowDialog agar user menyelesaikan nota dulu
                 this.Close();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Terjadi kesalahan: " + ex.Message);
             }
+        
         }
 
         private void label1_Click(object sender, EventArgs e)

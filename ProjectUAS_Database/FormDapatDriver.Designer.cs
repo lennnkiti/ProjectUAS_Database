@@ -107,7 +107,7 @@
             this.labelTahun.AutoSize = true;
             this.labelTahun.BackColor = System.Drawing.Color.Beige;
             this.labelTahun.Font = new System.Drawing.Font("Segoe UI Historic", 10F, System.Drawing.FontStyle.Bold);
-            this.labelTahun.Location = new System.Drawing.Point(200, 34);
+            this.labelTahun.Location = new System.Drawing.Point(34, 90);
             this.labelTahun.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelTahun.Name = "labelTahun";
             this.labelTahun.Size = new System.Drawing.Size(63, 23);
@@ -119,7 +119,7 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Beige;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label3.Location = new System.Drawing.Point(66, 113);
+            this.label3.Location = new System.Drawing.Point(66, 124);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(96, 28);
@@ -131,7 +131,7 @@
             this.labelMerkKendaraan.AutoSize = true;
             this.labelMerkKendaraan.BackColor = System.Drawing.Color.Beige;
             this.labelMerkKendaraan.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelMerkKendaraan.Location = new System.Drawing.Point(207, 113);
+            this.labelMerkKendaraan.Location = new System.Drawing.Point(175, 124);
             this.labelMerkKendaraan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelMerkKendaraan.Name = "labelMerkKendaraan";
             this.labelMerkKendaraan.Size = new System.Drawing.Size(39, 28);
@@ -143,7 +143,7 @@
             this.labelGenderDriver.AutoSize = true;
             this.labelGenderDriver.BackColor = System.Drawing.Color.Beige;
             this.labelGenderDriver.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelGenderDriver.Location = new System.Drawing.Point(207, 192);
+            this.labelGenderDriver.Location = new System.Drawing.Point(175, 200);
             this.labelGenderDriver.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelGenderDriver.Name = "labelGenderDriver";
             this.labelGenderDriver.Size = new System.Drawing.Size(92, 28);
@@ -155,7 +155,7 @@
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Beige;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(53, 152);
+            this.label2.Location = new System.Drawing.Point(53, 164);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(109, 28);
@@ -203,7 +203,7 @@
             this.labelRatingDriver.AutoSize = true;
             this.labelRatingDriver.BackColor = System.Drawing.Color.Beige;
             this.labelRatingDriver.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelRatingDriver.Location = new System.Drawing.Point(207, 152);
+            this.labelRatingDriver.Location = new System.Drawing.Point(175, 164);
             this.labelRatingDriver.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelRatingDriver.Name = "labelRatingDriver";
             this.labelRatingDriver.Size = new System.Drawing.Size(39, 28);
@@ -215,7 +215,7 @@
             this.label10.AutoSize = true;
             this.label10.BackColor = System.Drawing.Color.Beige;
             this.label10.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label10.Location = new System.Drawing.Point(47, 192);
+            this.label10.Location = new System.Drawing.Point(47, 200);
             this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(115, 28);
@@ -245,7 +245,7 @@
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.Color.Beige;
             this.label4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label4.Location = new System.Drawing.Point(97, 111);
+            this.label4.Location = new System.Drawing.Point(4, 142);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(91, 28);
@@ -281,7 +281,7 @@
             this.labelLokasiAkhir.AutoSize = true;
             this.labelLokasiAkhir.BackColor = System.Drawing.Color.Beige;
             this.labelLokasiAkhir.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelLokasiAkhir.Location = new System.Drawing.Point(217, 71);
+            this.labelLokasiAkhir.Location = new System.Drawing.Point(4, 99);
             this.labelLokasiAkhir.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelLokasiAkhir.Name = "labelLokasiAkhir";
             this.labelLokasiAkhir.Size = new System.Drawing.Size(117, 28);
@@ -293,7 +293,7 @@
             this.label17.AutoSize = true;
             this.label17.BackColor = System.Drawing.Color.Beige;
             this.label17.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label17.Location = new System.Drawing.Point(38, 29);
+            this.label17.Location = new System.Drawing.Point(4, 0);
             this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(153, 28);
@@ -317,7 +317,7 @@
             this.labelJarakKM.AutoSize = true;
             this.labelJarakKM.BackColor = System.Drawing.Color.Beige;
             this.labelJarakKM.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelJarakKM.Location = new System.Drawing.Point(217, 111);
+            this.labelJarakKM.Location = new System.Drawing.Point(104, 142);
             this.labelJarakKM.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelJarakKM.Name = "labelJarakKM";
             this.labelJarakKM.Size = new System.Drawing.Size(95, 28);
@@ -329,7 +329,7 @@
             this.labelLokasiAwal.AutoSize = true;
             this.labelLokasiAwal.BackColor = System.Drawing.Color.Beige;
             this.labelLokasiAwal.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelLokasiAwal.Location = new System.Drawing.Point(217, 29);
+            this.labelLokasiAwal.Location = new System.Drawing.Point(4, 34);
             this.labelLokasiAwal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelLokasiAwal.Name = "labelLokasiAwal";
             this.labelLokasiAwal.Size = new System.Drawing.Size(112, 28);
@@ -341,7 +341,7 @@
             this.label24.AutoSize = true;
             this.label24.BackColor = System.Drawing.Color.Beige;
             this.label24.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label24.Location = new System.Drawing.Point(32, 71);
+            this.label24.Location = new System.Drawing.Point(4, 62);
             this.label24.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(157, 28);

@@ -131,7 +131,8 @@ namespace ClassPOS
         // Method buat nambah saldo ke sistem Driver 
         public static void TambahSaldoSistem(string kodeDriver, double nominal)
         {
-            string sql = "UPDATE tdriver SET SaldoDriver = SaldoDriver + " + nominal +
+            // Gunakan IFNULL untuk menangani data awal yang NULL di database
+            string sql = "UPDATE tdriver SET SaldoDriver = IFNULL(SaldoDriver, 0) + " + nominal +
                          " WHERE KodeDriver = '" + kodeDriver + "'";
             Koneksi.JalankanPerintahDML(sql);
         }
@@ -139,11 +140,10 @@ namespace ClassPOS
         // Method buat narik saldo dari sistem Driver
         public static void TarikSaldoSistem(string kodeDriver, double nominal)
         {
-            string sql = "UPDATE tdriver SET SaldoDriver = SaldoDriver - " + nominal +
+            string sql = "UPDATE tdriver SET SaldoDriver = IFNULL(SaldoDriver, 0) - " + nominal +
                          " WHERE KodeDriver = '" + kodeDriver + "'";
             Koneksi.JalankanPerintahDML(sql);
         }
-
         public static Driver AmbilDataDriver(string idUser)
         {
             string sql = "SELECT * FROM tdriver WHERE IdUser = '" + idUser + "'";

@@ -40,12 +40,22 @@ namespace ProjectUAS_Database
 
         private void dgvDataHistory_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.ColumnIndex == dgvDataHistory.Columns["btnNotaPesanan"].Index)
+            if (e.RowIndex >= 0 && e.ColumnIndex == dgvDataHistory.Columns["btnNotaPesanan"].Index)
             {
-                FormNotaUser frm = new FormNotaUser(notaGasLivery);
+                // 1. Ambil Nomor Nota dari baris yang diklik (Kolom 0)
+                string idNota = dgvDataHistory.Rows[e.RowIndex].Cells[0].Value.ToString();
+
+                // 2. Buat objek FormNotaUser
+                FormNotaUser frm = new FormNotaUser();
+
+                // 3. ISI VARIABELNYA (Ini langkah yang tadi kamu lewati!)
+                frm.notaDipilih = idNota;
+
                 frm.Owner = this;
                 frm.ShowDialog();
-                FormHistory_Load(this, e); //refresh datagrid
+
+                // Refresh grid setelah tutup nota
+                FormHistory_Load(this, e);
             }
         }
 

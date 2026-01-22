@@ -30,7 +30,6 @@
         {
             this.buttonKembali = new System.Windows.Forms.Button();
             this.dataGridViewTenan = new System.Windows.Forms.DataGridView();
-            this.buttonPesan = new System.Windows.Forms.Button();
             this.txtCari = new System.Windows.Forms.TextBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label28 = new System.Windows.Forms.Label();
@@ -62,18 +61,6 @@
             this.dataGridViewTenan.Size = new System.Drawing.Size(740, 389);
             this.dataGridViewTenan.TabIndex = 38;
             this.dataGridViewTenan.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewTenan_CellContentClick);
-            // 
-            // buttonPesan
-            // 
-            this.buttonPesan.BackColor = System.Drawing.Color.Khaki;
-            this.buttonPesan.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
-            this.buttonPesan.Location = new System.Drawing.Point(648, 605);
-            this.buttonPesan.Margin = new System.Windows.Forms.Padding(4);
-            this.buttonPesan.Name = "buttonPesan";
-            this.buttonPesan.Size = new System.Drawing.Size(133, 43);
-            this.buttonPesan.TabIndex = 35;
-            this.buttonPesan.Text = "Order";
-            this.buttonPesan.UseVisualStyleBackColor = false;
             // 
             // txtCari
             // 
@@ -130,7 +117,6 @@
             this.ClientSize = new System.Drawing.Size(820, 676);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.panel4);
-            this.Controls.Add(this.buttonPesan);
             this.Controls.Add(this.dataGridViewTenan);
             this.Controls.Add(this.buttonKembali);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -150,7 +136,6 @@
         #endregion
         private System.Windows.Forms.Button buttonKembali;
         private System.Windows.Forms.DataGridView dataGridViewTenan;
-        private System.Windows.Forms.Button buttonPesan;
         private System.Windows.Forms.TextBox txtCari;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label label28;

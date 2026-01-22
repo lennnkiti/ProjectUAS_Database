@@ -53,7 +53,7 @@ namespace ProjectUAS_Database
 
                 if (radioButtonRekapMotor.Checked)
                 {
-                    List<RekapUsiaKendaraan> usiaKendaraan = RekapUsiaKendaraan.BacaRekapUsia();
+                    List<RekapUsiaKendaraan> usiaKendaraan = RekapUsiaKendaraan.AmbilRekapUsia();
                     dataGridViewData.DataSource = null;
                     dataGridViewData.DataSource = usiaKendaraan;
 
@@ -73,7 +73,8 @@ namespace ProjectUAS_Database
                 }
                 else if (radioButtonDriverCancel.Checked)
                 {
-                    List<CancelOrder> cancelOrder = CancelOrder.BacaCancel(start, end);
+                    List<RekapCancelDriver> cancelOrder = RekapCancelDriver.AmbilRekapCancel(start, end);
+
                     dataGridViewData.DataSource = null;
                     dataGridViewData.DataSource = cancelOrder;
                 }
@@ -87,6 +88,11 @@ namespace ProjectUAS_Database
         private void buttonKeluar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dataGridViewData_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

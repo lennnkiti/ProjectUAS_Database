@@ -47,7 +47,7 @@ namespace ProjectUAS_Database
         {
             try
             {
-                // --- VALIDASI 1: HARI (SABTU / MINGGU) ---
+                // --- VALIDASI 1: HARI (SABTU / MINGGU) --- SHRUSNYA DATETIME.NOW, CUMA KARENA DEMO MAKA AMBIL VALUE
                 DateTime tglPilihan = dateTimePickerTarik.Value;
 
                 if (tglPilihan.DayOfWeek != DayOfWeek.Saturday && tglPilihan.DayOfWeek != DayOfWeek.Sunday)
@@ -57,55 +57,48 @@ namespace ProjectUAS_Database
                 }
 
                 // --- VALIDASI 2: NOMINAL ---
-                if (string.IsNullOrWhiteSpace(numericUpDownNominalTarik.Value.ToString())) return;
+                if (numericUpDownNominalTarik.Value <= 0) return;
 
-                double nominalTarik = double.Parse(numericUpDownNominalTarik.Value.ToString());
+                double nominalTarik = (double)numericUpDownNominalTarik.Value;
 
                 // Cek Saldo Cukup
                 if (nominalTarik > driverSaya.SaldoDriver)
                 {
-                    MessageBox.Show("Saldo Driver tidak mencukupi!", "Gagal");
+                    MessageBox.Show("Saldo honor Anda tidak mencukupi!", "Gagal");
                     return;
                 }
 
-                // Cek Kelipatan 10.000
+                // Cek Kelipatan 10.000 sesuai aturan
                 if (nominalTarik % 10000 != 0)
                 {
-                    MessageBox.Show("Penarikan harus kelipatan Rp 10.000.", "Gagal");
+                    MessageBox.Show("Penarikan honor harus dalam kelipatan Rp 10.000.", "Gagal");
                     return;
                 }
 
-                if (nominalTarik <= 0)
-                {
-                    MessageBox.Show("Nominal tidak valid.", "Gagal");
-                    return;
-                }
-
-                // --- EKSEKUSI PENCAIRAN ---
-
-                // 1. Kurangi Saldo di Sistem Driver (tdriver)
+                // --- EKSEKUSI PENARIKAN ---
+                // 1. Kurangi Saldo di tdriver
                 Driver.TarikSaldoSistem(driverSaya.KodeDriver, nominalTarik);
 
-                // 2. Tambah Saldo ke Dompet Utama User (tuser)
+                // 2. Tambah Saldo ke Dompet Utama di tuser
                 userLogin.UpdateSaldoUser(nominalTarik, userLogin.UserID);
 
-                // 3. Simpan History Penarikan
-                DateTime waktuSekarang = DateTime.Now;
-                TopUp mutasiMasuk = new TopUp();
-                mutasiMasuk.IdTopUp = TopUp.GenerateIdTopUp();
-                mutasiMasuk.UserTopUp = userLogin;
-                mutasiMasuk.NominalMasuk = nominalTarik; // <--- UANG MASUK
-                mutasiMasuk.NominalKeluar = 0;
-                mutasiMasuk.TanggalTopUp = waktuSekarang;
-                mutasiMasuk.MetodePembayaran = "Honor Driver"; // Keterangan sumber dana
+                // 3. Simpan Riwayat Penarikan
+                string idPenarikan = Driver.GenerateIdPenarikan();
+                Driver.SimpanHistoryPenarikan(idPenarikan, tglPilihan, nominalTarik, driverSaya.KodeDriver);
 
-                TopUp.TambahTopUp(mutasiMasuk); // Panggil method yg udh ada di Class TopUp
-                Driver.SimpanHistoryPenarikan(Driver.GenerateIdPenarikan(), waktuSekarang, nominalTarik, driverSaya.KodeDriver);
+                // 4. Catat mutasi masuk ke Saldo Utama (Gass-Mon) agar transparan di rekap user
+                TopUp mutasi = new TopUp();
+                mutasi.IdTopUp = TopUp.GenerateIdTopUp();
+                mutasi.UserTopUp = userLogin;
+                mutasi.NominalMasuk = nominalTarik;
+                mutasi.NominalKeluar = 0;
+                mutasi.TanggalTopUp = tglPilihan;
+                mutasi.MetodePembayaran = "Tarik Honor";
+                TopUp.TambahTopUp(mutasi);
 
+                MessageBox.Show("Berhasil! Honor sebesar Rp " + nominalTarik.ToString("N0") + " telah dipindahkan ke Saldo Utama Anda.");
 
-                MessageBox.Show("Berhasil! Dana Rp " + nominalTarik.ToString("N0") + " telah masuk ke Saldo Utama Anda.");
-
-                // Refresh Tampilan Saldo
+                // Refresh Data
                 FormTarikHonorDriver_Load(sender, e);
             }
             catch (Exception ex)

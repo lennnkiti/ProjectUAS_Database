@@ -26,7 +26,9 @@ namespace ClassPOS
         private string statusOrder;
 
         private double jarakKM;
+        private double hargaJarak;
         private double totalHarga;
+        private double subTotal;
 
         private bool isRequestWanita;
         private bool isRequestMotorBaru;
@@ -73,6 +75,8 @@ namespace ClassPOS
         public Kendaraan Kendaraan { get => kendaraan; set => kendaraan = value; }
         public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
         public Tenan Tenan { get => tenan; set => tenan = value; }
+        public double SubTotal { get => subTotal; set => subTotal = value; }
+        public double HargaJarak { get => hargaJarak; set => hargaJarak = value; }
 
         public static void TambahData(RequestOrder objekTambah)
         {
@@ -202,18 +206,40 @@ namespace ClassPOS
 
             return r;
         }
-        
+
         public static void SelesaikanPesanan(string idRequestOrder)
         {
-            string perintah =
-                "UPDATE trequestorder SET " +
-                "StatusRequest = 'Selesai' " +
-                "WHERE IDRequestOrder = '" + idRequestOrder + "'";
+            // 1. Ambil data TotalHarga dan KodeDriver menggunakan JOIN (Tanpa Subquery)
+            string sqlSelect = "SELECT r.TotalHarga, k.KodeDriver " +
+                               "FROM trequestorder r " +
+                               "INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan " +
+                               "WHERE r.IDRequestOrder = '" + idRequestOrder + "'";
 
-            Koneksi.JalankanPerintahDML(perintah);
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sqlSelect);
+
+            if (dr.Read())
+            {
+                double totalHarga = double.Parse(dr.GetValue(0).ToString());
+                string kodeDriver = dr.GetValue(1).ToString();
+
+                // 2. Hitung honor driver (20%) sesuai ketentuan
+                double honor = totalHarga * 0.2;
+
+                // 3. Update status transaksi menjadi 'Selesai'
+                string sqlStatus = "UPDATE trequestorder SET StatusRequest = 'Selesai' " +
+                                   "WHERE IDRequestOrder = '" + idRequestOrder + "'";
+                Koneksi.JalankanPerintahDML(sqlStatus);
+
+                // 4. Tambahkan honor ke SaldoDriver (Sistem Driver)
+                // Gunakan IFNULL(SaldoDriver, 0) agar jika data NULL tetap bisa dijumlahkan
+                string sqlSaldo = "UPDATE tdriver SET SaldoDriver = IFNULL(SaldoDriver, 0) + " + honor +
+                                  " WHERE KodeDriver = '" + kodeDriver + "'";
+                Koneksi.JalankanPerintahDML(sqlSaldo);
+            }
+            dr.Close();
         }
 
-       public static double HitungJarak(Lokasi a, Lokasi b)
+        public static double HitungJarak(Lokasi a, Lokasi b)
         {
             double R = 6371;
             double dLat = (b.Latitude - a.Latitude) * Math.PI / 180;
@@ -245,19 +271,23 @@ namespace ClassPOS
         }
         public void HitungTotalHargaGassRide()
         {
+            // 1. Hitung Jarak
             double jarak = HitungJarak(this.LokasiAwal, this.LokasiAkhir);
             this.JarakKM = Math.Round(jarak, 2);
 
-            double hargaJarak = HitungHargaJarakGassRide(jarak, this.WaktuOrder);
+            // 2. Hitung Harga Jarak murni (Tanpa Surcharge)
+            this.HargaJarak = HitungHargaJarakGassRide(jarak, this.WaktuOrder);
 
+            // 3. Hitung Tambahan
             double tambahan = 0;
             if (this.IsRequestWanita) tambahan += 1500;
             if (this.IsRequestMotorBaru) tambahan += 5000;
 
-            double totalMentah = hargaJarak + tambahan;
+            // 4. Hitung SubTotal (Ini harga 13.390 + tambahan)
+            this.SubTotal = this.HargaJarak + tambahan;
 
-            // 🔥 BULATKAN KE ATAS KELIPATAN 500
-            this.TotalHarga = Math.Ceiling(totalMentah / 1000) * 1000;
+            // 5. Hitung Total Akhir (Pembulatan ke atas kelipatan 1000) -> Menjadi 14.000
+            this.TotalHarga = Math.Ceiling(this.SubTotal / 1000) * 1000;
         }
 
 
@@ -294,9 +324,11 @@ namespace ClassPOS
 
             double hargaJarak = HitungHargaJarakGassKan(jarak, this.WaktuOrder);
 
+            // Simpan harga asli (Makanan + Ongkos) ke SubTotal
             double totalMentah = hargaJarak + totalMakanan;
+            this.SubTotal = totalMentah;
 
-            // 🔥 BULATKAN KE ATAS KELIPATAN 500
+            // Simpan harga yang sudah dibulatkan ke TotalHarga
             this.TotalHarga = Math.Ceiling(totalMentah / 1000) * 1000;
         }
     }

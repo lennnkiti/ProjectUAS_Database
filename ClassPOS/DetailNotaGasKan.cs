@@ -10,13 +10,13 @@ namespace ClassPOS
 {
     public class DetailNotaGasKan
     {
-        // === PROPERTIES SESUAI FIELD DATABASE ===
-        private string idDetailNotaGasKan; // Primary Key
-        private NotaGasLivery nota;        // Mewakili NomorNota
-        private MenuMakanan menu;          // Mewakili KodeMenu
+        private string idDetailNotaGasKan; 
+        private NotaGasLivery nota;       
+        private MenuMakanan menu;         
         private int jumlah;
         private double hargaSatuan;
-        private double subTotal;           // Field baru
+        private double subTotal;
+        private string namaMenu; 
 
         public DetailNotaGasKan()
         {
@@ -45,56 +45,54 @@ namespace ClassPOS
         public int Jumlah { get => jumlah; set => jumlah = value; }
         public double HargaSatuan { get => hargaSatuan; set => hargaSatuan = value; }
         public double SubTotal { get => subTotal; set => subTotal = value; }
+        public string NamaMenu { get => namaMenu; set => namaMenu = value; }
 
 
-        // === METHOD SIMPAN KE DATABASE (INSERT) ===
-        public static void TambahDetail(string nomorNota, List<DetailNotaGasKan> listBarang)
+        public static List<DetailNotaGasKan> BacaDetail(string nomorNota)
         {
-            foreach (DetailNotaGasKan item in listBarang)
+            List<DetailNotaGasKan> listHasil = new List<DetailNotaGasKan>();
+
+            // Query JOIN untuk mendapatkan NamaMenu dari tmenu
+            string perintah = $"SELECT m.NamaMenu, d.Jumlah, d.HargaSatuan, d.SubTotal " +
+                              $"FROM `mydb`.`tdetailnotagaskan` d " +
+                              $"INNER JOIN `mydb`.`tmenu` m ON d.KodeMenu = m.KodeMenu " +
+                              $"WHERE d.NomorNota = '{nomorNota}';";
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
+
+            while (dr.Read())
             {
-                // Hitung Subtotal biar data akurat sebelum masuk DB
-                double hitungSubTotal = item.Jumlah * item.HargaSatuan;
-
-                // QUERY INSERT
-                // Note: IDDetailNotaGasKan tidak saya masukkan di INSERT, 
-                // karena biasanya untuk detail transaksi pakai Auto_Increment di database.
-                // Kalau ID-nya manual string, kabari ya!
-
-                string sql = string.Format(
-                    "INSERT INTO tdetailnotagaskan (KodeMenu, NomorNota, Jumlah, HargaSatuan, SubTotal) " +
-                    "VALUES ('{0}', '{1}', {2}, {3}, {4})",
-                    item.Menu.IdMenu,   // KodeMenu
-                    nomorNota,          // NomorNota
-                    item.Jumlah,        // Jumlah
-                    item.HargaSatuan.ToString(System.Globalization.CultureInfo.InvariantCulture), // HargaSatuan
-                    hitungSubTotal.ToString(System.Globalization.CultureInfo.InvariantCulture)    // SubTotal
-                );
-
-                Koneksi.JalankanPerintahDML(sql);
+                DetailNotaGasKan detail = new DetailNotaGasKan();
+                detail.NamaMenu = dr.GetValue(0).ToString();
+                detail.Jumlah = int.Parse(dr.GetValue(1).ToString());
+                detail.HargaSatuan = double.Parse(dr.GetValue(2).ToString());
+                detail.SubTotal = double.Parse(dr.GetValue(3).ToString());
+                listHasil.Add(detail);
             }
+            dr.Close();
+            return listHasil;
         }
 
-        // === METHOD TAMPIL DATA (SELECT) ===
-        public static DataTable BacaDataUntukGrid(string nomorNota)
+        public static void TambahDetail(string nomorNota, List<DetailNotaGasKan> listBarang)
         {
-            // Kita SELECT field yang kamu minta, tapi kita JOIN ke tabel Menu 
-            // supaya yang muncul Nama Menu-nya (bukan kodenya doang), biar user enak bacanya.
+            int counter = 1;
+            foreach (DetailNotaGasKan item in listBarang)
+            {
+                // Hitung Subtotal
+                double hitungSubTotal = item.Jumlah * item.HargaSatuan;
 
-            string sql = @"
-                SELECT 
-                    d.IDDetailNotaGasKan AS 'ID Detail',
-                    m.NamaMenu AS 'Menu', 
-                    d.Jumlah AS 'Qty', 
-                    d.HargaSatuan AS 'Harga', 
-                    d.SubTotal AS 'SubTotal'
-                FROM tdetailnotagaskan d
-                INNER JOIN tmenu m ON d.KodeMenu = m.KodeMenu
-                WHERE d.NomorNota = '" + nomorNota + "'";
+                // Buat ID unik untuk IDDetailNotaGasKan (varchar 45)
+                string idDetail = nomorNota + DateTime.Now.ToString("HHmmss") + counter.ToString("D2");
 
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
-            DataTable dt = new DataTable();
-            dt.Load(dr);
-            return dt;
+                // Format query sesuai permintaan (string interpolation + backticks)
+                string perintah = $"INSERT INTO `mydb`.`tdetailnotagaskan` (`IDDetailNotaGasKan`, `KodeMenu`, `NomorNota`, `Jumlah`, `HargaSatuan`, `SubTotal`) " +
+                                  $"VALUES('{idDetail}', '{item.Menu.IdMenu}', '{nomorNota}', '{item.Jumlah}', " +
+                                  $"'{item.HargaSatuan.ToString(System.Globalization.CultureInfo.InvariantCulture)}', " +
+                                  $"'{hitungSubTotal.ToString(System.Globalization.CultureInfo.InvariantCulture)}');";
+
+                Koneksi.JalankanPerintahDML(perintah);
+                counter++;
+            }
         }
     }
 }

@@ -141,6 +141,18 @@
     <Compile Include="FormNotaUser.Designer.cs">
       <DependentUpon>FormNotaUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormNotifikasiMotor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormNotifikasiMotor.Designer.cs">
+      <DependentUpon>FormNotifikasiMotor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormRekapPenjualanTenan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormRekapPenjualanTenan.Designer.cs">
+      <DependentUpon>FormRekapPenjualanTenan.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormTarikHonorDriver.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -214,6 +226,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormNotaUser.resx">
       <DependentUpon>FormNotaUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormNotifikasiMotor.resx">
+      <DependentUpon>FormNotifikasiMotor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormRekapPenjualanTenan.resx">
+      <DependentUpon>FormRekapPenjualanTenan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormTarikHonorDriver.resx">
       <DependentUpon>FormTarikHonorDriver.cs</DependentUpon>

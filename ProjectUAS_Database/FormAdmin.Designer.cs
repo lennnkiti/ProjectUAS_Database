@@ -137,6 +137,7 @@
             this.dataGridViewData.RowTemplate.Height = 24;
             this.dataGridViewData.Size = new System.Drawing.Size(860, 222);
             this.dataGridViewData.TabIndex = 8;
+            this.dataGridViewData.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewData_CellContentClick);
             // 
             // buttonCari
             // 

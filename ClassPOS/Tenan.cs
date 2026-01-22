@@ -104,4 +104,18 @@ public class Tenan
         dr.Close();
         return idBaru;
     }
+
+    public static void UpdateRatingTenan(string kodeTenan)
+    {
+        // Query ini menghitung rata-rata dari semua transaksi di tnotagaslivery
+        string sql = "UPDATE `mydb`.`ttenan` " +
+                     "SET `Rating` = (SELECT AVG(n.Rating) " +
+                     "FROM `mydb`.`tnotagaslivery` n " +
+                     "INNER JOIN `mydb`.`tdetailnotagaskan` d ON n.NomorNota = d.NomorNota " +
+                     "INNER JOIN `mydb`.`tmenu` m ON d.KodeMenu = m.KodeMenu " +
+                     $"WHERE m.KodeTenan = '{kodeTenan}') " +
+                     $"WHERE `KodeTenan` = '{kodeTenan}';";
+
+        Koneksi.JalankanPerintahDML(sql);
+    }
 }

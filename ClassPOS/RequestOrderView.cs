@@ -15,6 +15,7 @@ namespace ClassPOS
         private string lokasiAkhir;
         private string idRequestOrder;
         private DateTime waktuRequest;
+        private string jenisLayanan;
         private double totalHarga;
         private string metodePembayaran;
 
@@ -27,8 +28,9 @@ namespace ClassPOS
             this.IdRequestOrder = "";
             this.TotalHarga = 0;
             this.MetodePembayaran = "";
+            this.JenisLayanan = "";
         }
-        public RequestOrderView(string idUser, string namaPemesan, string lokasiAwal, string lokasiAkhir, string idRequestOrder, double totalHarga, string metodePembayaran)
+        public RequestOrderView(string idUser, string namaPemesan, string lokasiAwal, string lokasiAkhir, string idRequestOrder, double totalHarga, string metodePembayaran, string jenisLayanan)
         {
             this.IdUser = idUser;
             this.NamaPemesan = namaPemesan;
@@ -37,6 +39,7 @@ namespace ClassPOS
             this.IdRequestOrder = idRequestOrder;
             this.TotalHarga = totalHarga;
             this.MetodePembayaran = metodePembayaran;
+            this.JenisLayanan = jenisLayanan;
         }
 
         public string IdUser { get => idUser; set => idUser = value; }
@@ -47,12 +50,13 @@ namespace ClassPOS
         public double TotalHarga { get => totalHarga; set => totalHarga = value; }
         public DateTime WaktuRequest { get => waktuRequest; set => waktuRequest = value; }
         public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
+        public string JenisLayanan { get => jenisLayanan; set => jenisLayanan = value; }
 
         public static List<RequestOrderView> BacaData()
         {
             List<RequestOrderView> listHasil = new List<RequestOrderView>();
 
-            string perintah = $"SELECT u.IdUser, u.Nama, l1.NamaLokasi, l2.NamaLokasi, r.IdRequestOrder, r.TotalHarga, r.WaktuRequest, r.MetodePembayaran FROM tuser u " +
+            string perintah = $"SELECT u.IdUser, u.Nama, l1.NamaLokasi, l2.NamaLokasi, r.IdRequestOrder, r.TotalHarga, r.WaktuRequest, r.MetodePembayaran, r.JenisLayanan FROM tuser u " +
                 $" INNER JOIN trequestorder r ON r.IdUser = u.IdUser" +
                 $" INNER JOIN tlokasi l1 ON r.LokasiAwal = l1.IdLokasi" +
                 $" INNER JOIN tlokasi l2 ON r.LokasiAkhir = l2.IdLokasi" +
@@ -72,34 +76,7 @@ namespace ClassPOS
                 tampung.TotalHarga = double.Parse(dr.GetValue(5).ToString());
                 tampung.WaktuRequest = DateTime.Parse(dr.GetValue(6).ToString());
                 tampung.MetodePembayaran = dr.GetValue(7).ToString();
-                listHasil.Add(tampung);
-            }
-            return listHasil;
-        }
-        public static List<RequestOrderView> BacaDataUser(string idUser)
-        {
-            List<RequestOrderView> listHasil = new List<RequestOrderView>();
-
-            string perintah = $"SELECT u.IdUser, u.Nama, l1.NamaLokasi, l2.NamaLokasi, r.IdRequestOrder, r.TotalHarga, r.WaktuRequest, r.MetodePembayaran FROM tuser u " +
-                $" INNER JOIN trequestorder r ON r.IdUser = u.IdUser" +
-                $" INNER JOIN tlokasi l1 ON r.LokasiAwal = l1.IdLokasi" +
-                $" INNER JOIN tlokasi l2 ON r.LokasiAkhir = l2.IdLokasi" +
-                $" WHERE r.StatusRequest = 'Menunggu' AND u.IdUser = '" + idUser + "'";
-
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
-
-            while (dr.Read())
-            {
-                RequestOrderView tampung = new RequestOrderView();
-
-                tampung.idUser = dr.GetValue(0).ToString();
-                tampung.NamaPemesan = dr.GetValue(1).ToString();
-                tampung.LokasiAwal = dr.GetValue(2).ToString();
-                tampung.LokasiAkhir = dr.GetValue(3).ToString();
-                tampung.IdRequestOrder = dr.GetValue(4).ToString();
-                tampung.TotalHarga = double.Parse(dr.GetValue(5).ToString());
-                tampung.WaktuRequest = DateTime.Parse(dr.GetValue(6).ToString());
-                tampung.MetodePembayaran = dr.GetValue(7).ToString();
+                tampung.JenisLayanan = dr.GetValue(8).ToString();
                 listHasil.Add(tampung);
             }
             return listHasil;
@@ -118,7 +95,57 @@ namespace ClassPOS
             Koneksi.JalankanPerintahDML(sql);
         }
 
+        // Update method BacaData di class RequestOrderView
+        public static List<RequestOrderView> BacaData(User driverLogin)
+        {
+            List<RequestOrderView> listHasil = new List<RequestOrderView>();
 
+            // 1. Ambil status kualifikasi driver
+            bool isWanita = (driverLogin.Gender.ToLower() == "wanita");
+            bool isMotorBaru = Kendaraan.IsMotorBaru(driverLogin.UserID);
+
+            // 2. Bangun Query Dasar
+            string perintah = "SELECT u.IdUser, u.Nama, l1.NamaLokasi, l2.NamaLokasi, r.IdRequestOrder, r.TotalHarga, r.WaktuRequest, r.MetodePembayaran, r.JenisLayanan " +
+                              "FROM tuser u " +
+                              "INNER JOIN trequestorder r ON r.IdUser = u.IdUser " +
+                              "INNER JOIN tlokasi l1 ON r.LokasiAwal = l1.IdLokasi " +
+                              "INNER JOIN tlokasi l2 ON r.LokasiAkhir = l2.IdLokasi " +
+                              "WHERE r.StatusRequest = 'Menunggu'";
+
+            // 3. LOGIKA FILTER (PENTING):
+            // Jika driver PRIA, maka r.DriverWanita HARUS 0 (Hanya order umum)
+            if (!isWanita)
+            {
+                perintah += " AND r.DriverWanita = 0";
+            }
+
+            // Jika motor driver LAMA (bukan baru), maka r.MotorBaru HARUS 0 (Hanya order motor biasa)
+            if (!isMotorBaru)
+            {
+                perintah += " AND r.MotorBaru = 0";
+            }
+
+            // CATATAN: Jika driver adalah WANITA dan punya MOTOR BARU, 
+            // kedua 'if' di atas dilewati, sehingga query akan menampilkan SEMUA order (DW=0/1, MB=0/1).
+            // Ini menangani kasus "Dua-duanya True" karena order (DW=1, MB=1) akan muncul bagi driver ini.
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
+            while (dr.Read())
+            {
+                RequestOrderView tampung = new RequestOrderView();
+                tampung.IdUser = dr.GetValue(0).ToString();
+                tampung.NamaPemesan = dr.GetValue(1).ToString();
+                tampung.LokasiAwal = dr.GetValue(2).ToString();
+                tampung.LokasiAkhir = dr.GetValue(3).ToString();
+                tampung.IdRequestOrder = dr.GetValue(4).ToString();
+                tampung.TotalHarga = double.Parse(dr.GetValue(5).ToString());
+                tampung.WaktuRequest = DateTime.Parse(dr.GetValue(6).ToString());
+                tampung.MetodePembayaran = dr.GetValue(7).ToString();
+                tampung.JenisLayanan = dr.GetValue(8).ToString();
+                listHasil.Add(tampung);
+            }
+            return listHasil;
+        }
 
 
     }

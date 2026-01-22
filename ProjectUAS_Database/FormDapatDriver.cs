@@ -72,7 +72,7 @@ namespace ProjectUAS_Database
                 double honorDriver = request.TotalHarga * 0.2; // 20% Tips
                 Driver.TambahSaldoSistem(request.Driver.KodeDriver, honorDriver);
 
-                MessageBox.Show("Perjalanan selesai. Honor Rp " + honorDriver.ToString("N0") + " masuk ke Saldo Driver.");
+                
                 // buka form rating
                 // Contoh Logic saat klik tombol "Sampai Tujuan" / "Selesai"
 

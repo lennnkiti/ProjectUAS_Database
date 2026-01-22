@@ -89,7 +89,7 @@ namespace ProjectUAS_Database
 
         private void FormGassRideCari_Load(object sender, EventArgs e)
         {
-            if(requestOrder.JenisLayanan == "GasRide")
+            if (requestOrder.JenisLayanan == "GasRide")
             {
                 if (userLogin.Gender == "Wanita")
                 {
@@ -105,8 +105,9 @@ namespace ProjectUAS_Database
                 }
                 requestOrder.HitungTotalHargaGassRide();
                 // TAMPIL KE UI
+                dgvDataDetailPesanan.Visible = false;
                 labelJarak.Text = requestOrder.JarakKM + " KM";
-                labelBiayaPerjalanan.Text = requestOrder.TotalHarga.ToString("N0");
+                labelBiayaPerjalanan.Text = requestOrder.HargaJarak.ToString("N0");
                 labelBiayaDriverWanita.Text = requestOrder.IsRequestWanita ? "1.500" : "0";
                 labelBiayaMotorBaru.Text = requestOrder.IsRequestMotorBaru ? "5.000" : "0";
                 labelTotalBayar.Text = requestOrder.TotalHarga.ToString("N0");
@@ -126,13 +127,20 @@ namespace ProjectUAS_Database
 
                 requestOrder.HitungTotalHargaGassKan(totalMakanan);
                 // TAMPIL KE UI
+                // Karena ini pesanan baru, kita tampilkan listPesanan (keranjang belanja)
+                dgvDataDetailPesanan.DataSource = null;
+                dgvDataDetailPesanan.DataSource = listPesanan;
+                dgvDataDetailPesanan.Visible = true;
+                // TAMPIL KE UI
+             
+
                 labelJarak.Text = requestOrder.JarakKM + " KM";
                 labelBiayaPerjalanan.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
                 labelBiayaDriverWanita.Visible = false;
                 labelRPDriverWanita.Visible = false;
                 labelDriverWanita.Visible = false;
                 labelBiayaMotorBaru.Visible = false;
-                labelBiayaMotorBaru.Visible = false;
+                labelMotorBaru.Visible = false;
                 labelTotalBayar.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
                 labelLokasiAwal.Text = requestOrder.LokasiAwal.NamaLokasi;
                 labelLokasiTujuan.Text = requestOrder.LokasiAkhir.NamaLokasi;
@@ -150,6 +158,35 @@ namespace ProjectUAS_Database
         private void label27_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void labelBiayaPerjalanan_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvDataDetailPesanan_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                // 1. Ambil Nomor Nota dari Grid Utama (Master) menggunakan Index 0
+                string noNota = dgvDataDetailPesanan.Rows[e.RowIndex].Cells[0].Value.ToString();
+
+                // 2. Ambil data dari database melalui Class (Tanpa 'var')
+                List<DetailNotaGasKan> listDetail = DetailNotaGasKan.BacaDetail(noNota);
+
+                // 3. Tampilkan ke Grid Detail
+                dgvDataDetailPesanan.DataSource = null;
+                dgvDataDetailPesanan.DataSource = listDetail; // GUNAKAN HASIL DARI DATABASE
+
+                // 4. Update Label Total (Opsional)
+                double totalNota = 0;
+                foreach (DetailNotaGasKan d in listDetail)
+                {
+                    totalNota += d.SubTotal;
+                }
+                labelTotalBayar.Text = "Rp " + totalNota.ToString("N0");
+            }
         }
     }
 }

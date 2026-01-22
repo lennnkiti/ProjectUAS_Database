@@ -41,7 +41,7 @@
             this.label10 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
-            this.label28 = new System.Windows.Forms.Label();
+            this.labelMotorBaru = new System.Windows.Forms.Label();
             this.labelBiayaMotorBaru = new System.Windows.Forms.Label();
             this.labelRPDriverWanita = new System.Windows.Forms.Label();
             this.labelDriverWanita = new System.Windows.Forms.Label();
@@ -62,14 +62,17 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.dgvDataDetailPesanan = new System.Windows.Forms.DataGridView();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDataDetailPesanan)).BeginInit();
             this.SuspendLayout();
             // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Beige;
+            this.panel3.Controls.Add(this.dgvDataDetailPesanan);
             this.panel3.Controls.Add(this.panel4);
             this.panel3.Controls.Add(this.radioButtonPoin);
             this.panel3.Controls.Add(this.radioButtonGasmon);
@@ -79,7 +82,7 @@
             this.panel3.Controls.Add(this.label10);
             this.panel3.Controls.Add(this.label5);
             this.panel3.Controls.Add(this.label33);
-            this.panel3.Controls.Add(this.label28);
+            this.panel3.Controls.Add(this.labelMotorBaru);
             this.panel3.Controls.Add(this.labelBiayaMotorBaru);
             this.panel3.Controls.Add(this.labelRPDriverWanita);
             this.panel3.Controls.Add(this.labelDriverWanita);
@@ -243,17 +246,17 @@
             this.label33.TabIndex = 48;
             this.label33.Text = "Jenis Bayar :";
             // 
-            // label28
+            // labelMotorBaru
             // 
-            this.label28.AutoSize = true;
-            this.label28.BackColor = System.Drawing.Color.Transparent;
-            this.label28.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label28.Location = new System.Drawing.Point(144, 78);
-            this.label28.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(132, 28);
-            this.label28.TabIndex = 47;
-            this.label28.Text = "Motor Baru :";
+            this.labelMotorBaru.AutoSize = true;
+            this.labelMotorBaru.BackColor = System.Drawing.Color.Transparent;
+            this.labelMotorBaru.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.labelMotorBaru.Location = new System.Drawing.Point(144, 78);
+            this.labelMotorBaru.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelMotorBaru.Name = "labelMotorBaru";
+            this.labelMotorBaru.Size = new System.Drawing.Size(132, 28);
+            this.labelMotorBaru.TabIndex = 47;
+            this.labelMotorBaru.Text = "Motor Baru :";
             // 
             // labelBiayaMotorBaru
             // 
@@ -327,6 +330,7 @@
             this.labelBiayaPerjalanan.Size = new System.Drawing.Size(68, 28);
             this.labelBiayaPerjalanan.TabIndex = 37;
             this.labelBiayaPerjalanan.Text = "43500";
+            this.labelBiayaPerjalanan.Click += new System.EventHandler(this.labelBiayaPerjalanan_Click);
             // 
             // label7
             // 
@@ -369,12 +373,12 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Beige;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label3.Location = new System.Drawing.Point(127, 25);
+            this.label3.Location = new System.Drawing.Point(163, 25);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(144, 28);
+            this.label3.Size = new System.Drawing.Size(106, 28);
             this.label3.TabIndex = 67;
-            this.label3.Text = "Nama Driver :";
+            this.label3.Text = "Pemesan :";
             // 
             // labelLokasiTujuan
             // 
@@ -505,6 +509,17 @@
             this.label2.Text = "Be Safe On Your Trip!";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // dgvDataDetailPesanan
+            // 
+            this.dgvDataDetailPesanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDataDetailPesanan.Location = new System.Drawing.Point(24, 52);
+            this.dgvDataDetailPesanan.Name = "dgvDataDetailPesanan";
+            this.dgvDataDetailPesanan.RowHeadersWidth = 51;
+            this.dgvDataDetailPesanan.RowTemplate.Height = 24;
+            this.dgvDataDetailPesanan.Size = new System.Drawing.Size(582, 115);
+            this.dgvDataDetailPesanan.TabIndex = 81;
+            this.dgvDataDetailPesanan.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDataDetailPesanan_CellContentClick);
+            // 
             // FormGassLiveryCari
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -529,6 +544,7 @@
             this.panel4.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDataDetailPesanan)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -537,7 +553,7 @@
 
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label label33;
-        private System.Windows.Forms.Label label28;
+        private System.Windows.Forms.Label labelMotorBaru;
         private System.Windows.Forms.Label labelBiayaMotorBaru;
         private System.Windows.Forms.Label labelRPDriverWanita;
         private System.Windows.Forms.Label labelDriverWanita;
@@ -569,5 +585,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.DataGridView dgvDataDetailPesanan;
     }
 }

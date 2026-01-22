@@ -76,6 +76,21 @@ namespace ProjectUAS_Database
                     form.BringToFront();
                 }
             }
+            else if (userLogin.KodeStatus.IdStatus == "03")
+            {
+                Form form = Application.OpenForms["FormRekapPenjualanTenan"];
+                if (form == null)
+                {
+                    FormRekapPenjualanTenan frmGassRide = new FormRekapPenjualanTenan(userLogin);
+                    frmGassRide.MdiParent = this.MdiParent;
+                    frmGassRide.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
+            }
             else if (userLogin.KodeStatus.IdStatus == "04")
             {
                 Form form = Application.OpenForms["FormAdmin"];
@@ -107,9 +122,29 @@ namespace ProjectUAS_Database
             {
                 this.Show();
                 labelNama.Text = userLogin.Nama + "!";
-                MessageBox.Show("Selamat datang " + userLogin.UserID);
                 RefreshSaldoPoin();
+                
             }
+
+            if (userLogin.KodeStatus.IdStatus == "02")
+            {
+                string statusLayanan = Kendaraan.CekStatusLayananDriver(userLogin.UserID);
+
+                if (statusLayanan == "Nonaktif")
+                {
+                    MessageBox.Show("Maaf, akun dan kendaraan Anda telah dinonaktifkan oleh Admin karena usia kendaraan sudah melewati batas 10 tahun.", "Akses Ditolak");
+                    this.Close(); // Paksa keluar
+                }
+                else if (statusLayanan == "Reminder")
+                {
+                    // Tampilkan notifikasi reminder di sini
+                    MessageBox.Show("Pemberitahuan: Kendaraan Anda sudah memasuki usia 5 tahun atau lebih. Harap melakukan pengecekan kelayakan di kantor pusat.", "Reminder Kendaraan");
+                }
+            }
+            else if (userLogin.KodeStatus.IdStatus == "04")
+            {
+                
+            }   
         }
 
         private void buttonGassMon_Click(object sender, EventArgs e)
@@ -210,17 +245,35 @@ namespace ProjectUAS_Database
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Form form = Application.OpenForms["FormHistory"];
-            if (form == null)
+            if (userLogin.KodeStatus.IdStatus == "01")
             {
-                FormHistory frmDptDriver = new FormHistory(userLogin);
-                frmDptDriver.MdiParent = this.MdiParent;
-                frmDptDriver.Show();
+                Form form = Application.OpenForms["FormHistory"];
+                if (form == null)
+                {
+                    FormHistory frmDptDriver = new FormHistory(userLogin);
+                    frmDptDriver.MdiParent = this.MdiParent;
+                    frmDptDriver.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
             }
-            else
+            else if (userLogin.KodeStatus.IdStatus == "04")
             {
-                form.Show();
-                form.BringToFront();
+                Form form = Application.OpenForms["FormNotifikasiMotor"];
+                if (form == null)
+                {
+                    FormNotifikasiMotor frmDptDriver = new FormNotifikasiMotor();
+                    frmDptDriver.MdiParent = this.MdiParent;
+                    frmDptDriver.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
             }
         }
     }

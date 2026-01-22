@@ -49,13 +49,19 @@ namespace ProjectUAS_Database
                 checkBoxWanita.Visible = true;
                 checkBoxBukanWanita.Visible = true;
                 labelDriverWanita.Visible = true;
-                
+                checkBoxWanita.Checked = true;
+                checkBoxBukanWanita.Checked = false;
+                checkBoxMotorBaru.Checked = true;
+                checkBoxTidakMotorBaru.Checked = false;
+
             }
             else
             {
                 checkBoxWanita.Visible = false;
                 checkBoxBukanWanita.Visible = false;
                 labelDriverWanita.Visible = false;
+                checkBoxMotorBaru.Checked = true;
+                checkBoxTidakMotorBaru.Checked = false;
             }
             List<Lokasi> listLokasi = Lokasi.BacaData();
             
@@ -102,6 +108,62 @@ namespace ProjectUAS_Database
         private void dateTimePickerJamJemput_ValueChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void checkBoxMotorBaru_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxMotorBaru.Checked == true)
+            {
+                checkBoxMotorBaru.Checked = true;
+                checkBoxTidakMotorBaru.Checked = false;
+            }
+            else
+            {
+                checkBoxMotorBaru.Checked = false;
+                checkBoxTidakMotorBaru.Checked = true;
+            }
+        }
+
+        private void checkBoxTidakMotorBaru_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxTidakMotorBaru.Checked == true)
+            {
+                checkBoxMotorBaru.Checked = false;
+                checkBoxTidakMotorBaru.Checked = true;
+            }
+            else
+            {
+                checkBoxMotorBaru.Checked = true;
+                checkBoxTidakMotorBaru.Checked = false;
+            }
+        }
+
+        private void checkBoxWanita_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxWanita.Checked == true)
+            {
+                checkBoxWanita.Checked = true;
+                checkBoxBukanWanita.Checked = false;
+            }
+            else
+            {
+                checkBoxWanita.Checked = false;
+                checkBoxBukanWanita.Checked = true;
+            }
+        }
+
+        private void checkBoxBukanWanita_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBoxBukanWanita.Checked == true)
+            {
+                checkBoxWanita.Checked = false;
+                checkBoxBukanWanita.Checked = true;
+            }
+            else
+            {
+                checkBoxWanita.Checked = true;
+                checkBoxBukanWanita.Checked = false;
+            }
         }
     }
 }

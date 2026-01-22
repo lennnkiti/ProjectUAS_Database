@@ -104,10 +104,10 @@ namespace ProjectUAS_Database
                 requestOrder.HitungTotalHargaGassRide();
                 // TAMPIL KE UI
                 labelJarak.Text = requestOrder.JarakKM + " KM";
-                labelBiayaPerjalanan.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
-                labelBiayaDriverWanita.Text = requestOrder.IsRequestWanita ? "Rp 1.500" : "Rp 0";
-                labelBiayaMotorBaru.Text = requestOrder.IsRequestMotorBaru ? "Rp 5.000" : "Rp 0";
-                labelTotalBayar.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
+                labelBiayaPerjalanan.Text = requestOrder.TotalHarga.ToString("N0");
+                labelBiayaDriverWanita.Text = requestOrder.IsRequestWanita ? "1.500" : "0";
+                labelBiayaMotorBaru.Text = requestOrder.IsRequestMotorBaru ? "5.000" : "0";
+                labelTotalBayar.Text = requestOrder.TotalHarga.ToString("N0");
                 labelLokasiAwal.Text = requestOrder.LokasiAwal.NamaLokasi;
                 labelLokasiTujuan.Text = requestOrder.LokasiAkhir.NamaLokasi;
                 labelNamaUser.Text = requestOrder.Pemesan.Nama;

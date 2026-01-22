@@ -66,7 +66,8 @@ namespace ClassPOS
             MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sqlAvg);
             if (dr.Read() && dr[0] != DBNull.Value)
             {
-                rata2 = Convert.ToDouble(dr[0]);
+                double nilaiRata2 = Convert.ToDouble(dr[0]);
+                rata2 = Math.Round(nilaiRata2, 2);
             }
             dr.Close();
 

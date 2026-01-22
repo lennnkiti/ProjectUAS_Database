@@ -154,7 +154,7 @@ namespace ClassPOS
         {
             RequestOrder r = null;
 
-            string perintah = @"SELECT r.IDRequestOrder, r.JarakKM, r.TotalHarga, r.StatusRequest, u.IdUser, u.Nama, d.RatingDriver, k.MerkKendaraan, k.PlatNomor, k.TahunProduksi, l1.NamaLokasi AS LokasiAwal, l2.NamaLokasi AS LokasiAkhir FROM trequestorder r
+            string perintah = @"SELECT r.IDRequestOrder, r.JarakKM, r.TotalHarga, r.StatusRequest, u.IdUser, u.Nama, d.RatingDriver, d.KodeDriver, k.MerkKendaraan, k.PlatNomor, k.TahunProduksi, l1.NamaLokasi AS LokasiAwal, l2.NamaLokasi AS LokasiAkhir FROM trequestorder r
     INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan
     INNER JOIN tdriver d ON k.KodeDriver = d.KodeDriver
     INNER JOIN tuser u ON d.IdUser = u.IdUser
@@ -181,17 +181,18 @@ namespace ClassPOS
                 r.Driver.UserDriver.UserID = dr.GetValue(4).ToString();
                 r.Driver.UserDriver.Nama = dr.GetValue(5).ToString();
                 r.Driver.RatingDriver = double.Parse(dr.GetValue(6).ToString());
+                r.Driver.KodeDriver = dr.GetValue(7).ToString();
 
                 r.Kendaraan = new Kendaraan();
-                r.Kendaraan.MerkKendaraan = dr.GetValue(7).ToString();
-                r.Kendaraan.PlatNomor = dr.GetValue(8).ToString();
-                r.Kendaraan.TahunProduksi = DateTime.Parse(dr.GetValue(9).ToString());
+                r.Kendaraan.MerkKendaraan = dr.GetValue(8).ToString();
+                r.Kendaraan.PlatNomor = dr.GetValue(9).ToString();
+                r.Kendaraan.TahunProduksi = DateTime.Parse(dr.GetValue(10).ToString());
 
                 r.LokasiAwal = new Lokasi();
-                r.LokasiAwal.NamaLokasi = dr.GetValue(10).ToString();
+                r.LokasiAwal.NamaLokasi = dr.GetValue(11).ToString();
 
                 r.LokasiAkhir = new Lokasi();
-                r.LokasiAkhir.NamaLokasi = dr.GetValue(11).ToString();
+                r.LokasiAkhir.NamaLokasi = dr.GetValue(12).ToString();
             }
 
             return r;

@@ -74,6 +74,21 @@ namespace ProjectUAS_Database
                     form.BringToFront();
                 }
             }
+            else if (userLogin.KodeStatus.IdStatus == "04")
+            {
+                Form form = Application.OpenForms["FormDriverTerimaPesanan"];
+                if (form == null)
+                {
+                    FormDriverTerimaPesanan frmGassRide = new FormDriverTerimaPesanan(userLogin);
+                    frmGassRide.MdiParent = this.MdiParent;
+                    frmGassRide.Show();
+                }
+                else
+                {
+                    form.Show();
+                    form.BringToFront();
+                }
+            }
         }
 
         private void FormUtama_Load(object sender, EventArgs e)

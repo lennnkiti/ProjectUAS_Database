@@ -30,7 +30,7 @@
         {
             System.Windows.Forms.PictureBox pictureBox1;
             this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.labelGaskan = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.labelSaldo = new System.Windows.Forms.Label();
@@ -41,8 +41,8 @@
             this.labelHi = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.labelNama = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            this.labelHistory = new System.Windows.Forms.Label();
+            this.labelLihatPesanan = new System.Windows.Forms.Label();
             this.buttonHistory = new System.Windows.Forms.Button();
             this.buttonDapatDriver = new System.Windows.Forms.Button();
             this.buttonGassKan = new System.Windows.Forms.Button();
@@ -75,17 +75,17 @@
             this.label1.TabIndex = 2;
             this.label1.Text = "Gass-Ride";
             // 
-            // label2
+            // labelGaskan
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(297, 315);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(96, 28);
-            this.label2.TabIndex = 3;
-            this.label2.Text = "Gass-Kan";
+            this.labelGaskan.AutoSize = true;
+            this.labelGaskan.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelGaskan.ForeColor = System.Drawing.Color.White;
+            this.labelGaskan.Location = new System.Drawing.Point(297, 315);
+            this.labelGaskan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelGaskan.Name = "labelGaskan";
+            this.labelGaskan.Size = new System.Drawing.Size(96, 28);
+            this.labelGaskan.TabIndex = 3;
+            this.labelGaskan.Text = "Gass-Kan";
             // 
             // label4
             // 
@@ -206,35 +206,35 @@
             this.labelNama.TabIndex = 14;
             this.labelNama.Text = "Han";
             // 
-            // label6
+            // labelHistory
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.White;
-            this.label6.Location = new System.Drawing.Point(305, 507);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(78, 28);
-            this.label6.TabIndex = 17;
-            this.label6.Text = "History";
+            this.labelHistory.AutoSize = true;
+            this.labelHistory.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelHistory.ForeColor = System.Drawing.Color.White;
+            this.labelHistory.Location = new System.Drawing.Point(84, 502);
+            this.labelHistory.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelHistory.Name = "labelHistory";
+            this.labelHistory.Size = new System.Drawing.Size(78, 28);
+            this.labelHistory.TabIndex = 17;
+            this.labelHistory.Text = "History";
             // 
-            // label7
+            // labelLihatPesanan
             // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.White;
-            this.label7.Location = new System.Drawing.Point(495, 315);
-            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(137, 28);
-            this.label7.TabIndex = 18;
-            this.label7.Text = "Lihat Pesanan";
+            this.labelLihatPesanan.AutoSize = true;
+            this.labelLihatPesanan.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelLihatPesanan.ForeColor = System.Drawing.Color.White;
+            this.labelLihatPesanan.Location = new System.Drawing.Point(495, 315);
+            this.labelLihatPesanan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelLihatPesanan.Name = "labelLihatPesanan";
+            this.labelLihatPesanan.Size = new System.Drawing.Size(137, 28);
+            this.labelLihatPesanan.TabIndex = 18;
+            this.labelLihatPesanan.Text = "Lihat Pesanan";
             // 
             // buttonHistory
             // 
             this.buttonHistory.BackColor = System.Drawing.Color.Khaki;
             this.buttonHistory.Image = global::ProjectUAS_Database.Properties.Resources.refresh11;
-            this.buttonHistory.Location = new System.Drawing.Point(278, 380);
+            this.buttonHistory.Location = new System.Drawing.Point(58, 375);
             this.buttonHistory.Margin = new System.Windows.Forms.Padding(4);
             this.buttonHistory.Name = "buttonHistory";
             this.buttonHistory.Size = new System.Drawing.Size(133, 123);
@@ -286,12 +286,12 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(718, 589);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.label6);
+            this.Controls.Add(this.labelLihatPesanan);
+            this.Controls.Add(this.labelHistory);
             this.Controls.Add(this.buttonHistory);
             this.Controls.Add(this.buttonDapatDriver);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label2);
+            this.Controls.Add(this.labelGaskan);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.buttonGassKan);
             this.Controls.Add(this.buttonGassRide);
@@ -318,7 +318,7 @@
         private System.Windows.Forms.Button buttonGassRide;
         private System.Windows.Forms.Button buttonGassKan;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label labelGaskan;
         private System.Windows.Forms.Button buttonTopUp;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button buttonGassMon;
@@ -331,7 +331,7 @@
         private System.Windows.Forms.Label labelNama;
         private System.Windows.Forms.Button buttonDapatDriver;
         private System.Windows.Forms.Button buttonHistory;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label labelHistory;
+        private System.Windows.Forms.Label labelLihatPesanan;
     }
 }

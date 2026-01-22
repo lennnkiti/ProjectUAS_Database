@@ -58,5 +58,29 @@ namespace ClassPOS
 
             return idBaru;
         }
+
+        public static List<ReportOrder> BacaReportOrder()
+        {
+            List<ReportOrder> listReportOrder = new List<ReportOrder>();
+
+            // 1. set perintah: Tambahkan WHERE dan COALESCE untuk keamanan data NULL
+            string perintah = "SELECT * FROM mydb.treportorder ";
+
+            // 2. execute perintah
+            MySqlDataReader dariHasil = Koneksi.JalankanPerintahSelect(perintah);
+
+            // 3. baca hasil dari datareader, pindahkan ke list
+            while (dariHasil.Read())
+            {
+               ReportOrder reportOrder = new ReportOrder();
+                reportOrder.IdReportOrder = dariHasil.GetValue(0).ToString();
+                RequestOrder vIdrequestOrder = new RequestOrder();
+                vIdrequestOrder.IdRequestOrder = dariHasil.GetValue(1).ToString();
+                reportOrder.AlasanReport = dariHasil.GetValue(2).ToString();
+                reportOrder.WaktuReport = DateTime.Parse(dariHasil.GetValue(3).ToString());
+            }
+            dariHasil.Close();
+            return listReportOrder;
+        }
     }
 }

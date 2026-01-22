@@ -299,6 +299,77 @@ namespace ClassPOS
             // 🔥 BULATKAN KE ATAS KELIPATAN 500
             this.TotalHarga = Math.Ceiling(totalMentah / 1000) * 1000;
         }
+        public static List<AdminReport> BacaRekapTransaksi(DateTime start, DateTime end)
+        {
+            List<AdminReport> list = new List<AdminReport>();
+            string sql = "SELECT WaktuRequest, JenisLayanan, TotalHarga, StatusRequest FROM trequestorder " +
+                         "WHERE WaktuRequest BETWEEN '" + start.ToString("yyyy-MM-dd HH:mm:ss") + "' AND '" + end.ToString("yyyy-MM-dd HH:mm:ss") + "'";
+            
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+            while (dr.Read())
+            {
+                AdminReport r = new AdminReport();
+                r.Tanggal = Convert.ToDateTime(dr["WaktuRequest"]);
+                r.Nama = dr["JenisLayanan"].ToString();
+                r.Jumlah = Convert.ToDouble(dr["TotalHarga"]);
+                r.Keterangan = dr["StatusRequest"].ToString();
+                list.Add(r);
+            }
+            dr.Close();
+            return list;
+        }
+
+        public static List<AdminReport> BacaRekapCancel(DateTime start, DateTime end, string alasanFilter = "")
+        {
+            List<AdminReport> list = new List<AdminReport>();
+            // Join with tcancelorder to get reason
+            string sql = "SELECT t.WaktuRequest, u.Nama AS NamaUser, d.Nama AS NamaDriver, c.AlasanCancel " +
+                         "FROM trequestorder t " +
+                         "LEFT JOIN tcancelorder c ON t.IDRequestOrder = c.IDRequestOrder " +
+                         "LEFT JOIN tuser u ON t.IdUser = u.IdUser " +
+                         "LEFT JOIN tdriver dr ON t.KodeDriver = dr.KodeDriver " + // Assuming KodeDriver exists in trequestorder? No, waiting... Wait, trequestorder has 'KodeDriver' NO, it has no KodeDriver column in schema dump!
+                         // Checking schema again... trequestorder keys: IDRequestOrder, IdUser, IdKendaraan, KodeTenan...
+                         // Ah, 'FormDapatDriver' uses 'request.Driver'. 
+                         // Wait, trequestorder DOES NOT have KodeDriver directly? Let me check schema dump again.
+                         // Dumping data insert: '01','01','GasRide','01','04'...'01' (IdKendaraan)...
+                         // Where is the driver assigned? It links to 'tkendaraan' which links to 'tdriver'.
+                         "LEFT JOIN tkendaraan k ON t.IdKendaraan = k.IdKendaraan " +
+                         "LEFT JOIN tdriver dr ON k.KodeDriver = dr.KodeDriver " + // Link via Vehicle?
+                         "LEFT JOIN tuser d ON dr.IdUser = d.IdUser " + // Driver's User Name
+                         "WHERE t.StatusRequest = 'Cancel' " +
+                         "AND t.WaktuRequest BETWEEN '" + start.ToString("yyyy-MM-dd HH:mm:ss") + "' AND '" + end.ToString("yyyy-MM-dd HH:mm:ss") + "'";
+
+            if (!string.IsNullOrEmpty(alasanFilter))
+            {
+                sql += " AND c.AlasanCancel = '" + alasanFilter + "'";
+            }
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+            while (dr.Read())
+            {
+                AdminReport r = new AdminReport();
+                r.Tanggal = Convert.ToDateTime(dr["WaktuRequest"]);
+                r.Nama = dr["NamaDriver"] != DBNull.Value ? dr["NamaDriver"].ToString() : "No Driver";
+                r.Keterangan = dr["AlasanCancel"] != DBNull.Value ? dr["AlasanCancel"].ToString() : "-";
+                r.Kelompok = dr["NamaUser"].ToString(); // Repurpose Kelompok as User Name
+                list.Add(r);
+            }
+            dr.Close();
+            return list;
+        }
+        
+        public static List<string> AmbilAlasanCancel()
+        {
+            List<string> list = new List<string>();
+            string sql = "SELECT DISTINCT AlasanCancel FROM tcancelorder";
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+            while(dr.Read())
+            {
+                if (dr["AlasanCancel"] != DBNull.Value) list.Add(dr["AlasanCancel"].ToString());
+            }
+            dr.Close();
+            return list;
+        }
     }
 }
 

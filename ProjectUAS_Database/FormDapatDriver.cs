@@ -15,12 +15,14 @@ namespace ProjectUAS_Database
     {
         User userLogin;
         RequestOrder request;
-        
-        public FormDapatDriver(User user, RequestOrder requestOrder)
+        List<DetailNotaGasKan> listKeranjangBelanja;
+
+        public FormDapatDriver(User user, RequestOrder requestOrder, List<DetailNotaGasKan> listKeranjangBelanja)
         {
             InitializeComponent();
             userLogin = user;
             request = requestOrder;
+            this.listKeranjangBelanja = listKeranjangBelanja;
         }
 
         private void FormDapatDriver_Load(object sender, EventArgs e)
@@ -72,8 +74,21 @@ namespace ProjectUAS_Database
 
                 MessageBox.Show("Perjalanan selesai. Honor Rp " + honorDriver.ToString("N0") + " masuk ke Saldo Driver.");
                 // buka form rating
-                FormBeriRating frm = new FormBeriRating(request, userLogin);
-                frm.Show();
+                // Contoh Logic saat klik tombol "Sampai Tujuan" / "Selesai"
+
+                // Jika GasKan, bawa listKeranjangBelanja yang sudah kita simpan di atas
+                if (request.JenisLayanan == "GasKan")
+                {
+                    // Pass variable global 'listKeranjangBelanja' ke FormBeriRating
+                    FormBeriRating frm = new FormBeriRating(request, userLogin, this.listKeranjangBelanja);
+                    frm.Show();
+                }
+                else
+                {
+                    // Jika GasRide, cukup pass null atau biarkan kosong
+                    FormBeriRating frm = new FormBeriRating(request, userLogin);
+                    frm.Show();
+                }
 
                 this.Close();
             }

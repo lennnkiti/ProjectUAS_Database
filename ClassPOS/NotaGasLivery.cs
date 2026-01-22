@@ -15,7 +15,17 @@ namespace ClassPOS
         private string metodePembayaran;
         private double totalHarga;
         private double rating;
-        private List<DetailNotaGasRide> listDetail;
+        private List<DetailNotaGasRide> listDetailGasRide;
+        private List<DetailNotaGasKan> listDetailGasKan;
+
+        public string NomorNota { get => nomorNota; set => nomorNota = value; }
+        public RequestOrder Request { get => request; set => request = value; }
+        public DateTime WaktuSelesai { get => waktuSelesai; set => waktuSelesai = value; }
+        public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
+        public double TotalHarga { get => totalHarga; set => totalHarga = value; }
+        public double Rating { get => rating; set => rating = value; }
+        public List<DetailNotaGasRide> ListDetailGasRide { get => listDetailGasRide; set => listDetailGasRide = value; }
+        public List<DetailNotaGasKan> ListDetailGasKan { get => listDetailGasKan; set => listDetailGasKan = value; }
 
         public NotaGasLivery()
         {
@@ -25,10 +35,11 @@ namespace ClassPOS
             this.WaktuSelesai = DateTime.Now;
             this.Rating = 0;
             this.MetodePembayaran = "";
-            this.ListDetail = new List<DetailNotaGasRide>();
+            this.ListDetailGasRide = new List<DetailNotaGasRide>();
+            this.ListDetailGasKan = new List<DetailNotaGasKan>();
         }
 
-        public NotaGasLivery(string nomorNota, RequestOrder request, double totalHarga, DateTime waktuSelesai, double rating, string metodePembayaran, List<DetailNotaGasRide> listDetail)
+        public NotaGasLivery(string nomorNota, RequestOrder request, double totalHarga, DateTime waktuSelesai, double rating, string metodePembayaran, List<DetailNotaGasRide> listDetailRide, List<DetailNotaGasKan> listDetailKan)
         {
             this.NomorNota = nomorNota;
             this.Request = request;
@@ -36,16 +47,9 @@ namespace ClassPOS
             this.WaktuSelesai = waktuSelesai;
             this.Rating = rating;
             this.MetodePembayaran = metodePembayaran;
-            this.ListDetail = listDetail;
+            this.ListDetailGasRide = listDetailRide;
+            this.ListDetailGasKan = listDetailKan;
         }
-
-        public string NomorNota { get => nomorNota; set => nomorNota = value; }
-        public RequestOrder Request { get => request; set => request = value; }
-        public DateTime WaktuSelesai { get => waktuSelesai; set => waktuSelesai = value; }
-        public double Rating { get => rating; set => rating = value; }
-        public double TotalHarga { get => totalHarga; set => totalHarga = value; }
-        public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
-        public List<DetailNotaGasRide> ListDetail { get => listDetail; set => listDetail = value; }
 
         public static string GenerateNomorNota()
         {
@@ -77,17 +81,22 @@ namespace ClassPOS
             Koneksi.JalankanPerintahDML(sql);
         }
 
-        public static void TambahData(string nomorNota, string idRequestOrder, double rating)
+        public static void TambahData(NotaGasLivery nota)
         {
-            string sql =
-                "INSERT INTO tnotagaslivery " +
-                "(NomorNota, WaktuTransaksiAkhir, Rating, IDRequestOrder) VALUES (" +
-                "'" + nomorNota + "', " +
-                "'" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "', " +
-                rating + ", " +
-                "'" + idRequestOrder + "')";
+            // 1. Simpan Header Nota
+            string sqlHeader = string.Format("INSERT INTO tnotagaslivery (NomorNota, WaktuTransaksiAkhir, Rating, IDRequestOrder) VALUES ('{0}', '{1}', {2}, '{3}')",
+                nota.NomorNota,
+                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                nota.Rating,
+                nota.Request.IdRequestOrder);
 
-            Koneksi.JalankanPerintahDML(sql);
+            Koneksi.JalankanPerintahDML(sqlHeader);
+
+            // 2. Cek apakah ini GasKan (Pakai nama property yang BENAR: ListDetailGasKan)
+            if (nota.ListDetailGasKan != null && nota.ListDetailGasKan.Count > 0)
+            {
+                DetailNotaGasKan.TambahDetail(nota.NomorNota, nota.ListDetailGasKan);
+            }
         }
 
 

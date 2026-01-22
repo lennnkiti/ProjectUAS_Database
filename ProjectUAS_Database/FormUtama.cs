@@ -21,6 +21,8 @@ namespace ProjectUAS_Database
         }
         public User userLogin;
         public RequestOrder request;
+        public List<DetailNotaGasKan> listKeranjang;
+
         private void buttonGassKan_Click(object sender, EventArgs e)
         {
             Form form = Application.OpenForms["FormGassKan"];
@@ -176,12 +178,28 @@ namespace ProjectUAS_Database
 
         private void buttonDapatDriver_Click(object sender, EventArgs e)
         {
+            request = RequestOrder.AmbilPesananDiterima(userLogin.UserID);
+            if (this.request == null)
+            {
+                MessageBox.Show("Belum ada driver yang mengambil pesanan Anda, atau pesanan tidak ditemukan.");
+                return; // STOP DISINI biar gak lanjut ke bawah (dan gak error)
+            }
+
             Form form = Application.OpenForms["FormDapatDriver"];
             if (form == null)
             {
-                FormDapatDriver frmDptDriver = new FormDapatDriver(userLogin, request);
-                frmDptDriver.MdiParent = this.MdiParent;
-                frmDptDriver.Show();
+                if (request.JenisLayanan == "GasKan")
+                {
+                    // listBelanjaanSaya adalah variable list di Form Utama
+                    FormDapatDriver frm = new FormDapatDriver(userLogin, request, listKeranjang);
+                    frm.Show();
+                }
+                // Kalau Transaksi GasRide (Gak ada belanjaan)
+                else
+                {
+                    FormDapatDriver frm = new FormDapatDriver(userLogin, request, null);
+                    frm.Show();
+                }
             }
             else
             {

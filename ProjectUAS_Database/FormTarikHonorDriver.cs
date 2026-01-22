@@ -33,7 +33,7 @@ namespace ProjectUAS_Database
             }
             else
             {
-                labelNamaDriver.Text = driverSaya.UserDriver.NamaUser;
+                labelNamaDriver.Text = driverSaya.UserDriver.Nama;
                 labelSaldoDriver.Text = "Rp " + driverSaya.SaldoDriver.ToString("N0");
             }
         }

@@ -35,19 +35,21 @@
             // dgvGassMon
             // 
             this.dgvGassMon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvGassMon.Location = new System.Drawing.Point(30, 63);
+            this.dgvGassMon.Location = new System.Drawing.Point(22, 51);
+            this.dgvGassMon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvGassMon.Name = "dgvGassMon";
             this.dgvGassMon.RowHeadersWidth = 51;
             this.dgvGassMon.RowTemplate.Height = 24;
-            this.dgvGassMon.Size = new System.Drawing.Size(983, 431);
+            this.dgvGassMon.Size = new System.Drawing.Size(737, 350);
             this.dgvGassMon.TabIndex = 0;
             // 
             // FormGassMon
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1061, 612);
+            this.ClientSize = new System.Drawing.Size(796, 497);
             this.Controls.Add(this.dgvGassMon);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FormGassMon";
             this.Text = "FormGassMon";
             this.Load += new System.EventHandler(this.FormGassMon_Load);

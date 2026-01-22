@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdminReport.cs" />
     <Compile Include="CancelOrder.cs" />
     <Compile Include="DetailNotaGasKan.cs" />
     <Compile Include="DetailNotaGasRide.cs" />
@@ -60,6 +61,7 @@
     <Compile Include="ReportOrder.cs" />
     <Compile Include="RequestOrder.cs" />
     <Compile Include="RequestOrderView.cs" />
+    <Compile Include="RiwayatPenarikanDriver.cs" />
     <Compile Include="Status.cs" />
     <Compile Include="Tenan.cs" />
     <Compile Include="TopUp.cs" />

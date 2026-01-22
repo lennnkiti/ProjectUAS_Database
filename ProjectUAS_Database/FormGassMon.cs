@@ -21,13 +21,48 @@ namespace ProjectUAS_Database
         public User userLogin;
         private void FormGassMon_Load(object sender, EventArgs e)
         {
-            string idUser = userLogin.UserID;
-            List<TopUp> listTopUp = TopUp.BacaTopUp(idUser);
+            // Bersihkan datasource biar fresh
+            dgvGassMon.DataSource = null;
 
-            dgvGassMon.DataSource = listTopUp;
+            // Cek apakah user yang login ini adalah DRIVER?
+            Driver driverSaya = Driver.AmbilDataDriver(userLogin.UserID);
 
-            dgvGassMon.Columns["UserTopUp"].Visible = false;
-            dgvGassMon.Columns["MetodePembayaran"].Visible = false;
+            if (driverSaya != null)
+            {
+                // === JIKA DIA DRIVER: TAMPILKAN RIWAYAT PENARIKAN ===
+                // Ubah judul form biar jelas (Opsional)
+                this.Text = "History Penarikan Honor Driver";
+
+                // Panggil method yang tadi kita buat di Class Driver
+                List<RiwayatPenarikanDriver> listPenarikan = Driver.AmbilHistoryPenarikan(userLogin.UserID);
+
+                dgvGassMon.DataSource = listPenarikan;
+
+                // Rapikan Format Angka (Rupiah)
+                if (dgvGassMon.Columns.Contains("Nominal"))
+                {
+                    dgvGassMon.Columns["Nominal"].DefaultCellStyle.Format = "N0";
+                }
+            }
+            else
+            {
+                // === JIKA USER BIASA: TAMPILKAN RIWAYAT TOPUP/BELANJA ===
+                this.Text = "History Transaksi User";
+
+                List<TopUp> listTopUp = TopUp.BacaTopUp(userLogin.UserID);
+                dgvGassMon.DataSource = listTopUp;
+
+                // Sembunyikan kolom yang tidak perlu
+                if (dgvGassMon.Columns.Contains("UserTopUp")) dgvGassMon.Columns["UserTopUp"].Visible = false;
+                if (dgvGassMon.Columns.Contains("MetodePembayaran")) dgvGassMon.Columns["MetodePembayaran"].Visible = false;
+
+                // Format Rupiah
+                if (dgvGassMon.Columns.Contains("NominalMasuk")) dgvGassMon.Columns["NominalMasuk"].DefaultCellStyle.Format = "N0";
+                if (dgvGassMon.Columns.Contains("NominalKeluar")) dgvGassMon.Columns["NominalKeluar"].DefaultCellStyle.Format = "N0";
+            }
+
+            // Bikin kolom memenuhi layar biar rapi
+            dgvGassMon.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
     }
 }

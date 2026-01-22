@@ -150,7 +150,7 @@ namespace ProjectUAS_Database
                 Form form = Application.OpenForms["FormTarikHonorDriver"];
                 if (form == null)
                 {
-                    FormTarikHonorDriver frmGassRide = new FormTarikHonorDriver();
+                    FormTarikHonorDriver frmGassRide = new FormTarikHonorDriver(userLogin);
                     frmGassRide.MdiParent = this.MdiParent;
                     frmGassRide.ShowDialog();
                     RefreshSaldoPoin();

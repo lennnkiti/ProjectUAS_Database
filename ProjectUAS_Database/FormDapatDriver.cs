@@ -67,9 +67,10 @@ namespace ProjectUAS_Database
             {
 
                 MessageBox.Show("Perjalanan selesai.");
-                request.Driver.UserDriver.UpdateSaldoUser((request.TotalHarga * 0.2), request.Driver.UserDriver.UserID);
+                double honorDriver = request.TotalHarga * 0.2; // 20% Tips
+                Driver.TambahSaldoSistem(request.Driver.KodeDriver, honorDriver);
 
-                MessageBox.Show("Saldo di tf ke ID" + request.Driver.UserDriver.UserID);
+                MessageBox.Show("Perjalanan selesai. Honor Rp " + honorDriver.ToString("N0") + " masuk ke Saldo Driver.");
                 // buka form rating
                 FormBeriRating frm = new FormBeriRating(request, userLogin);
                 frm.Show();

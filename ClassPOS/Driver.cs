@@ -126,5 +126,130 @@ namespace ClassPOS
             // Rumus: 20% dari nilai transaksi
             return totalTransaksi * 0.2;
         }
+
+
+        // Method buat nambah saldo ke sistem Driver 
+        public static void TambahSaldoSistem(string kodeDriver, double nominal)
+        {
+            string sql = "UPDATE tdriver SET SaldoDriver = SaldoDriver + " + nominal +
+                         " WHERE KodeDriver = '" + kodeDriver + "'";
+            Koneksi.JalankanPerintahDML(sql);
+        }
+
+        // Method buat narik saldo dari sistem Driver
+        public static void TarikSaldoSistem(string kodeDriver, double nominal)
+        {
+            string sql = "UPDATE tdriver SET SaldoDriver = SaldoDriver - " + nominal +
+                         " WHERE KodeDriver = '" + kodeDriver + "'";
+            Koneksi.JalankanPerintahDML(sql);
+        }
+
+        public static Driver AmbilDataDriver(string idUser)
+        {
+            string sql = "SELECT * FROM tdriver WHERE IdUser = '" + idUser + "'";
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            if (dr.Read())
+            {
+                Driver d = new Driver();
+                d.KodeDriver = dr["KodeDriver"].ToString();
+
+                if (dr["SaldoDriver"] != DBNull.Value && dr["SaldoDriver"].ToString() != "")
+                {
+                    // Convert.ToDouble lebih aman daripada double.Parse
+                    d.SaldoDriver = Convert.ToDouble(dr["SaldoDriver"]);
+                }
+                else
+                {
+                    d.SaldoDriver = 0;
+                }
+
+                if (dr["RatingDriver"] != DBNull.Value && dr["RatingDriver"].ToString() != "")
+                {
+                    d.RatingDriver = Convert.ToDouble(dr["RatingDriver"]);
+                }
+                else
+                {
+                    d.RatingDriver = 0;
+                }
+                return d;
+            }
+            return null;
+        }
+
+
+        public static string GenerateIdPenarikan()
+        {
+            int maxId = 0; // Mulai dari 0
+
+            // Ambil semua ID yang ada di tabel
+            string sql = "SELECT IdPenarikan FROM thistorypenarikan";
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            while (dr.Read())
+            {
+                if (dr[0] != DBNull.Value)
+                {
+                    string idLama = dr.GetString(0);
+
+                    // Coba paksa ubah jadi angka
+                    // Kalau isinya "WD" dia bakal gagal (false) dan dilewati
+                    // Kalau isinya "1", "2", "100" dia bakal sukses
+                    if (int.TryParse(idLama, out int angka))
+                    {
+                        if (angka > maxId)
+                        {
+                            maxId = angka; // Simpan angka terbesar yang ketemu
+                        }
+                    }
+                }
+            }
+            dr.Close();
+
+            // ID Baru adalah angka terbesar + 1
+            // Hasilnya bakal jadi string: "1", "2", "3", dst.
+            return (maxId + 1).ToString();
+        }
+
+        public static void SimpanHistoryPenarikan(string idPenarikan, DateTime waktu, double nominal, string kodeDriver)
+        {
+            
+            string sql = $"INSERT INTO thistorypenarikan (IdPenarikan, TanggalPenarikan, JumlahPenarikan, KodeDriver) " +
+                         $"VALUES ('{idPenarikan}', '{waktu.ToString("yyyy-MM-dd HH:mm:ss")}', {nominal}, '{kodeDriver}')";
+
+            Koneksi.JalankanPerintahDML(sql);
+        }
+
+        // Di dalam class Driver
+
+        public static List<RiwayatPenarikanDriver> AmbilHistoryPenarikan(string idUser)
+        {
+            List<RiwayatPenarikanDriver> list = new List<RiwayatPenarikanDriver>();
+
+            // Query bersih: Cuma ambil ID, Tanggal, dan Jumlah
+            string sql = @"
+        SELECT h.IdPenarikan, h.TanggalPenarikan, h.JumlahPenarikan 
+        FROM thistorypenarikan h
+        INNER JOIN tdriver d ON h.KodeDriver = d.KodeDriver
+        WHERE d.IdUser = '" + idUser + @"'
+        ORDER BY h.TanggalPenarikan DESC";
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            while (dr.Read())
+            {
+                RiwayatPenarikanDriver riwayat = new RiwayatPenarikanDriver();
+
+                riwayat.IdPenarikan = dr["IdPenarikan"].ToString();
+                riwayat.Waktu = DateTime.Parse(dr["TanggalPenarikan"].ToString());
+                riwayat.Nominal = Convert.ToDouble(dr["JumlahPenarikan"]);
+
+                // GAK ADA LAGI MAPPING STATUS DISINI
+
+                list.Add(riwayat);
+            }
+            dr.Close();
+            return list;
+        }
     }
 }

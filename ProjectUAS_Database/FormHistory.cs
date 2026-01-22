@@ -58,5 +58,10 @@ namespace ProjectUAS_Database
         {
             
         }
+
+        private void buttonBatal_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

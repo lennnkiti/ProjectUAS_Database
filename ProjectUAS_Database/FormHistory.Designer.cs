@@ -31,6 +31,7 @@
             this.dgvDataHistory = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
+            this.buttonBatal = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDataHistory)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -38,7 +39,7 @@
             // dgvDataHistory
             // 
             this.dgvDataHistory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDataHistory.Location = new System.Drawing.Point(129, 137);
+            this.dgvDataHistory.Location = new System.Drawing.Point(51, 142);
             this.dgvDataHistory.Name = "dgvDataHistory";
             this.dgvDataHistory.RowHeadersWidth = 51;
             this.dgvDataHistory.RowTemplate.Height = 24;
@@ -50,7 +51,7 @@
             // 
             this.panel1.BackColor = System.Drawing.Color.Khaki;
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(129, 31);
+            this.panel1.Location = new System.Drawing.Point(51, 36);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(600, 76);
@@ -69,12 +70,26 @@
             this.label1.TabIndex = 65;
             this.label1.Text = "HISTORY";
             // 
+            // buttonBatal
+            // 
+            this.buttonBatal.BackColor = System.Drawing.Color.Khaki;
+            this.buttonBatal.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
+            this.buttonBatal.Location = new System.Drawing.Point(51, 519);
+            this.buttonBatal.Margin = new System.Windows.Forms.Padding(4);
+            this.buttonBatal.Name = "buttonBatal";
+            this.buttonBatal.Size = new System.Drawing.Size(133, 43);
+            this.buttonBatal.TabIndex = 78;
+            this.buttonBatal.Text = "Back";
+            this.buttonBatal.UseVisualStyleBackColor = false;
+            this.buttonBatal.Click += new System.EventHandler(this.buttonBatal_Click);
+            // 
             // FormHistory
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.ClientSize = new System.Drawing.Size(848, 531);
+            this.ClientSize = new System.Drawing.Size(700, 591);
+            this.Controls.Add(this.buttonBatal);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.dgvDataHistory);
             this.Name = "FormHistory";
@@ -92,5 +107,6 @@
         private System.Windows.Forms.DataGridView dgvDataHistory;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button buttonBatal;
     }
 }

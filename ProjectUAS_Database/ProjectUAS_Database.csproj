@@ -293,5 +293,8 @@
   <ItemGroup>
     <None Include="Resources\refresh11.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\warning-sign.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

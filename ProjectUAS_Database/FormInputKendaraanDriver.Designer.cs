@@ -50,7 +50,7 @@
             // 
             // panel4
             // 
-            this.panel4.Location = new System.Drawing.Point(1674, 241);
+            this.panel4.Location = new System.Drawing.Point(1730, 289);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(27, 100);
             this.panel4.TabIndex = 40;
@@ -59,7 +59,7 @@
             // 
             this.panel2.BackColor = System.Drawing.Color.Khaki;
             this.panel2.Controls.Add(this.labelHeader);
-            this.panel2.Location = new System.Drawing.Point(1051, 1);
+            this.panel2.Location = new System.Drawing.Point(1107, 49);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(617, 107);
             this.panel2.TabIndex = 38;
@@ -79,11 +79,11 @@
             // 
             // textBoxMerkKendaraan
             // 
-            this.textBoxMerkKendaraan.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxMerkKendaraan.Location = new System.Drawing.Point(266, 48);
+            this.textBoxMerkKendaraan.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.textBoxMerkKendaraan.Location = new System.Drawing.Point(265, 125);
             this.textBoxMerkKendaraan.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxMerkKendaraan.Name = "textBoxMerkKendaraan";
-            this.textBoxMerkKendaraan.Size = new System.Drawing.Size(311, 23);
+            this.textBoxMerkKendaraan.Size = new System.Drawing.Size(286, 27);
             this.textBoxMerkKendaraan.TabIndex = 10;
             // 
             // labelUserName
@@ -91,7 +91,7 @@
             this.labelUserName.AutoSize = true;
             this.labelUserName.BackColor = System.Drawing.Color.Beige;
             this.labelUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelUserName.Location = new System.Drawing.Point(69, 48);
+            this.labelUserName.Location = new System.Drawing.Point(68, 124);
             this.labelUserName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelUserName.Name = "labelUserName";
             this.labelUserName.Size = new System.Drawing.Size(191, 25);
@@ -104,7 +104,7 @@
             this.labelPassword.AutoSize = true;
             this.labelPassword.BackColor = System.Drawing.Color.Beige;
             this.labelPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelPassword.Location = new System.Drawing.Point(60, 86);
+            this.labelPassword.Location = new System.Drawing.Point(59, 170);
             this.labelPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelPassword.Name = "labelPassword";
             this.labelPassword.Size = new System.Drawing.Size(200, 25);
@@ -114,21 +114,22 @@
             // 
             // textBoxPlatNomor
             // 
-            this.textBoxPlatNomor.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxPlatNomor.Location = new System.Drawing.Point(266, 123);
+            this.textBoxPlatNomor.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.textBoxPlatNomor.Location = new System.Drawing.Point(265, 211);
             this.textBoxPlatNomor.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxPlatNomor.Name = "textBoxPlatNomor";
-            this.textBoxPlatNomor.Size = new System.Drawing.Size(311, 23);
+            this.textBoxPlatNomor.Size = new System.Drawing.Size(286, 27);
             this.textBoxPlatNomor.TabIndex = 12;
             // 
             // dateTimePickerTanggalProduksi
             // 
             this.dateTimePickerTanggalProduksi.CustomFormat = "yyyy-MM-dd";
+            this.dateTimePickerTanggalProduksi.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.dateTimePickerTanggalProduksi.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePickerTanggalProduksi.Location = new System.Drawing.Point(266, 86);
+            this.dateTimePickerTanggalProduksi.Location = new System.Drawing.Point(265, 169);
             this.dateTimePickerTanggalProduksi.Margin = new System.Windows.Forms.Padding(2);
             this.dateTimePickerTanggalProduksi.Name = "dateTimePickerTanggalProduksi";
-            this.dateTimePickerTanggalProduksi.Size = new System.Drawing.Size(311, 22);
+            this.dateTimePickerTanggalProduksi.Size = new System.Drawing.Size(286, 27);
             this.dateTimePickerTanggalProduksi.TabIndex = 29;
             // 
             // label1
@@ -136,7 +137,7 @@
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Beige;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(123, 121);
+            this.label1.Location = new System.Drawing.Point(122, 210);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(137, 25);
@@ -154,7 +155,7 @@
             this.panel3.Controls.Add(this.dateTimePickerTanggalProduksi);
             this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.buttonSignUp);
-            this.panel3.Location = new System.Drawing.Point(1051, 132);
+            this.panel3.Location = new System.Drawing.Point(1107, 180);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(617, 617);
             this.panel3.TabIndex = 39;
@@ -164,12 +165,12 @@
             this.buttonSignUp.BackColor = System.Drawing.Color.Khaki;
             this.buttonSignUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
             this.buttonSignUp.ForeColor = System.Drawing.Color.Black;
-            this.buttonSignUp.Location = new System.Drawing.Point(36, 310);
+            this.buttonSignUp.Location = new System.Drawing.Point(37, 283);
             this.buttonSignUp.Margin = new System.Windows.Forms.Padding(4);
             this.buttonSignUp.Name = "buttonSignUp";
             this.buttonSignUp.Size = new System.Drawing.Size(541, 44);
             this.buttonSignUp.TabIndex = 28;
-            this.buttonSignUp.Text = "SIGN UP";
+            this.buttonSignUp.Text = "REGISTER";
             this.buttonSignUp.UseVisualStyleBackColor = false;
             this.buttonSignUp.Click += new System.EventHandler(this.buttonSignUp_Click);
             // 
@@ -178,7 +179,7 @@
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
             this.panel1.Controls.Add(this.label9);
             this.panel1.Controls.Add(this.label8);
-            this.panel1.Location = new System.Drawing.Point(0, 1);
+            this.panel1.Location = new System.Drawing.Point(56, 49);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1020, 748);
@@ -210,7 +211,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1663, 836);
+            this.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.ClientSize = new System.Drawing.Size(1767, 828);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel3);

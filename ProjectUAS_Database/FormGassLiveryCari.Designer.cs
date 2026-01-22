@@ -468,7 +468,7 @@
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Khaki;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(135, 13);
+            this.label2.Location = new System.Drawing.Point(135, 17);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(352, 32);

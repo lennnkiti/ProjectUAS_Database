@@ -40,6 +40,9 @@ namespace ProjectUAS_Database
                 CancelOrder.BatalkanPesanan(requestOrder);
             }
             userLogin.UpdateSaldoUser(requestOrder.TotalHarga, userLogin.UserID);
+            TopUp topup = new TopUp(TopUp.GenerateIdTopUp(), userLogin, requestOrder.TotalHarga, DateTime.Now, "Refund");
+
+            TopUp.TambahTopUp(topup);
             MessageBox.Show("Pembatalan order berhasil dikirim.", "Info");
             this.Close();
         }

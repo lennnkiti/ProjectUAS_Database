@@ -74,7 +74,9 @@ namespace ProjectUAS_Database
             }
             // simpan ke DB
             RequestOrder.TambahData(requestOrder);
-            
+            TopUp topup = new TopUp(TopUp.GenerateIdTopUp(), userLogin, total, DateTime.Now, requestOrder.MetodePembayaran);
+
+            TopUp.TambahTransaksi(topup);
 
             MessageBox.Show("Menunggu driver menerima pesanan");
             this.Close();

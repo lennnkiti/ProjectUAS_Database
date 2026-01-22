@@ -44,6 +44,16 @@ namespace ClassPOS
             Koneksi.JalankanPerintahDML(sql1);
         }
 
+        public static void TambahTransaksi(TopUp t)
+        {
+            // 2. simpan transaksi
+            string sql2 = "INSERT INTO `mydb`.`thistorytopup` (IdTopUp, IdUser, UangKeluar, WaktuTopUp, MetodeBayar) " +
+                $"VALUES ('{t.IdTopUp}', '{t.UserTopUp.UserID}', '{t.nominalTopUp}', '{t.TanggalTopUp.ToString("yyyy-MM-dd HH:mm:ss")}', '{t.MetodePembayaran}');";
+
+            Koneksi.JalankanPerintahDML(sql2);
+        }
+
+
         public void TopupSaldo(TopUp nominalTopup)
         {
             userTopUp.UpdateSaldoUser(nominalTopUp, userTopUp.UserID);

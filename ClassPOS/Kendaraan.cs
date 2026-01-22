@@ -85,42 +85,9 @@ namespace ClassPOS
                 // Format balik ke string 2 digit (misal: 02, 03, dst)
                 idBaru = nextNumber.ToString("D2");
             }
-            drHasil.Close(); // WAJIB TUTUP biar nggak error 'Connection already open'
+            drHasil.Close(); 
             return idBaru;
         }
-        public static List<AdminReport> BacaRekapUmur(DateTime start, DateTime end)
-        {
-            List<AdminReport> list = new List<AdminReport>();
-            // Logic: Calculate Age = YEAR(NOW) - YEAR(TahunProduksi)
-            // Group by Age or ranges. 
-            // Query to get manufacturing dates first.
-            string sql = "SELECT k.MerkKendaraan, k.TahunProduksi FROM tkendaraan k";
-
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
-            while (dr.Read())
-            {
-                if (dr["TahunProduksi"] != DBNull.Value)
-                {
-                    DateTime tahunProd = Convert.ToDateTime(dr["TahunProduksi"]);
-
-                    if (tahunProd >= start && tahunProd <= end)
-                    {
-                        AdminReport r = new AdminReport();
-                        r.Nama = dr["MerkKendaraan"].ToString();
-                        int umur = DateTime.Now.Year - tahunProd.Year;
-
-                        if (umur < 5) r.Kelompok = "< 5 Tahun";
-                        else if (umur < 10) r.Kelompok = "5-10 Tahun";
-                        else r.Kelompok = "> 10 Tahun";
-
-                        r.Tanggal = tahunProd;
-                        r.Keterangan = umur + " Tahun";
-                        list.Add(r);
-                    }
-                }
-            }
-            dr.Close();
-            return list;
-        }
+       
     }
 }

@@ -76,10 +76,10 @@ namespace ProjectUAS_Database
             }
             else if (userLogin.KodeStatus.IdStatus == "04")
             {
-                Form form = Application.OpenForms["FormDriverTerimaPesanan"];
+                Form form = Application.OpenForms["FormAdmin"];
                 if (form == null)
                 {
-                    FormDriverTerimaPesanan frmGassRide = new FormDriverTerimaPesanan(userLogin);
+                    FormAdmin frmGassRide = new FormAdmin(userLogin);
                     frmGassRide.MdiParent = this.MdiParent;
                     frmGassRide.Show();
                 }

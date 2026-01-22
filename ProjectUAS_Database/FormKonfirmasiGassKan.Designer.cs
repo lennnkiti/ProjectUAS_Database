@@ -35,7 +35,7 @@
             this.buttonCheckout = new System.Windows.Forms.Button();
             this.comboBoxTitikAntar = new System.Windows.Forms.ComboBox();
             this.dateTimePickerJamJemput = new System.Windows.Forms.DateTimePicker();
-            this.label3 = new System.Windows.Forms.Label();
+            this.labelNamaTenan = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownJumlah)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKeranjang)).BeginInit();
@@ -122,18 +122,18 @@
             this.dateTimePickerJamJemput.Size = new System.Drawing.Size(209, 27);
             this.dateTimePickerJamJemput.TabIndex = 72;
             // 
-            // label3
+            // labelNamaTenan
             // 
-            this.label3.BackColor = System.Drawing.Color.Khaki;
-            this.label3.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(38, 34);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(470, 73);
-            this.label3.TabIndex = 78;
-            this.label3.Text = "NAMA TENAN";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.labelNamaTenan.BackColor = System.Drawing.Color.Khaki;
+            this.labelNamaTenan.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
+            this.labelNamaTenan.ForeColor = System.Drawing.Color.Black;
+            this.labelNamaTenan.Location = new System.Drawing.Point(38, 34);
+            this.labelNamaTenan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelNamaTenan.Name = "labelNamaTenan";
+            this.labelNamaTenan.Size = new System.Drawing.Size(470, 73);
+            this.labelNamaTenan.TabIndex = 78;
+            this.labelNamaTenan.Text = "NAMA TENAN";
+            this.labelNamaTenan.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FormKonfirmasiGassKan
             // 
@@ -141,7 +141,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(548, 688);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.labelNamaTenan);
             this.Controls.Add(this.dateTimePickerJamJemput);
             this.Controls.Add(this.comboBoxTitikAntar);
             this.Controls.Add(this.buttonCheckout);
@@ -168,6 +168,6 @@
         private System.Windows.Forms.Button buttonCheckout;
         private System.Windows.Forms.ComboBox comboBoxTitikAntar;
         private System.Windows.Forms.DateTimePicker dateTimePickerJamJemput;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label labelNamaTenan;
     }
 }

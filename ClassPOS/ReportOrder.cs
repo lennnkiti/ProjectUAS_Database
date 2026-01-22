@@ -59,28 +59,36 @@ namespace ClassPOS
             return idBaru;
         }
 
-        public static List<ReportOrder> BacaReportOrder()
+        public static List<ReportOrder> BacaReportOrder(DateTime tglAwal, DateTime tglAkhir)
         {
             List<ReportOrder> listReportOrder = new List<ReportOrder>();
 
-            // 1. set perintah: Tambahkan WHERE dan COALESCE untuk keamanan data NULL
-            string perintah = "SELECT * FROM mydb.treportorder ";
+            string perintah =
+                "SELECT * FROM treportorder " +
+                "WHERE WaktuReport BETWEEN '" +
+                tglAwal.ToString("yyyy-MM-dd HH:mm:ss") + "' AND '" +
+                tglAkhir.ToString("yyyy-MM-dd HH:mm:ss") + "'";
 
-            // 2. execute perintah
-            MySqlDataReader dariHasil = Koneksi.JalankanPerintahSelect(perintah);
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
 
-            // 3. baca hasil dari datareader, pindahkan ke list
-            while (dariHasil.Read())
+            while (dr.Read())
             {
-               ReportOrder reportOrder = new ReportOrder();
-                reportOrder.IdReportOrder = dariHasil.GetValue(0).ToString();
-                RequestOrder vIdrequestOrder = new RequestOrder();
-                vIdrequestOrder.IdRequestOrder = dariHasil.GetValue(1).ToString();
-                reportOrder.AlasanReport = dariHasil.GetValue(2).ToString();
-                reportOrder.WaktuReport = DateTime.Parse(dariHasil.GetValue(3).ToString());
+                ReportOrder reportOrder = new ReportOrder();
+                reportOrder.IdReportOrder = dr.GetValue(0).ToString();
+
+                RequestOrder req = new RequestOrder();
+                req.IdRequestOrder = dr.GetValue(1).ToString();
+                reportOrder.RequestOrder = req;
+
+                reportOrder.AlasanReport = dr.GetValue(2).ToString();
+                reportOrder.WaktuReport = DateTime.Parse(dr.GetValue(3).ToString());
+
+                listReportOrder.Add(reportOrder);
             }
-            dariHasil.Close();
+
+            dr.Close();
             return listReportOrder;
         }
+
     }
 }

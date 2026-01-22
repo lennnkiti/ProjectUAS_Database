@@ -32,121 +32,119 @@
             this.numericUpDownJumlah = new System.Windows.Forms.NumericUpDown();
             this.dgvKeranjang = new System.Windows.Forms.DataGridView();
             this.buttonTambah = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.labelNamaTenan = new System.Windows.Forms.Label();
             this.buttonCheckout = new System.Windows.Forms.Button();
             this.comboBoxTitikAntar = new System.Windows.Forms.ComboBox();
             this.dateTimePickerJamJemput = new System.Windows.Forms.DateTimePicker();
+            this.label3 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownJumlah)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKeranjang)).BeginInit();
-            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // dgvMenu
             // 
             this.dgvMenu.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvMenu.Location = new System.Drawing.Point(32, 46);
+            this.dgvMenu.Location = new System.Drawing.Point(38, 174);
             this.dgvMenu.Name = "dgvMenu";
             this.dgvMenu.ReadOnly = true;
             this.dgvMenu.RowHeadersWidth = 51;
             this.dgvMenu.RowTemplate.Height = 24;
             this.dgvMenu.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvMenu.Size = new System.Drawing.Size(461, 240);
+            this.dgvMenu.Size = new System.Drawing.Size(470, 159);
             this.dgvMenu.TabIndex = 0;
             // 
             // numericUpDownJumlah
             // 
-            this.numericUpDownJumlah.Location = new System.Drawing.Point(32, 322);
+            this.numericUpDownJumlah.Font = new System.Drawing.Font("Segoe UI Semibold", 13F, System.Drawing.FontStyle.Bold);
+            this.numericUpDownJumlah.Location = new System.Drawing.Point(38, 351);
             this.numericUpDownJumlah.Maximum = new decimal(new int[] {
             99,
             0,
             0,
             0});
             this.numericUpDownJumlah.Name = "numericUpDownJumlah";
-            this.numericUpDownJumlah.Size = new System.Drawing.Size(461, 22);
+            this.numericUpDownJumlah.Size = new System.Drawing.Size(304, 36);
             this.numericUpDownJumlah.TabIndex = 6;
+            this.numericUpDownJumlah.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // dgvKeranjang
             // 
             this.dgvKeranjang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvKeranjang.Location = new System.Drawing.Point(32, 365);
+            this.dgvKeranjang.Location = new System.Drawing.Point(38, 406);
             this.dgvKeranjang.Name = "dgvKeranjang";
             this.dgvKeranjang.RowHeadersWidth = 51;
             this.dgvKeranjang.RowTemplate.Height = 24;
-            this.dgvKeranjang.Size = new System.Drawing.Size(461, 240);
+            this.dgvKeranjang.Size = new System.Drawing.Size(470, 186);
             this.dgvKeranjang.TabIndex = 7;
             // 
             // buttonTambah
             // 
-            this.buttonTambah.Location = new System.Drawing.Point(594, 501);
+            this.buttonTambah.BackColor = System.Drawing.Color.Khaki;
+            this.buttonTambah.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
+            this.buttonTambah.Location = new System.Drawing.Point(367, 351);
             this.buttonTambah.Name = "buttonTambah";
-            this.buttonTambah.Size = new System.Drawing.Size(205, 104);
+            this.buttonTambah.Size = new System.Drawing.Size(141, 36);
             this.buttonTambah.TabIndex = 8;
-            this.buttonTambah.Text = "tambah";
-            this.buttonTambah.UseVisualStyleBackColor = true;
+            this.buttonTambah.Text = "Add";
+            this.buttonTambah.UseVisualStyleBackColor = false;
             this.buttonTambah.Click += new System.EventHandler(this.buttonTambah_Click);
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.Khaki;
-            this.panel1.Controls.Add(this.labelNamaTenan);
-            this.panel1.Location = new System.Drawing.Point(391, 13);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(600, 76);
-            this.panel1.TabIndex = 69;
-            // 
-            // labelNamaTenan
-            // 
-            this.labelNamaTenan.AutoSize = true;
-            this.labelNamaTenan.BackColor = System.Drawing.Color.Khaki;
-            this.labelNamaTenan.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelNamaTenan.Location = new System.Drawing.Point(223, 18);
-            this.labelNamaTenan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.labelNamaTenan.Name = "labelNamaTenan";
-            this.labelNamaTenan.Size = new System.Drawing.Size(224, 41);
-            this.labelNamaTenan.TabIndex = 65;
-            this.labelNamaTenan.Text = "NAMA TENAN";
             // 
             // buttonCheckout
             // 
-            this.buttonCheckout.Location = new System.Drawing.Point(847, 501);
+            this.buttonCheckout.BackColor = System.Drawing.Color.Khaki;
+            this.buttonCheckout.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
+            this.buttonCheckout.Location = new System.Drawing.Point(38, 608);
             this.buttonCheckout.Name = "buttonCheckout";
-            this.buttonCheckout.Size = new System.Drawing.Size(205, 104);
+            this.buttonCheckout.Size = new System.Drawing.Size(470, 48);
             this.buttonCheckout.TabIndex = 70;
-            this.buttonCheckout.Text = "checkout";
-            this.buttonCheckout.UseVisualStyleBackColor = true;
+            this.buttonCheckout.Text = "Checkout";
+            this.buttonCheckout.UseVisualStyleBackColor = false;
             this.buttonCheckout.Click += new System.EventHandler(this.buttonCheckout_Click);
             // 
             // comboBoxTitikAntar
             // 
+            this.comboBoxTitikAntar.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.comboBoxTitikAntar.FormattingEnabled = true;
-            this.comboBoxTitikAntar.Location = new System.Drawing.Point(628, 183);
+            this.comboBoxTitikAntar.Location = new System.Drawing.Point(268, 128);
             this.comboBoxTitikAntar.Name = "comboBoxTitikAntar";
-            this.comboBoxTitikAntar.Size = new System.Drawing.Size(233, 24);
+            this.comboBoxTitikAntar.Size = new System.Drawing.Size(240, 28);
             this.comboBoxTitikAntar.TabIndex = 71;
             // 
             // dateTimePickerJamJemput
             // 
             this.dateTimePickerJamJemput.CustomFormat = "yyyy-MM-dd HH:mm";
+            this.dateTimePickerJamJemput.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.dateTimePickerJamJemput.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePickerJamJemput.Location = new System.Drawing.Point(628, 245);
+            this.dateTimePickerJamJemput.Location = new System.Drawing.Point(38, 126);
             this.dateTimePickerJamJemput.Margin = new System.Windows.Forms.Padding(4);
             this.dateTimePickerJamJemput.Name = "dateTimePickerJamJemput";
             this.dateTimePickerJamJemput.ShowUpDown = true;
-            this.dateTimePickerJamJemput.Size = new System.Drawing.Size(277, 22);
+            this.dateTimePickerJamJemput.Size = new System.Drawing.Size(209, 27);
             this.dateTimePickerJamJemput.TabIndex = 72;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Khaki;
+            this.label3.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(38, 34);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(470, 73);
+            this.label3.TabIndex = 78;
+            this.label3.Text = "NAMA TENAN";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FormKonfirmasiGassKan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1404, 864);
+            this.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.ClientSize = new System.Drawing.Size(548, 688);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.dateTimePickerJamJemput);
             this.Controls.Add(this.comboBoxTitikAntar);
             this.Controls.Add(this.buttonCheckout);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.buttonTambah);
             this.Controls.Add(this.dgvKeranjang);
             this.Controls.Add(this.numericUpDownJumlah);
@@ -157,8 +155,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownJumlah)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKeranjang)).EndInit();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -169,10 +165,9 @@
         private System.Windows.Forms.NumericUpDown numericUpDownJumlah;
         private System.Windows.Forms.DataGridView dgvKeranjang;
         private System.Windows.Forms.Button buttonTambah;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label labelNamaTenan;
         private System.Windows.Forms.Button buttonCheckout;
         private System.Windows.Forms.ComboBox comboBoxTitikAntar;
         private System.Windows.Forms.DateTimePicker dateTimePickerJamJemput;
+        private System.Windows.Forms.Label label3;
     }
 }

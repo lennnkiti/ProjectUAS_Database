@@ -71,5 +71,15 @@ namespace ProjectUAS_Database
             dataGridViewPesanan.DataSource = RequestOrderView.BacaData();
 
         }
+
+        private void buttonKeluar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void labelDriver_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

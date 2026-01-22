@@ -64,11 +64,11 @@
             // 
             // txtUserName
             // 
-            this.txtUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtUserName.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.txtUserName.Location = new System.Drawing.Point(54, 113);
             this.txtUserName.Margin = new System.Windows.Forms.Padding(4);
             this.txtUserName.Name = "txtUserName";
-            this.txtUserName.Size = new System.Drawing.Size(508, 23);
+            this.txtUserName.Size = new System.Drawing.Size(508, 27);
             this.txtUserName.TabIndex = 1;
             this.txtUserName.Click += new System.EventHandler(this.textBoxUserName_Click);
             this.txtUserName.TextChanged += new System.EventHandler(this.textBoxUserName_TextChanged);
@@ -88,11 +88,11 @@
             // 
             // textBoxPassword
             // 
-            this.textBoxPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.249999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxPassword.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.textBoxPassword.Location = new System.Drawing.Point(54, 200);
             this.textBoxPassword.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxPassword.Name = "textBoxPassword";
-            this.textBoxPassword.Size = new System.Drawing.Size(508, 23);
+            this.textBoxPassword.Size = new System.Drawing.Size(508, 27);
             this.textBoxPassword.TabIndex = 3;
             this.textBoxPassword.MouseClick += new System.Windows.Forms.MouseEventHandler(this.textBoxPassword_MouseClick);
             this.textBoxPassword.TextChanged += new System.EventHandler(this.textBoxPassword_TextChanged);

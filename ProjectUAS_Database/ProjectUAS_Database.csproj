@@ -75,12 +75,6 @@
     <Compile Include="FormDapatDriver.Designer.cs">
       <DependentUpon>FormDapatDriver.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDetailNotaPesanan.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDetailNotaPesanan.Designer.cs">
-      <DependentUpon>FormDetailNotaPesanan.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormDriverTerimaPesanan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -175,9 +169,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormDapatDriver.resx">
       <DependentUpon>FormDapatDriver.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDetailNotaPesanan.resx">
-      <DependentUpon>FormDetailNotaPesanan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormDriverTerimaPesanan.resx">
       <DependentUpon>FormDriverTerimaPesanan.cs</DependentUpon>

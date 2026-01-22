@@ -11,24 +11,37 @@ namespace ClassPOS
     {
         private string idTopUp;
         private User userTopUp;
-        private double nominalTopUp;
+        private double nominalMasuk;
         private DateTime tanggalTopUp;
         private string metodePembayaran;
+        private double nominalKeluar;
 
         public TopUp(string idTopUp, User userTopUp, double nominalTopUp, DateTime tanggalTopUp, string metodePembayaran)
         {
             this.IdTopUp = idTopUp;
             this.UserTopUp = userTopUp;
-            this.NominalTopUp = nominalTopUp;
+            this.NominalMasuk = nominalTopUp;
+            this.NominalKeluar = nominalTopUp;
             this.TanggalTopUp = tanggalTopUp;
             this.MetodePembayaran = metodePembayaran;
         }
 
+        public TopUp()
+        {
+            this.idTopUp = ;
+            this.userTopUp = userTopUp;
+            this.nominalMasuk = nominalMasuk;
+            this.tanggalTopUp = tanggalTopUp;
+            this.metodePembayaran = metodePembayaran;
+            this.nominalKeluar = nominalKeluar;
+        }
+
         public string IdTopUp { get => idTopUp; set => idTopUp = value; }
         public User UserTopUp { get => userTopUp; set => userTopUp = value; }
-        public double NominalTopUp { get => nominalTopUp; set => nominalTopUp = value; }
         public DateTime TanggalTopUp { get => tanggalTopUp; set => tanggalTopUp = value; }
         public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
+        public double NominalMasuk { get => nominalMasuk; set => nominalMasuk = value; }
+        public double NominalKeluar { get => nominalKeluar; set => nominalKeluar = value; }
 
         public static void TambahTopUp(TopUp t)
         {
@@ -37,7 +50,7 @@ namespace ClassPOS
                 "INSERT INTO thistoryTopUp(IdTopUp, IdUser, UangMasuk, WaktuTopUp, MetodeBayar) VALUES (" +
                 "'" + t.IdTopUp + "', " +
                 "'" + t.UserTopUp.UserID + "', " +
-                t.NominalTopUp + ", " +
+                t.NominalMasuk + ", " +
                 "'" + t.TanggalTopUp.ToString("yyyy-MM-dd HH:mm:ss") + "', " +
                 "'" + t.MetodePembayaran + "')";
 
@@ -48,7 +61,7 @@ namespace ClassPOS
         {
             // 2. simpan transaksi
             string sql2 = "INSERT INTO `mydb`.`thistorytopup` (IdTopUp, IdUser, UangKeluar, WaktuTopUp, MetodeBayar) " +
-                $"VALUES ('{t.IdTopUp}', '{t.UserTopUp.UserID}', '{t.nominalTopUp}', '{t.TanggalTopUp.ToString("yyyy-MM-dd HH:mm:ss")}', '{t.MetodePembayaran}');";
+                $"VALUES ('{t.IdTopUp}', '{t.UserTopUp.UserID}', '{t.NominalKeluar}', '{t.TanggalTopUp.ToString("yyyy-MM-dd HH:mm:ss")}', '{t.MetodePembayaran}');";
 
             Koneksi.JalankanPerintahDML(sql2);
         }
@@ -56,7 +69,7 @@ namespace ClassPOS
 
         public void TopupSaldo(TopUp nominalTopup)
         {
-            userTopUp.UpdateSaldoUser(nominalTopUp, userTopUp.UserID);
+            userTopUp.UpdateSaldoUser(NominalMasuk, userTopUp.UserID);
         }
 
         public static string GenerateIdTopUp()
@@ -76,5 +89,30 @@ namespace ClassPOS
             return idBaru;
         }
 
+        public static List<TopUp> BacaData(string idUser)
+        {
+            List<TopUp> listRiwayat = new List<TopUp>();
+
+            string perintah = "SELECT * FROM mydb.thistorytopup where IdUser = "+ idUser + ";";
+
+            try
+            {
+                MySqlDataReader hasil = Koneksi.JalankanPerintahSelect(perintah);
+                while (hasil.Read())
+                {
+                    TopUp riwayat = new TopUp();
+                    riwayat.TanggalTopUp = DateTime.Parse(hasil.GetValue(4).ToString()); // Map Waktu to TanggalTopUp
+                    riwayat.NominalMasuk = hasil.GetValue(2).ToString(); // Map UangMasuk to NominalTopUp
+                    riwayat.NominalKeluar = hasil.GetDouble("UangKeluar");
+                    listRiwayat.Add(riwayat);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Gagal mengambil riwayat transaksi: " + ex.Message);
+            }
+
+            return listRiwayat;
+        }
     }
 }

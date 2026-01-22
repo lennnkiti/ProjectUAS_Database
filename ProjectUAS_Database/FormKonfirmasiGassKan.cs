@@ -74,7 +74,7 @@ namespace ProjectUAS_Database
 
             request.IdRequestOrder = RequestOrder.GenerateIdRequestOrder();
             request.Pemesan = userLogin;
-            request.JenisLayanan = "GassKan";
+            request.JenisLayanan = "GasKan";
             request.LokasiAwal = tenanDipilih.LokasiTenan;
             request.Tenan = tenanDipilih;
 

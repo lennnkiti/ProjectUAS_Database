@@ -96,6 +96,7 @@
             this.buttonReport.TabIndex = 42;
             this.buttonReport.Text = "Report";
             this.buttonReport.UseVisualStyleBackColor = false;
+            this.buttonReport.Click += new System.EventHandler(this.buttonReport_Click);
             // 
             // labelMerkKendaraan
             // 

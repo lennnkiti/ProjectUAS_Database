@@ -39,36 +39,7 @@ namespace ClassPOS
         public User UserDriver { get => userDriver; set => userDriver = value; }
         public double SaldoDriver { get => saldoDriver; set => saldoDriver = value; }
 
-        public static Driver AmbilDriver()
-        {
-            Driver driver = null;
-
-            string perintah = @"
-    SELECT d.KodeDriver, d.Rating, u.IdUser, u.Nama
-    FROM tdriver d
-    INNER JOIN tkendaraan k ON d.KodeKendaraan = k.KodeKendaraan
-    WHERE k.StatusKendaraan = 'Aktif'
-    AND (YEAR(CURDATE()) - k.TahunProduksi) <= 10
-    LIMIT 1;
-    ";
-
-            MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
-            
-            if (drHasil.Read())
-            {
-                driver = new Driver();
-                driver.KodeDriver = drHasil["KodeDriver"].ToString();
-                driver.RatingDriver = double.Parse(drHasil["Rating"].ToString());
-
-                User userDriver = new User();
-                userDriver.UserID = drHasil["IdUser"].ToString();
-                userDriver.Nama = drHasil["Nama"].ToString();
-
-                driver.UserDriver = userDriver;
-            }
-
-            return driver; // null = tidak ada driver
-        }
+       
         public static string AmbilIdKendaraan(string idUserDriver)
         {
             string sql =

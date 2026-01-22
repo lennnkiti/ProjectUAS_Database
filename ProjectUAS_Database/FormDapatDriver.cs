@@ -71,7 +71,7 @@ namespace ProjectUAS_Database
 
                 MessageBox.Show("Saldo di tf ke ID" + request.Driver.UserDriver.UserID);
                 // buka form rating
-                FormBeriRating frm = new FormBeriRating(request);
+                FormBeriRating frm = new FormBeriRating(request, userLogin);
                 frm.Show();
 
                 this.Close();

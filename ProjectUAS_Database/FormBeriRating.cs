@@ -14,10 +14,12 @@ namespace ProjectUAS_Database
     public partial class FormBeriRating: Form
     {
         RequestOrder requestOrder;
-        public FormBeriRating(RequestOrder request)
+        User userLogin;
+        public FormBeriRating(RequestOrder request, User user)
         {
             InitializeComponent();
             requestOrder = request;
+            userLogin = user;
         }
 
         private void FormBeriRating_Load(object sender, EventArgs e)
@@ -64,6 +66,22 @@ namespace ProjectUAS_Database
         private void label3_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void buttonReport_Click(object sender, EventArgs e)
+        {
+            Form form = Application.OpenForms["FormReport"];
+            if (form == null)
+            {
+                FormReport frmReport = new FormReport(userLogin, requestOrder);
+                frmReport.MdiParent = this.MdiParent;
+                frmReport.Show();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
         }
     }
 }

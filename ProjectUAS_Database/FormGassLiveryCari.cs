@@ -116,7 +116,7 @@ namespace ProjectUAS_Database
                 labelSaldo.Text = userLogin.Saldo.ToString("N0");
                 labelPoin.Text = userLogin.Poin.ToString("N0");
             }
-            else if (requestOrder.JenisLayanan == "GassKan")
+            else if (requestOrder.JenisLayanan == "GasKan")
             {
                 double totalMakanan = 0;
                 foreach (DetailPesanan p in listPesanan)
@@ -126,7 +126,7 @@ namespace ProjectUAS_Database
 
                 requestOrder.HitungTotalHargaGassKan(totalMakanan);
                 // TAMPIL KE UI
-                labelJarak.Text = "-";
+                labelJarak.Text = requestOrder.JarakKM + " KM";
                 labelBiayaPerjalanan.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
                 labelBiayaDriverWanita.Visible = false;
                 labelRPDriverWanita.Visible = false;

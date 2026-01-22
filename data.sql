@@ -44,6 +44,37 @@ INSERT INTO `tcancelorder` VALUES ('01','12','Driver terlalu lama','2026-01-17 0
 UNLOCK TABLES;
 
 --
+-- Table structure for table `tdetailnotagaskan`
+--
+
+DROP TABLE IF EXISTS `tdetailnotagaskan`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `tdetailnotagaskan` (
+  `IDDetailNotaGasKan` varchar(45) NOT NULL,
+  `KodeMenu` varchar(2) NOT NULL,
+  `NomorNota` varchar(8) NOT NULL,
+  `Jumlah` int(11) DEFAULT NULL,
+  `HargaSatuan` double DEFAULT NULL,
+  `SubTotal` double DEFAULT NULL,
+  PRIMARY KEY (`KodeMenu`,`NomorNota`,`IDDetailNotaGasKan`),
+  KEY `fk_tMenu_has_tNotaGasLivery_tNotaGasLivery1_idx` (`NomorNota`),
+  KEY `fk_tMenu_has_tNotaGasLivery_tMenu1_idx` (`KodeMenu`),
+  CONSTRAINT `fk_tMenu_has_tNotaGasLivery_tMenu1` FOREIGN KEY (`KodeMenu`) REFERENCES `tmenu` (`KodeMenu`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_tMenu_has_tNotaGasLivery_tNotaGasLivery1` FOREIGN KEY (`NomorNota`) REFERENCES `tnotagaslivery` (`NomorNota`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tdetailnotagaskan`
+--
+
+LOCK TABLES `tdetailnotagaskan` WRITE;
+/*!40000 ALTER TABLE `tdetailnotagaskan` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tdetailnotagaskan` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `tdetailnotagasride`
 --
 
@@ -212,7 +243,7 @@ CREATE TABLE `tlokasi` (
 
 LOCK TABLES `tlokasi` WRITE;
 /*!40000 ALTER TABLE `tlokasi` DISABLE KEYS */;
-INSERT INTO `tlokasi` VALUES ('01','Kampus UBAYA Tenggilis',-7.319563,112.768845),('02','Galaxy Mall Surabaya',-7.274742,112.781915),('03','Terminal Bungurasih',-7.351895,112.715538),('04','Royal Plaza Surabaya',-7.308098,112.736909),('05','Stasiun Gubeng',-7.265306,112.752125),('06','Tunjungan Plaza',-7.262441,112.738038),('07','Bandara Juanda',-7.379915,112.786019),('08','Alun-Alun Sidoarjo',-7.446401,112.718070),('09','ITS Surabaya',-7.281865,112.794310),('10','Pakuwon Mall',-7.288611,112.675292),('11','Ciputra World Surabaya',-7.292889,112.729889),('12','Surabaya Zoo',-7.295570,112.736921);
+INSERT INTO `tlokasi` VALUES ('01','Kampus UBAYA Tenggilis',-7.319563,112.768845),('02','Galaxy Mall Surabaya',-7.274742,112.781915),('03','Terminal Bungurasih',-7.351895,112.715538),('04','Royal Plaza Surabaya',-7.308098,112.736909),('05','Stasiun Gubeng',-7.265306,112.752125),('06','Tunjungan Plaza',-7.262441,112.738038),('07','Bandara Juanda',-7.379915,112.786019),('08','Alun-Alun Sidoarjo',-7.446401,112.718070),('09','ITS Surabaya',-7.281865,112.794310),('10','Pakuwon Mall',-7.288611,112.675292),('11','Ciputra World Surabaya',-7.292889,112.729889),('12','Surabaya Zoo',-7.295570,112.736921),('13','Pusat Kuliner Gubeng',-7.000000,112.744723),('14','Area Mall Galaxy',-7.275000,112.775432),('15','Sentra Manyar',-7.282341,112.766543);
 /*!40000 ALTER TABLE `tlokasi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -228,10 +259,10 @@ CREATE TABLE `tmenu` (
   `NamaMenu` varchar(45) DEFAULT NULL,
   `HargaMenu` int(11) DEFAULT NULL,
   `DeskripsiMenu` varchar(45) DEFAULT NULL,
-  `StatusMenu` varchar(45) DEFAULT NULL,
+  `StatusMenu` enum('Halal','NonHalal') DEFAULT NULL,
   `KategoriMenu` varchar(45) DEFAULT NULL,
   `StokMenu` int(11) DEFAULT NULL,
-  `KodeTenan` char(2) NOT NULL,
+  `KodeTenan` varchar(4) NOT NULL,
   PRIMARY KEY (`KodeMenu`),
   KEY `fk_tMenu_tTenan1_idx` (`KodeTenan`),
   CONSTRAINT `fk_tMenu_tTenan1` FOREIGN KEY (`KodeTenan`) REFERENCES `ttenan` (`KodeTenan`) ON DELETE NO ACTION ON UPDATE NO ACTION
@@ -244,7 +275,7 @@ CREATE TABLE `tmenu` (
 
 LOCK TABLES `tmenu` WRITE;
 /*!40000 ALTER TABLE `tmenu` DISABLE KEYS */;
-INSERT INTO `tmenu` VALUES ('M1','Ayam Geprek Original',18000,'Ayam geprek sambal bawang','Tersedia','Makanan',25,'T1'),('M2','Ayam Geprek Keju',22000,'Ayam geprek dengan keju leleh','Tersedia','Makanan',20,'T1'),('M3','Bakso Urat Jumbo',20000,'Bakso urat ukuran besar','Tersedia','Makanan',30,'T2'),('M4','Bakso Telur',18000,'Bakso isi telur ayam','Habis','Makanan',0,'T2'),('M5','Kopi Latte',25000,'Kopi susu dengan espresso','Tersedia','Minuman',15,'T3'),('M6','Americano',22000,'Kopi hitam tanpa gula','Tersedia','Minuman',18,'T3'),('M7','Nasi Goreng Spesial',27000,'Nasi goreng dengan telur dan ayam','Tersedia','Makanan',12,'T4'),('M8','Nasi Goreng Seafood',30000,'Nasi goreng dengan udang dan cumi','Tersedia','Makanan',10,'T4');
+INSERT INTO `tmenu` VALUES ('01','Nasi Rendang',25000,'Rendang daging sapi bumbu rempah','Halal','Makanan',20,'01'),('02','Es Teh Manis',5000,'Teh melati dingin segar','Halal','Minuman',50,'01'),('03','Kopi Susu Gula Aren',18000,'Kopi susu dengan gula aren asli','Halal','Minuman',30,'02'),('04','Bakso Super Urat',20000,'Bakso urat besar dengan kuah kaldu','NonHalal','Makanan',25,'03'),('05','Salmon Mentai Roll',45000,'Sushi roll dengan topping salmon','Halal','Makanan',15,'04'),('06','Ayam Bakar Madu',28000,'Ayam bakar dengan bumbu madu','Halal','Makanan',12,'05');
 /*!40000 ALTER TABLE `tmenu` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -272,7 +303,7 @@ CREATE TABLE `tnotagaslivery` (
 
 LOCK TABLES `tnotagaslivery` WRITE;
 /*!40000 ALTER TABLE `tnotagaslivery` DISABLE KEYS */;
-INSERT INTO `tnotagaslivery` VALUES ('NT001','2026-01-17 16:55:41',4,'01'),('NT002','2026-01-19 17:42:29',4,'03'),('NT003','2026-01-19 17:42:43',3,'06'),('NT004','2026-01-19 17:42:55',5,'13'),('NT005','2026-01-20 21:33:31',3,'17'),('NT006','2026-01-21 00:42:18',5,'26'),('NT007','2026-01-21 00:45:15',2,'27'),('NT008','2026-01-21 08:30:49',5,'29'),('NT009','2026-01-21 08:40:52',4,'30'),('NT010','2026-01-21 08:48:08',5,'31');
+INSERT INTO `tnotagaslivery` VALUES ('NT001','2026-01-17 16:55:41',4,'01'),('NT002','2026-01-19 17:42:29',4,'03'),('NT003','2026-01-19 17:42:43',3,'06'),('NT004','2026-01-19 17:42:55',5,'13'),('NT005','2026-01-20 21:33:31',3,'17'),('NT006','2026-01-21 00:42:18',5,'26'),('NT007','2026-01-21 00:45:15',2,'27'),('NT008','2026-01-21 08:30:49',5,'29'),('NT009','2026-01-21 08:40:52',4,'30'),('NT010','2026-01-21 08:48:08',5,'31'),('NT011','2026-01-22 10:14:15',3,'32'),('NT012','2026-01-22 10:18:14',2,'33');
 /*!40000 ALTER TABLE `tnotagaslivery` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -325,7 +356,7 @@ CREATE TABLE `trequestorder` (
   `MetodePembayaran` enum('GasMon','Poin') DEFAULT NULL,
   `DriverWanita` tinyint(4) DEFAULT NULL,
   `MotorBaru` tinyint(4) DEFAULT NULL,
-  `KodeTenan` varchar(2) DEFAULT NULL,
+  `KodeTenan` varchar(4) NOT NULL,
   PRIMARY KEY (`IDRequestOrder`),
   KEY `fk_tRequestOrder_tLokasi1_idx` (`LokasiAwal`),
   KEY `fk_tRequestOrder_tLokasi2_idx` (`LokasiAkhir`),
@@ -346,7 +377,7 @@ CREATE TABLE `trequestorder` (
 
 LOCK TABLES `trequestorder` WRITE;
 /*!40000 ALTER TABLE `trequestorder` DISABLE KEYS */;
-INSERT INTO `trequestorder` VALUES ('01','01','GasRide','01','04','2026-01-11 23:34:33','Selesai',3.75,3745.8422978707,'01',NULL,NULL,NULL,NULL),('02','01','GasRide','06','11','2026-01-11 23:57:54','Selesai',3.5,10002.9424554944,'02',NULL,NULL,NULL,NULL),('03','01','GasRide','10','05','2026-01-12 14:52:44','Selesai',8.86,13861.9767918002,'01',NULL,NULL,NULL,NULL),('04','01','GasRide','04','05','2026-01-16 00:50:41','Selesai',5,5045,'02',NULL,NULL,NULL,NULL),('05','01','GasRide','01','01','2026-01-16 00:52:06','Diterima',0,0,'02',NULL,NULL,NULL,NULL),('06','01','GasRide','01','06','2026-01-16 21:48:05','Selesai',7,7203,'01',NULL,NULL,NULL,NULL),('07','01','GasRide','04','09','2026-01-16 21:49:57','Diterima',6,6970,'02',NULL,NULL,NULL,NULL),('08','01','GasRide','02','03','2026-01-16 21:54:40','Diterima',11,11277,'03',NULL,NULL,NULL,NULL),('09','01','GasRide','01','02','2026-01-16 22:03:05','Diterima',5,5188,'01',NULL,NULL,NULL,NULL),('10','01','GasRide','12','04','2026-01-16 22:49:02','Menunggu',1,1393,NULL,NULL,NULL,NULL,NULL),('11','05','GasRide','04','06','2026-01-16 22:49:51','Cancel',5,5078,'02',NULL,NULL,NULL,NULL),('12','05','GasRide','02','07','2026-01-16 23:45:16','Cancel',11,11703,NULL,NULL,NULL,NULL,NULL),('13','01','GasRide','01','08','2026-01-19 17:28:53','Selesai',15,35500,'01',NULL,NULL,NULL,NULL),('14','01','GasRide','01','02','2026-01-19 17:30:57','Menunggu',5,12000,NULL,NULL,NULL,NULL,NULL),('15','01','GasRide','01','03','2026-01-19 17:31:53','Cancel',6,19000,NULL,NULL,NULL,NULL,NULL),('16','01','GasRide','01','06','2026-01-20 13:30:04','Cancel',7,19500,NULL,NULL,NULL,NULL,NULL),('17','20','GasRide','01','04','2026-01-21 15:30:57','Selesai',3,9000,'01','GasMon',NULL,NULL,NULL),('18','01','GasRide','01','04','2026-01-20 20:45:29','Diterima',3,4000,'02','GasMon',NULL,NULL,NULL),('19','01','GasRide','01','04','2026-01-20 20:54:12','Menunggu',3,4000,NULL,'GasMon',0,0,NULL),('20','01','GasRide','01','04','2026-01-20 20:55:35','Diterima',3,4000,'02','GasMon',0,0,NULL),('21','01','GasRide','01','05','2026-01-20 20:58:17','Menunggu',6,7000,NULL,'GasMon',0,0,NULL),('22','01','GasRide','01','06','2026-01-20 20:58:58','Menunggu',7,8000,NULL,'GasMon',0,0,NULL),('23','01','GasRide','01','06','2026-01-20 20:58:58','Diterima',7,13000,'01','GasMon',0,1,NULL),('24','01','GasRide','01','04','2026-01-20 21:27:28','Cancel',3,4000,NULL,'GasMon',0,0,NULL),('25','01','GasRide','01','06','2026-01-20 21:28:38','Diterima',7,13000,'02','GasMon',0,1,NULL),('26','19','GasRide','01','07','2026-01-21 00:40:28','Selesai',6,12000,'02','GasMon',0,1,NULL),('27','19','GasRide','01','06','2026-01-21 00:43:56','Selesai',7,13000,'02','GasMon',0,1,NULL),('28','21','GasRide','01','12','2026-01-22 08:01:33','Cancel',4,5000,'02','Poin',0,0,NULL),('29','21','GasRide','01','07','2026-01-21 08:28:43','Selesai',6,7000,'02','GasMon',0,0,NULL),('30','21','GasRide','01','12','2026-01-21 08:39:46','Selesai',4,5000,'02','Poin',0,0,NULL),('31','21','GasRide','01','08','2026-01-21 08:46:50','Selesai',15,16000,'02','GasMon',0,0,NULL);
+INSERT INTO `trequestorder` VALUES ('01','01','GasRide','01','04','2026-01-11 23:34:33','Selesai',3.75,3745.8422978707,'01',NULL,NULL,NULL,''),('02','01','GasRide','06','11','2026-01-11 23:57:54','Selesai',3.5,10002.9424554944,'02',NULL,NULL,NULL,''),('03','01','GasRide','10','05','2026-01-12 14:52:44','Selesai',8.86,13861.9767918002,'01',NULL,NULL,NULL,''),('04','01','GasRide','04','05','2026-01-16 00:50:41','Selesai',5,5045,'02',NULL,NULL,NULL,''),('05','01','GasRide','01','01','2026-01-16 00:52:06','Diterima',0,0,'02',NULL,NULL,NULL,''),('06','01','GasRide','01','06','2026-01-16 21:48:05','Selesai',7,7203,'01',NULL,NULL,NULL,''),('07','01','GasRide','04','09','2026-01-16 21:49:57','Diterima',6,6970,'02',NULL,NULL,NULL,''),('08','01','GasRide','02','03','2026-01-16 21:54:40','Diterima',11,11277,'03',NULL,NULL,NULL,''),('09','01','GasRide','01','02','2026-01-16 22:03:05','Diterima',5,5188,'01',NULL,NULL,NULL,''),('10','01','GasRide','12','04','2026-01-16 22:49:02','Menunggu',1,1393,NULL,NULL,NULL,NULL,''),('11','05','GasRide','04','06','2026-01-16 22:49:51','Cancel',5,5078,'02',NULL,NULL,NULL,''),('12','05','GasRide','02','07','2026-01-16 23:45:16','Cancel',11,11703,NULL,NULL,NULL,NULL,''),('13','01','GasRide','01','08','2026-01-19 17:28:53','Selesai',15,35500,'01',NULL,NULL,NULL,''),('14','01','GasRide','01','02','2026-01-19 17:30:57','Menunggu',5,12000,NULL,NULL,NULL,NULL,''),('15','01','GasRide','01','03','2026-01-19 17:31:53','Cancel',6,19000,NULL,NULL,NULL,NULL,''),('16','01','GasRide','01','06','2026-01-20 13:30:04','Cancel',7,19500,NULL,NULL,NULL,NULL,''),('17','20','GasRide','01','04','2026-01-21 15:30:57','Selesai',3,9000,'01','GasMon',NULL,NULL,''),('18','01','GasRide','01','04','2026-01-20 20:45:29','Diterima',3,4000,'02','GasMon',NULL,NULL,''),('19','01','GasRide','01','04','2026-01-20 20:54:12','Menunggu',3,4000,NULL,'GasMon',0,0,''),('20','01','GasRide','01','04','2026-01-20 20:55:35','Diterima',3,4000,'02','GasMon',0,0,''),('21','01','GasRide','01','05','2026-01-20 20:58:17','Menunggu',6,7000,NULL,'GasMon',0,0,''),('22','01','GasRide','01','06','2026-01-20 20:58:58','Menunggu',7,8000,NULL,'GasMon',0,0,''),('23','01','GasRide','01','06','2026-01-20 20:58:58','Diterima',7,13000,'01','GasMon',0,1,''),('24','01','GasRide','01','04','2026-01-20 21:27:28','Cancel',3,4000,NULL,'GasMon',0,0,''),('25','01','GasRide','01','06','2026-01-20 21:28:38','Diterima',7,13000,'02','GasMon',0,1,''),('26','19','GasRide','01','07','2026-01-21 00:40:28','Selesai',6,12000,'02','GasMon',0,1,''),('27','19','GasRide','01','06','2026-01-21 00:43:56','Selesai',7,13000,'02','GasMon',0,1,''),('28','21','GasRide','01','12','2026-01-22 08:01:33','Cancel',4,5000,'02','Poin',0,0,''),('29','21','GasRide','01','07','2026-01-21 08:28:43','Selesai',6,7000,'02','GasMon',0,0,''),('30','21','GasRide','01','12','2026-01-21 08:39:46','Selesai',4,5000,'02','Poin',0,0,''),('31','21','GasRide','01','08','2026-01-21 08:46:50','Selesai',15,16000,'02','GasMon',0,0,''),('32','21','','03','01','2026-01-22 10:12:31','Selesai',6,26000,'02','GasMon',0,0,'03'),('33','21','','15','04','2026-01-22 10:16:40','Selesai',4,49000,'01','GasMon',0,0,'04');
 /*!40000 ALTER TABLE `trequestorder` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -382,13 +413,13 @@ DROP TABLE IF EXISTS `ttenan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `ttenan` (
-  `KodeTenan` varchar(2) NOT NULL,
+  `KodeTenan` varchar(4) NOT NULL,
   `NamaTenan` varchar(45) DEFAULT NULL,
   `RatingTenan` double DEFAULT NULL,
-  `LokasiTenan` varchar(100) DEFAULT NULL,
-  `LatitudeTenan` decimal(9,6) DEFAULT NULL,
-  `LongitudeTenan` decimal(9,6) DEFAULT NULL,
-  PRIMARY KEY (`KodeTenan`)
+  `IdLokasi` varchar(2) NOT NULL,
+  PRIMARY KEY (`KodeTenan`),
+  KEY `fk_tTenan_tLokasi1_idx` (`IdLokasi`),
+  CONSTRAINT `fk_tTenan_tLokasi1` FOREIGN KEY (`IdLokasi`) REFERENCES `tlokasi` (`idLokasi`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -398,7 +429,7 @@ CREATE TABLE `ttenan` (
 
 LOCK TABLES `ttenan` WRITE;
 /*!40000 ALTER TABLE `ttenan` DISABLE KEYS */;
-INSERT INTO `ttenan` VALUES ('T1','Ayam Geprek Mantap',4.5,'Jl. Raya Darmo No. 10',-7.257472,112.752090),('T2','Bakso Pak Kumis',4.2,'Jl. Mayjen Sungkono No. 21',-7.262215,112.748150),('T3','Kopi Senja',4.8,'Jl. Diponegoro No. 5',-7.267856,112.742983),('T4','Nasi Goreng Gila',4,'Jl. Ahmad Yani No. 88',-7.275684,112.735217),('T5','Kopi Kenangan',4,'Jl. Kenangan No. 89',-7.281923,112.728564),('T6','Nasi Goreng Crazy',4,'Jl. Crazy No.79',-7.289745,112.721408);
+INSERT INTO `ttenan` VALUES ('01','Waroeng Padang Jaya',4.8,'13'),('02','Kopi Kenangan Mantan',4.5,'01'),('03','Bakso Solo Pak Di',4.2,'03'),('04','Sushi Tei Surabaya',4.9,'15'),('05','Ayam Bakar Primarasa',4.6,'14');
 /*!40000 ALTER TABLE `ttenan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -435,7 +466,7 @@ CREATE TABLE `tuser` (
 
 LOCK TABLES `tuser` WRITE;
 /*!40000 ALTER TABLE `tuser` DISABLE KEYS */;
-INSERT INTO `tuser` VALUES ('01','valent','2006-02-18 00:00:00','istana mentari c1/10','valent123@gmail.com','Pria','2147483647','valent','123',0,38500,'01'),('02','han','2006-10-20 00:00:00','citra garden','han123@gmail.com','Wanita','214748364','han','123',0,0,'02'),('03','dennis','2005-12-29 00:00:00','istana mentari','dennis123@gmail.com','Wanita','21474836','dennis','123',0,0,'03'),('04','albert','2001-09-17 00:00:00','istana mentari c1','albert123@gmail.com','Pria','214748','albert','123',0,0,'04'),('05','budi','2026-01-05 00:00:00','ll','koakowa','Pria','98898','budi','123',0,0,'01'),('06','NGENTOT','2026-01-05 00:00:00','NGENTOT','NEGNTOT','Wanita','8946782','NGENTOT','123',0,0,'01'),('10','josee','2026-01-08 00:00:00','aowko','akwk','Wanita','98584','josee','123',0,0,'01'),('11','akookaw','2026-01-08 00:00:00','oakowka','aokokw','Pria','838383','valentin','123',0,0,'01'),('12','valentino','2026-01-08 00:00:00','akowkoa','oakowka','Pria','8956373','valentin','123',0,0,'01'),('13','amoawm','2026-01-08 00:00:00','aokow','okaowk','Pria','293898','jolem','123',0,0,'01'),('14','valentt','2026-01-08 00:00:00','aokwo','aokwoak','Pria','8938','valentt','123',0,0,'01'),('16','aokowka','2026-01-11 00:00:00','aokwoak','koakwo','Wanita','98989898','valentt','123',0,0,'01'),('17','jovi','2026-01-11 00:00:00','aokokw','jovi123@gmail.com','Wanita','8728172','jovi','123',0,0,'02'),('18','hann','2026-01-12 00:00:00','awa','awa','Pria','343434','hann','123',0,0,'02'),('19','alberto','2026-01-20 00:00:00','okaokwaooakw','akowkokawokaw','Wanita','0895367708885','alberto','123',0,37000,'01'),('20','valentinooo','2026-01-20 00:00:00','oawoaowkwaokawkawok','akwokawokawokwa','Pria','0895367708884','valen','123',0,991000,'01'),('21','Juan','2026-01-21 00:00:00','KAOKOWK','KAOKAKWOKAWK','Wanita','081330345857','juan','123',90000,977000,'01'),('22','akwokowakowk','2026-01-21 00:00:00','kaokwowokwaok','kaokwoakoakokaw','Wanita','9989898','Valent','123',0,0,'01'),('23','KOAOKWOKAW','2026-01-21 00:00:00','AOWKOAKWOAWKOKW','KQWOKAOWKAW','Wanita','0895399238','Albertoo','123',0,0,'03'),('24','Han Ganteng','2026-01-21 00:00:00','laplwplawplwpalw','laplapwlpawl','Pria','9389823','Han Ganteng','123',0,0,'02'),('25','Hannn','2026-01-21 00:00:00','aowaokokwaK','OKAOKWOKAKO','Pria','98989819','Hannn','123',0,0,'02'),('26','aokoawkK','2026-01-21 00:00:00','AOAWKOWKOAWKKO','kaowkoakwoakwakw','Wanita','082012','kontol','123',0,0,'02'),('27','aokoawkkaw','2026-01-21 00:00:00','OAKOWKOAWKOAWK','KAOKWOAKWOKAWOKAW','Pria','9829819','KONTOLL','123',0,0,'02'),('28','OAKOKAOKWOAKW','2026-01-21 00:00:00','KAOKWOAKW','KOAKOWKAOWKWAOOAWK','Wanita','10292109','Hannnn','123',0,0,'02'),('29','AOKOAKOWWK','2026-01-21 00:00:00','OWKAAAAAAAA','AOWKOAWKAKWOK','Wanita','01281212','Pelik','123',0,0,'02'),('30','okwoaowkawokoawkawok','2026-01-22 00:00:00','koawkoawkawokawko','koskakoakwoawoawkwko','Wanita','12121212','Pelikk','123',0,0,'02'),('31','oakoawkokaw','2026-01-01 00:00:00','kawkkawoawkoawok','kaowakoawokawkoaw','Pria','1212122','Kont','123',0,0,'02'),('32','OKAWOKWAOKOAWK','2026-01-22 00:00:00','KAOWKOAKWOAKO','AKOAWKOAWOKAW','Pria','21211212','Vivi','123',0,0,'02'),('33','aokwakokawk','2026-01-22 00:00:00','kaokwoawo','kqwokwqoqkwowkq','Wanita','10290921','Felik','123',0,0,'02'),('34','KAOKWAAKOW','2026-01-22 00:00:00','OKWOAOAOWKA','OKAOKAWKOW','Wanita','12122','Felikk','123',0,0,'02'),('35','AOKWOAKAWO','2026-01-22 00:00:00','KWOKWOKWAOAK','KWOAKWOKW','Wanita','102912','Hannnn','123',0,0,'02'),('36','AWAOKOAWOAWAKWO','2026-01-22 00:00:00','AKOKOWAKWAOKAWK','AKOAWKKWAOOKAW','Wanita','1212','Vivii','123',0,0,'02'),('37','AKWOKWKAAWOK','2026-01-22 00:00:00','AOWOKAWKOAWKOWAK','AOKWKOWOKKWAOKOWAK','Pria','21212','Valentinooooo','123',0,0,'02'),('38','aplwplaw','2026-01-22 00:00:00','alpawlwpalaw','lpapawplwapwa','Pria','12112','hannnn','123',0,0,'02'),('39','AWOKAOWKAWOKAOK','2026-01-22 00:00:00','AOKWAOKOAWKOAWKOAKKAWO','KOAKOWAKAOWKOAWKOAW','Pria','1213312','Viviii','123',0,0,'02'),('40','aokwokaokawokawko','2026-01-22 00:00:00','kaokwkoawoawkokaw','koaaowkakokwakawo','Pria','12313','Clint','123',0,0,'02'),('41','AOKALPAWKAWOK','2026-01-22 00:00:00','AOKKOWAKOWAKAOW','AKOWAOKKAWOKAOW','Wanita','19291298','Bucin','123',0,0,'03'),('42','KAOKAWOKAAOKW','2026-01-22 00:00:00','KKOWAKKOAWOKAWKO','AKOKAOAOWKKAWAW','Wanita','1289182','Rena','123',0,0,'03');
+INSERT INTO `tuser` VALUES ('01','valent','2006-02-18 00:00:00','istana mentari c1/10','valent123@gmail.com','Pria','2147483647','valent','123',0,14500,'01'),('02','han','2006-10-20 00:00:00','citra garden','han123@gmail.com','Wanita','214748364','han','123',0,9800,'02'),('03','dennis','2005-12-29 00:00:00','istana mentari','dennis123@gmail.com','Wanita','21474836','dennis','123',0,0,'03'),('04','albert','2001-09-17 00:00:00','istana mentari c1','albert123@gmail.com','Pria','214748','albert','123',0,0,'04'),('05','budi','2026-01-05 00:00:00','ll','koakowa','Pria','98898','budi','123',0,0,'01'),('06','NGENTOT','2026-01-05 00:00:00','NGENTOT','NEGNTOT','Wanita','8946782','NGENTOT','123',0,0,'01'),('10','josee','2026-01-08 00:00:00','aowko','akwk','Wanita','98584','josee','123',0,0,'01'),('11','akookaw','2026-01-08 00:00:00','oakowka','aokokw','Pria','838383','valentin','123',0,0,'01'),('12','valentino','2026-01-08 00:00:00','akowkoa','oakowka','Pria','8956373','valentin','123',0,0,'01'),('13','amoawm','2026-01-08 00:00:00','aokow','okaowk','Pria','293898','jolem','123',0,0,'01'),('14','valentt','2026-01-08 00:00:00','aokwo','aokwoak','Pria','8938','valentt','123',0,0,'01'),('16','aokowka','2026-01-11 00:00:00','aokwoak','koakwo','Wanita','98989898','valentt','123',0,0,'01'),('17','jovi','2026-01-11 00:00:00','aokokw','jovi123@gmail.com','Wanita','8728172','jovi','123',0,5200,'02'),('18','hann','2026-01-12 00:00:00','awa','awa','Pria','343434','hann','123',0,0,'02'),('19','alberto','2026-01-20 00:00:00','okaokwaooakw','akowkokawokaw','Wanita','0895367708885','alberto','123',0,37000,'01'),('20','valentinooo','2026-01-20 00:00:00','oawoaowkwaokawkawok','akwokawokawokwa','Pria','0895367708884','valen','123',0,991000,'01'),('21','Juan','2026-01-21 00:00:00','KAOKOWK','KAOKAKWOKAWK','Wanita','081330345857','juan','123',90000,871000,'01'),('22','akwokowakowk','2026-01-21 00:00:00','kaokwowokwaok','kaokwoakoakokaw','Wanita','9989898','Valent','123',0,0,'01'),('23','KOAOKWOKAW','2026-01-21 00:00:00','AOWKOAKWOAWKOKW','KQWOKAOWKAW','Wanita','0895399238','Albertoo','123',0,0,'03'),('24','Han Ganteng','2026-01-21 00:00:00','laplwplawplwpalw','laplapwlpawl','Pria','9389823','Han Ganteng','123',0,0,'02'),('25','Hannn','2026-01-21 00:00:00','aowaokokwaK','OKAOKWOKAKO','Pria','98989819','Hannn','123',0,0,'02'),('26','aokoawkK','2026-01-21 00:00:00','AOAWKOWKOAWKKO','kaowkoakwoakwakw','Wanita','082012','kontol','123',0,0,'02'),('27','aokoawkkaw','2026-01-21 00:00:00','OAKOWKOAWKOAWK','KAOKWOAKWOKAWOKAW','Pria','9829819','KONTOLL','123',0,0,'02'),('28','OAKOKAOKWOAKW','2026-01-21 00:00:00','KAOKWOAKW','KOAKOWKAOWKWAOOAWK','Wanita','10292109','Hannnn','123',0,0,'02'),('29','AOKOAKOWWK','2026-01-21 00:00:00','OWKAAAAAAAA','AOWKOAWKAKWOK','Wanita','01281212','Pelik','123',0,0,'02'),('30','okwoaowkawokoawkawok','2026-01-22 00:00:00','koawkoawkawokawko','koskakoakwoawoawkwko','Wanita','12121212','Pelikk','123',0,0,'02'),('31','oakoawkokaw','2026-01-01 00:00:00','kawkkawoawkoawok','kaowakoawokawkoaw','Pria','1212122','Kont','123',0,0,'02'),('32','OKAWOKWAOKOAWK','2026-01-22 00:00:00','KAOWKOAKWOAKO','AKOAWKOAWOKAW','Pria','21211212','Vivi','123',0,0,'02'),('33','aokwakokawk','2026-01-22 00:00:00','kaokwoawo','kqwokwqoqkwowkq','Wanita','10290921','Felik','123',0,0,'02'),('34','KAOKWAAKOW','2026-01-22 00:00:00','OKWOAOAOWKA','OKAOKAWKOW','Wanita','12122','Felikk','123',0,0,'02'),('35','AOKWOAKAWO','2026-01-22 00:00:00','KWOKWOKWAOAK','KWOAKWOKW','Wanita','102912','Hannnn','123',0,0,'02'),('36','AWAOKOAWOAWAKWO','2026-01-22 00:00:00','AKOKOWAKWAOKAWK','AKOAWKKWAOOKAW','Wanita','1212','Vivii','123',0,0,'02'),('37','AKWOKWKAAWOK','2026-01-22 00:00:00','AOWOKAWKOAWKOWAK','AOKWKOWOKKWAOKOWAK','Pria','21212','Valentinooooo','123',0,0,'02'),('38','aplwplaw','2026-01-22 00:00:00','alpawlwpalaw','lpapawplwapwa','Pria','12112','hannnn','123',0,0,'02'),('39','AWOKAOWKAWOKAOK','2026-01-22 00:00:00','AOKWAOKOAWKOAWKOAKKAWO','KOAKOWAKAOWKOAWKOAW','Pria','1213312','Viviii','123',0,0,'02'),('40','aokwokaokawokawko','2026-01-22 00:00:00','kaokwkoawoawkokaw','koaaowkakokwakawo','Pria','12313','Clint','123',0,0,'02'),('41','AOKALPAWKAWOK','2026-01-22 00:00:00','AOKKOWAKOWAKAOW','AKOWAOKKAWOKAOW','Wanita','19291298','Bucin','123',0,0,'03'),('42','KAOKAWOKAAOKW','2026-01-22 00:00:00','KKOWAKKOAWOKAWKO','AKOKAOAOWKKAWAW','Wanita','1289182','Rena','123',0,0,'03'),('43','aokawokawokawokokaw','2026-01-22 00:00:00','akowoakaowkawok','okakoawkawkkoawkawokowa','Pria','1029091290','Poo','123',0,0,'03'),('44','POL','2026-01-22 00:00:00','POL','POLP','Wanita','10109290','Pol','123',0,0,'03'),('45','AOKWOKAWOKAWK','2026-01-22 00:00:00','AOKWAOKKAWOKAOW','KAOKOAWKOWAOKW','Pria','12121','2112','123',0,0,'03'),('46','AWA','2026-01-22 00:00:00','AWA','AWAAWA','Pria','123','AWA','123',0,0,'03'),('47','Awa','2026-01-22 00:00:00','awawa','awawa','Pria','1929188912','Ganteng','123',0,0,'03'),('48','Qwe','2026-01-22 00:00:00','QWE','QWE','Pria','12234','QWE','123',0,0,'03'),('49','APOL','2026-01-22 00:00:00','APOL','APOL','Pria','1231213','APOL','123',0,0,'03'),('50','aw','2026-01-22 00:00:00','wa','aw','Pria','1234532','aw','123',0,0,'03'),('51','awa','2026-01-22 00:00:00','awawawawaw','awawawa','Pria','1212121211','asd','123',0,0,'03'),('52','akowkoawk','2026-01-22 00:00:00','akoaokkowa','koakowkoak','Wanita','12','123','123',0,0,'03');
 /*!40000 ALTER TABLE `tuser` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -448,4 +479,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-01-22  1:44:38
+-- Dump completed on 2026-01-22 10:24:00

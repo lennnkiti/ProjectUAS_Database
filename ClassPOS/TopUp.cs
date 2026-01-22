@@ -28,12 +28,12 @@ namespace ClassPOS
 
         public TopUp()
         {
-            this.idTopUp = ;
-            this.userTopUp = userTopUp;
-            this.nominalMasuk = nominalMasuk;
-            this.tanggalTopUp = tanggalTopUp;
-            this.metodePembayaran = metodePembayaran;
-            this.nominalKeluar = nominalKeluar;
+            this.idTopUp = "";
+            this.userTopUp = new User();
+            this.nominalMasuk = 0;
+            this.tanggalTopUp = DateTime.Now;
+            this.metodePembayaran = "";
+            this.nominalKeluar = 0;
         }
 
         public string IdTopUp { get => idTopUp; set => idTopUp = value; }
@@ -89,30 +89,44 @@ namespace ClassPOS
             return idBaru;
         }
 
-        public static List<TopUp> BacaData(string idUser)
+        public static List<TopUp> BacaTopUp(string idUser)
         {
-            List<TopUp> listRiwayat = new List<TopUp>();
+            List<TopUp> listTransaksi = new List<TopUp>();
 
-            string perintah = "SELECT * FROM mydb.thistorytopup where IdUser = "+ idUser + ";";
+            // 1. set perintah: Tambahkan WHERE dan COALESCE untuk keamanan data NULL
+            string perintah = "select IDTopUp, IDUser, " +
+                              "COALESCE(UangMasuk, 0), " +
+                              "COALESCE(UangKeluar, 0), " +
+                              "COALESCE(WaktuTopUp, '2026-01-01'), " +
+                              "COALESCE(MetodeBayar, '-') " +
+                              "from thistorytopup " +
+                              $"where IDUser = '{idUser}';";
 
-            try
+            // 2. execute perintah
+            MySqlDataReader dariHasil = Koneksi.JalankanPerintahSelect(perintah);
+
+            // 3. baca hasil dari datareader, pindahkan ke list
+            while (dariHasil.Read())
             {
-                MySqlDataReader hasil = Koneksi.JalankanPerintahSelect(perintah);
-                while (hasil.Read())
-                {
-                    TopUp riwayat = new TopUp();
-                    riwayat.TanggalTopUp = DateTime.Parse(hasil.GetValue(4).ToString()); // Map Waktu to TanggalTopUp
-                    riwayat.NominalMasuk = hasil.GetValue(2).ToString(); // Map UangMasuk to NominalTopUp
-                    riwayat.NominalKeluar = hasil.GetDouble("UangKeluar");
-                    listRiwayat.Add(riwayat);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Gagal mengambil riwayat transaksi: " + ex.Message);
-            }
+                TopUp t = new TopUp();
+                t.IdTopUp = dariHasil.GetValue(0).ToString();
 
-            return listRiwayat;
+                // Cara menangani "cannot convert string to class User"
+                User vUserID = new User();
+                t.UserTopUp = vUserID;
+                vUserID.UserID = dariHasil.GetValue(1).ToString();
+
+                // Langsung Convert (Aman karena sudah di-COALESCE di SQL)
+                t.NominalMasuk = Convert.ToInt32(dariHasil.GetValue(2));
+                t.NominalKeluar = Convert.ToInt32(dariHasil.GetValue(3));
+
+                t.TanggalTopUp = DateTime.Parse(dariHasil.GetValue(4).ToString());
+                t.MetodePembayaran = dariHasil.GetValue(5).ToString();
+
+                listTransaksi.Add(t);
+            }
+            dariHasil.Close();
+            return listTransaksi;
         }
     }
 }

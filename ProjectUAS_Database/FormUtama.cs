@@ -97,7 +97,19 @@ namespace ProjectUAS_Database
 
         private void buttonGassMon_Click(object sender, EventArgs e)
         {
-            
+            Form form = Application.OpenForms["FormGassMon"];
+            if (form == null)
+            {
+                FormGassMon frmTopUp = new FormGassMon(userLogin);
+                frmTopUp.MdiParent = this.MdiParent;
+                frmTopUp.ShowDialog();
+                RefreshSaldoPoin();
+            }
+            else
+            {
+                form.Show();
+                form.BringToFront();
+            }
         }
 
         private void buttonTopUp_Click(object sender, EventArgs e)

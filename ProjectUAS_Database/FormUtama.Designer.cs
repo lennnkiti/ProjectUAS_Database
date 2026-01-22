@@ -31,7 +31,6 @@
             System.Windows.Forms.PictureBox pictureBox1;
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.labelSaldo = new System.Windows.Forms.Label();
@@ -46,7 +45,6 @@
             this.label7 = new System.Windows.Forms.Label();
             this.buttonHistory = new System.Windows.Forms.Button();
             this.buttonDapatDriver = new System.Windows.Forms.Button();
-            this.buttonGassSend = new System.Windows.Forms.Button();
             this.buttonGassKan = new System.Windows.Forms.Button();
             this.buttonGassRide = new System.Windows.Forms.Button();
             pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -88,18 +86,6 @@
             this.label2.Size = new System.Drawing.Size(96, 28);
             this.label2.TabIndex = 3;
             this.label2.Text = "Gass-Kan";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(90, 507);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(73, 28);
-            this.label3.TabIndex = 5;
-            this.label3.Text = "Report";
             // 
             // label4
             // 
@@ -269,18 +255,6 @@
             this.buttonDapatDriver.UseVisualStyleBackColor = false;
             this.buttonDapatDriver.Click += new System.EventHandler(this.buttonDapatDriver_Click);
             // 
-            // buttonGassSend
-            // 
-            this.buttonGassSend.BackColor = System.Drawing.Color.Khaki;
-            this.buttonGassSend.Image = global::ProjectUAS_Database.Properties.Resources.warning_sign;
-            this.buttonGassSend.Location = new System.Drawing.Point(60, 380);
-            this.buttonGassSend.Margin = new System.Windows.Forms.Padding(4);
-            this.buttonGassSend.Name = "buttonGassSend";
-            this.buttonGassSend.Size = new System.Drawing.Size(133, 123);
-            this.buttonGassSend.TabIndex = 4;
-            this.buttonGassSend.UseVisualStyleBackColor = false;
-            this.buttonGassSend.Click += new System.EventHandler(this.buttonGassSend_Click);
-            // 
             // buttonGassKan
             // 
             this.buttonGassKan.BackColor = System.Drawing.Color.Khaki;
@@ -317,8 +291,6 @@
             this.Controls.Add(this.buttonHistory);
             this.Controls.Add(this.buttonDapatDriver);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.buttonGassSend);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.buttonGassKan);
@@ -347,8 +319,6 @@
         private System.Windows.Forms.Button buttonGassKan;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button buttonGassSend;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button buttonTopUp;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button buttonGassMon;

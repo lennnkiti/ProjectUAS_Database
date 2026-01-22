@@ -64,5 +64,10 @@ namespace ProjectUAS_Database
             // Bikin kolom memenuhi layar biar rapi
             dgvGassMon.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
+
+        private void buttonKembali_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

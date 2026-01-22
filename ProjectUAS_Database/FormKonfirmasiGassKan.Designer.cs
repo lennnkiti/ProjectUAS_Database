@@ -36,6 +36,7 @@
             this.comboBoxTitikAntar = new System.Windows.Forms.ComboBox();
             this.dateTimePickerJamJemput = new System.Windows.Forms.DateTimePicker();
             this.labelNamaTenan = new System.Windows.Forms.Label();
+            this.buttonKeluar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMenu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownJumlah)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKeranjang)).BeginInit();
@@ -93,9 +94,9 @@
             // 
             this.buttonCheckout.BackColor = System.Drawing.Color.Khaki;
             this.buttonCheckout.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
-            this.buttonCheckout.Location = new System.Drawing.Point(38, 608);
+            this.buttonCheckout.Location = new System.Drawing.Point(283, 608);
             this.buttonCheckout.Name = "buttonCheckout";
-            this.buttonCheckout.Size = new System.Drawing.Size(470, 48);
+            this.buttonCheckout.Size = new System.Drawing.Size(225, 48);
             this.buttonCheckout.TabIndex = 70;
             this.buttonCheckout.Text = "Checkout";
             this.buttonCheckout.UseVisualStyleBackColor = false;
@@ -135,12 +136,27 @@
             this.labelNamaTenan.Text = "NAMA TENAN";
             this.labelNamaTenan.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // buttonKeluar
+            // 
+            this.buttonKeluar.BackColor = System.Drawing.Color.Khaki;
+            this.buttonKeluar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
+            this.buttonKeluar.ForeColor = System.Drawing.Color.Black;
+            this.buttonKeluar.Location = new System.Drawing.Point(38, 608);
+            this.buttonKeluar.Margin = new System.Windows.Forms.Padding(4);
+            this.buttonKeluar.Name = "buttonKeluar";
+            this.buttonKeluar.Size = new System.Drawing.Size(225, 48);
+            this.buttonKeluar.TabIndex = 87;
+            this.buttonKeluar.Text = "Back";
+            this.buttonKeluar.UseVisualStyleBackColor = false;
+            this.buttonKeluar.Click += new System.EventHandler(this.buttonKeluar_Click);
+            // 
             // FormKonfirmasiGassKan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.ClientSize = new System.Drawing.Size(548, 688);
+            this.ClientSize = new System.Drawing.Size(548, 717);
+            this.Controls.Add(this.buttonKeluar);
             this.Controls.Add(this.labelNamaTenan);
             this.Controls.Add(this.dateTimePickerJamJemput);
             this.Controls.Add(this.comboBoxTitikAntar);
@@ -169,5 +185,6 @@
         private System.Windows.Forms.ComboBox comboBoxTitikAntar;
         private System.Windows.Forms.DateTimePicker dateTimePickerJamJemput;
         private System.Windows.Forms.Label labelNamaTenan;
+        private System.Windows.Forms.Button buttonKeluar;
     }
 }

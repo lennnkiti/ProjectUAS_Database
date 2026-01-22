@@ -30,8 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormInputKendaraanDriver));
             this.panel4 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.labelHeader = new System.Windows.Forms.Label();
             this.textBoxMerkKendaraan = new System.Windows.Forms.TextBox();
             this.labelUserName = new System.Windows.Forms.Label();
             this.labelPassword = new System.Windows.Forms.Label();
@@ -43,7 +41,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.panel2.SuspendLayout();
+            this.label10 = new System.Windows.Forms.Label();
             this.panel3.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -54,28 +52,6 @@
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(27, 100);
             this.panel4.TabIndex = 40;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.Khaki;
-            this.panel2.Controls.Add(this.labelHeader);
-            this.panel2.Location = new System.Drawing.Point(1107, 49);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(617, 107);
-            this.panel2.TabIndex = 38;
-            // 
-            // labelHeader
-            // 
-            this.labelHeader.AutoSize = true;
-            this.labelHeader.BackColor = System.Drawing.Color.Transparent;
-            this.labelHeader.Font = new System.Drawing.Font("Times New Roman", 25.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelHeader.ForeColor = System.Drawing.Color.Black;
-            this.labelHeader.Location = new System.Drawing.Point(134, 28);
-            this.labelHeader.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.labelHeader.Name = "labelHeader";
-            this.labelHeader.Size = new System.Drawing.Size(342, 49);
-            this.labelHeader.TabIndex = 14;
-            this.labelHeader.Text = "Get Started Now!";
             // 
             // textBoxMerkKendaraan
             // 
@@ -207,20 +183,31 @@
             this.label8.TabIndex = 0;
             this.label8.Text = "Gass-Livery";
             // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.Khaki;
+            this.label10.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold);
+            this.label10.ForeColor = System.Drawing.Color.Black;
+            this.label10.Location = new System.Drawing.Point(1107, 49);
+            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(617, 96);
+            this.label10.TabIndex = 80;
+            this.label10.Text = "GET STATED NOW!";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // FormInputKendaraanDriver
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(1767, 828);
+            this.Controls.Add(this.label10);
             this.Controls.Add(this.panel4);
-            this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.Name = "FormInputKendaraanDriver";
             this.Text = "FormInputKendaraanDriver";
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -232,8 +219,6 @@
         #endregion
 
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label labelHeader;
         private System.Windows.Forms.TextBox textBoxMerkKendaraan;
         private System.Windows.Forms.Label labelUserName;
         private System.Windows.Forms.Label labelPassword;
@@ -245,5 +230,6 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label label10;
     }
 }

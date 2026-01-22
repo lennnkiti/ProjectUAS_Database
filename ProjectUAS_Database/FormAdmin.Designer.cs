@@ -37,70 +37,85 @@
             this.comboBoxAlasanCancel = new System.Windows.Forms.ComboBox();
             this.dataGridViewData = new System.Windows.Forms.DataGridView();
             this.buttonCari = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.buttonKeluar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewData)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // dateTimePickerWaktuMinimal
             // 
-            this.dateTimePickerWaktuMinimal.Location = new System.Drawing.Point(50, 85);
+            this.dateTimePickerWaktuMinimal.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.dateTimePickerWaktuMinimal.Location = new System.Drawing.Point(24, 36);
             this.dateTimePickerWaktuMinimal.Name = "dateTimePickerWaktuMinimal";
-            this.dateTimePickerWaktuMinimal.Size = new System.Drawing.Size(315, 22);
+            this.dateTimePickerWaktuMinimal.Size = new System.Drawing.Size(282, 27);
             this.dateTimePickerWaktuMinimal.TabIndex = 0;
             // 
             // dateTimePickerWaktuMaksimal
             // 
-            this.dateTimePickerWaktuMaksimal.Location = new System.Drawing.Point(50, 131);
+            this.dateTimePickerWaktuMaksimal.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.dateTimePickerWaktuMaksimal.Location = new System.Drawing.Point(24, 73);
             this.dateTimePickerWaktuMaksimal.Name = "dateTimePickerWaktuMaksimal";
-            this.dateTimePickerWaktuMaksimal.Size = new System.Drawing.Size(315, 22);
+            this.dateTimePickerWaktuMaksimal.Size = new System.Drawing.Size(282, 27);
             this.dateTimePickerWaktuMaksimal.TabIndex = 1;
             // 
             // radioButtonRekapMotor
             // 
             this.radioButtonRekapMotor.AutoSize = true;
-            this.radioButtonRekapMotor.Location = new System.Drawing.Point(50, 189);
+            this.radioButtonRekapMotor.BackColor = System.Drawing.Color.Beige;
+            this.radioButtonRekapMotor.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.radioButtonRekapMotor.Location = new System.Drawing.Point(24, 143);
             this.radioButtonRekapMotor.Name = "radioButtonRekapMotor";
-            this.radioButtonRekapMotor.Size = new System.Drawing.Size(106, 20);
+            this.radioButtonRekapMotor.Size = new System.Drawing.Size(150, 32);
             this.radioButtonRekapMotor.TabIndex = 2;
             this.radioButtonRekapMotor.TabStop = true;
             this.radioButtonRekapMotor.Text = "Rekap Motor";
-            this.radioButtonRekapMotor.UseVisualStyleBackColor = true;
+            this.radioButtonRekapMotor.UseVisualStyleBackColor = false;
             // 
             // radioButtonSemuaTransaksi
             // 
             this.radioButtonSemuaTransaksi.AutoSize = true;
-            this.radioButtonSemuaTransaksi.Location = new System.Drawing.Point(262, 189);
+            this.radioButtonSemuaTransaksi.BackColor = System.Drawing.Color.Beige;
+            this.radioButtonSemuaTransaksi.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.radioButtonSemuaTransaksi.Location = new System.Drawing.Point(236, 143);
             this.radioButtonSemuaTransaksi.Name = "radioButtonSemuaTransaksi";
-            this.radioButtonSemuaTransaksi.Size = new System.Drawing.Size(178, 20);
+            this.radioButtonSemuaTransaksi.Size = new System.Drawing.Size(244, 32);
             this.radioButtonSemuaTransaksi.TabIndex = 4;
             this.radioButtonSemuaTransaksi.TabStop = true;
             this.radioButtonSemuaTransaksi.Text = "Rekap Semua Transaksi";
-            this.radioButtonSemuaTransaksi.UseVisualStyleBackColor = true;
+            this.radioButtonSemuaTransaksi.UseVisualStyleBackColor = false;
             // 
             // radioButtonDriverReport
             // 
             this.radioButtonDriverReport.AutoSize = true;
-            this.radioButtonDriverReport.Location = new System.Drawing.Point(50, 237);
+            this.radioButtonDriverReport.BackColor = System.Drawing.Color.Beige;
+            this.radioButtonDriverReport.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.radioButtonDriverReport.Location = new System.Drawing.Point(24, 183);
             this.radioButtonDriverReport.Name = "radioButtonDriverReport";
-            this.radioButtonDriverReport.Size = new System.Drawing.Size(108, 20);
+            this.radioButtonDriverReport.Size = new System.Drawing.Size(154, 32);
             this.radioButtonDriverReport.TabIndex = 5;
             this.radioButtonDriverReport.TabStop = true;
             this.radioButtonDriverReport.Text = "Driver Report";
-            this.radioButtonDriverReport.UseVisualStyleBackColor = true;
+            this.radioButtonDriverReport.UseVisualStyleBackColor = false;
             // 
             // radioButtonDriverCancel
             // 
             this.radioButtonDriverCancel.AutoSize = true;
-            this.radioButtonDriverCancel.Location = new System.Drawing.Point(262, 237);
+            this.radioButtonDriverCancel.BackColor = System.Drawing.Color.Beige;
+            this.radioButtonDriverCancel.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.radioButtonDriverCancel.Location = new System.Drawing.Point(236, 183);
             this.radioButtonDriverCancel.Name = "radioButtonDriverCancel";
-            this.radioButtonDriverCancel.Size = new System.Drawing.Size(109, 20);
+            this.radioButtonDriverCancel.Size = new System.Drawing.Size(152, 32);
             this.radioButtonDriverCancel.TabIndex = 6;
             this.radioButtonDriverCancel.TabStop = true;
             this.radioButtonDriverCancel.Text = "Driver Cancel";
-            this.radioButtonDriverCancel.UseVisualStyleBackColor = true;
+            this.radioButtonDriverCancel.UseVisualStyleBackColor = false;
             this.radioButtonDriverCancel.CheckedChanged += new System.EventHandler(this.radioButtonDriverCancel_CheckedChanged);
             // 
             // comboBoxAlasanCancel
             // 
+            this.comboBoxAlasanCancel.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.comboBoxAlasanCancel.FormattingEnabled = true;
             this.comboBoxAlasanCancel.Items.AddRange(new object[] {
             "Driver terlalu lama",
@@ -108,51 +123,92 @@
             "Harga mahal",
             "Salah lokasi",
             "Other"});
-            this.comboBoxAlasanCancel.Location = new System.Drawing.Point(400, 133);
+            this.comboBoxAlasanCancel.Location = new System.Drawing.Point(350, 75);
             this.comboBoxAlasanCancel.Name = "comboBoxAlasanCancel";
-            this.comboBoxAlasanCancel.Size = new System.Drawing.Size(121, 24);
+            this.comboBoxAlasanCancel.Size = new System.Drawing.Size(263, 28);
             this.comboBoxAlasanCancel.TabIndex = 7;
             // 
             // dataGridViewData
             // 
             this.dataGridViewData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewData.Location = new System.Drawing.Point(37, 291);
+            this.dataGridViewData.Location = new System.Drawing.Point(59, 380);
             this.dataGridViewData.Name = "dataGridViewData";
             this.dataGridViewData.RowHeadersWidth = 51;
             this.dataGridViewData.RowTemplate.Height = 24;
-            this.dataGridViewData.Size = new System.Drawing.Size(845, 254);
+            this.dataGridViewData.Size = new System.Drawing.Size(860, 222);
             this.dataGridViewData.TabIndex = 8;
             // 
             // buttonCari
             // 
-            this.buttonCari.Location = new System.Drawing.Point(434, 231);
+            this.buttonCari.BackColor = System.Drawing.Color.Khaki;
+            this.buttonCari.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
+            this.buttonCari.Location = new System.Drawing.Point(712, 183);
             this.buttonCari.Name = "buttonCari";
-            this.buttonCari.Size = new System.Drawing.Size(87, 32);
+            this.buttonCari.Size = new System.Drawing.Size(128, 36);
             this.buttonCari.TabIndex = 9;
             this.buttonCari.Text = "Cari";
-            this.buttonCari.UseVisualStyleBackColor = true;
+            this.buttonCari.UseVisualStyleBackColor = false;
             this.buttonCari.Click += new System.EventHandler(this.buttonCari_Click);
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.Beige;
+            this.panel1.Controls.Add(this.radioButtonSemuaTransaksi);
+            this.panel1.Controls.Add(this.buttonCari);
+            this.panel1.Controls.Add(this.dateTimePickerWaktuMinimal);
+            this.panel1.Controls.Add(this.dateTimePickerWaktuMaksimal);
+            this.panel1.Controls.Add(this.comboBoxAlasanCancel);
+            this.panel1.Controls.Add(this.radioButtonRekapMotor);
+            this.panel1.Controls.Add(this.radioButtonDriverCancel);
+            this.panel1.Controls.Add(this.radioButtonDriverReport);
+            this.panel1.Location = new System.Drawing.Point(59, 123);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(860, 235);
+            this.panel1.TabIndex = 10;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Khaki;
+            this.label3.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(59, 35);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(860, 73);
+            this.label3.TabIndex = 79;
+            this.label3.Text = "WELCOME!";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // buttonKeluar
+            // 
+            this.buttonKeluar.BackColor = System.Drawing.Color.Khaki;
+            this.buttonKeluar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
+            this.buttonKeluar.ForeColor = System.Drawing.Color.Black;
+            this.buttonKeluar.Location = new System.Drawing.Point(762, 620);
+            this.buttonKeluar.Margin = new System.Windows.Forms.Padding(4);
+            this.buttonKeluar.Name = "buttonKeluar";
+            this.buttonKeluar.Size = new System.Drawing.Size(157, 49);
+            this.buttonKeluar.TabIndex = 86;
+            this.buttonKeluar.Text = "EXIT";
+            this.buttonKeluar.UseVisualStyleBackColor = false;
             // 
             // FormAdmin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1050, 606);
-            this.Controls.Add(this.buttonCari);
+            this.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.ClientSize = new System.Drawing.Size(981, 706);
+            this.Controls.Add(this.buttonKeluar);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.dataGridViewData);
-            this.Controls.Add(this.comboBoxAlasanCancel);
-            this.Controls.Add(this.radioButtonDriverCancel);
-            this.Controls.Add(this.radioButtonDriverReport);
-            this.Controls.Add(this.radioButtonSemuaTransaksi);
-            this.Controls.Add(this.radioButtonRekapMotor);
-            this.Controls.Add(this.dateTimePickerWaktuMaksimal);
-            this.Controls.Add(this.dateTimePickerWaktuMinimal);
+            this.Controls.Add(this.panel1);
             this.Name = "FormAdmin";
             this.Text = "FormAdmin";
             this.Load += new System.EventHandler(this.FormAdmin_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewData)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -167,5 +223,8 @@
         private System.Windows.Forms.ComboBox comboBoxAlasanCancel;
         private System.Windows.Forms.DataGridView dataGridViewData;
         private System.Windows.Forms.Button buttonCari;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Button buttonKeluar;
     }
 }

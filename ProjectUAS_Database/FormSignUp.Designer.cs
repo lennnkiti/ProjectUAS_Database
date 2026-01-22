@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormSignUp));
-            this.labelHeader = new System.Windows.Forms.Label();
             this.textBoxAlamat = new System.Windows.Forms.TextBox();
             this.labelPassword = new System.Windows.Forms.Label();
             this.textBoxNama = new System.Windows.Forms.TextBox();
@@ -51,30 +50,15 @@
             this.comboBoxGender = new System.Windows.Forms.ComboBox();
             this.radioButtonUser = new System.Windows.Forms.RadioButton();
             this.radioButtonDriver = new System.Windows.Forms.RadioButton();
-            this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.panel2.SuspendLayout();
+            this.label10 = new System.Windows.Forms.Label();
             this.panel3.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // labelHeader
-            // 
-            this.labelHeader.AutoSize = true;
-            this.labelHeader.BackColor = System.Drawing.Color.Transparent;
-            this.labelHeader.Font = new System.Drawing.Font("Times New Roman", 25.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelHeader.ForeColor = System.Drawing.Color.Black;
-            this.labelHeader.Location = new System.Drawing.Point(134, 28);
-            this.labelHeader.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.labelHeader.Name = "labelHeader";
-            this.labelHeader.Size = new System.Drawing.Size(342, 49);
-            this.labelHeader.TabIndex = 14;
-            this.labelHeader.Text = "Get Started Now!";
-            this.labelHeader.Click += new System.EventHandler(this.labelHeader_Click);
             // 
             // textBoxAlamat
             // 
@@ -338,16 +322,6 @@
             this.radioButtonDriver.UseVisualStyleBackColor = false;
             this.radioButtonDriver.CheckedChanged += new System.EventHandler(this.radioButtonDriver_CheckedChanged);
             // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.Khaki;
-            this.panel2.Controls.Add(this.labelHeader);
-            this.panel2.Location = new System.Drawing.Point(1088, 42);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(617, 107);
-            this.panel2.TabIndex = 34;
-            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
-            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Beige;
@@ -422,6 +396,19 @@
             this.label8.Text = "Gass-Livery";
             this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.Khaki;
+            this.label10.Font = new System.Drawing.Font("Times New Roman", 20F, System.Drawing.FontStyle.Bold);
+            this.label10.ForeColor = System.Drawing.Color.Black;
+            this.label10.Location = new System.Drawing.Point(1088, 42);
+            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(617, 96);
+            this.label10.TabIndex = 79;
+            this.label10.Text = "GET STATED NOW!";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // FormSignUp
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -429,17 +416,15 @@
             this.AutoSize = true;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(1741, 840);
+            this.Controls.Add(this.label10);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel3);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormSignUp";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormSignUp";
             this.Load += new System.EventHandler(this.FormSignUp_Load);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -451,7 +436,6 @@
         #endregion
 
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label labelHeader;
         private System.Windows.Forms.TextBox textBoxAlamat;
         private System.Windows.Forms.Label labelPassword;
         private System.Windows.Forms.TextBox textBoxNama;
@@ -475,8 +459,8 @@
         private System.Windows.Forms.RadioButton radioButtonDriver;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Label label10;
     }
 }

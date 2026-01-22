@@ -99,5 +99,10 @@ namespace ProjectUAS_Database
             frm.ShowDialog();
             this.Hide();
         }
+
+        private void buttonKeluar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

@@ -191,6 +191,7 @@
             this.buttonKeluar.TabIndex = 86;
             this.buttonKeluar.Text = "EXIT";
             this.buttonKeluar.UseVisualStyleBackColor = false;
+            this.buttonKeluar.Click += new System.EventHandler(this.buttonKeluar_Click);
             // 
             // FormAdmin
             // 

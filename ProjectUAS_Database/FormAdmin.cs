@@ -83,5 +83,10 @@ namespace ProjectUAS_Database
                 MessageBox.Show("Error displaying report: " + ex.Message);
             }
         }
+
+        private void buttonKeluar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

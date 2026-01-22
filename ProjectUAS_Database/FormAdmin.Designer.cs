@@ -35,9 +35,9 @@
             this.radioButtonDriverReport = new System.Windows.Forms.RadioButton();
             this.radioButtonDriverCancel = new System.Windows.Forms.RadioButton();
             this.comboBoxAlasanCancel = new System.Windows.Forms.ComboBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dataGridViewData = new System.Windows.Forms.DataGridView();
             this.buttonCari = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewData)).BeginInit();
             this.SuspendLayout();
             // 
             // dateTimePickerWaktuMinimal
@@ -102,20 +102,26 @@
             // comboBoxAlasanCancel
             // 
             this.comboBoxAlasanCancel.FormattingEnabled = true;
+            this.comboBoxAlasanCancel.Items.AddRange(new object[] {
+            "Driver terlalu lama",
+            "Ganti rencana",
+            "Harga mahal",
+            "Salah lokasi",
+            "Other"});
             this.comboBoxAlasanCancel.Location = new System.Drawing.Point(400, 133);
             this.comboBoxAlasanCancel.Name = "comboBoxAlasanCancel";
             this.comboBoxAlasanCancel.Size = new System.Drawing.Size(121, 24);
             this.comboBoxAlasanCancel.TabIndex = 7;
             // 
-            // dataGridView1
+            // dataGridViewData
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(37, 291);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(484, 254);
-            this.dataGridView1.TabIndex = 8;
+            this.dataGridViewData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewData.Location = new System.Drawing.Point(37, 291);
+            this.dataGridViewData.Name = "dataGridViewData";
+            this.dataGridViewData.RowHeadersWidth = 51;
+            this.dataGridViewData.RowTemplate.Height = 24;
+            this.dataGridViewData.Size = new System.Drawing.Size(845, 254);
+            this.dataGridViewData.TabIndex = 8;
             // 
             // buttonCari
             // 
@@ -133,7 +139,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1050, 606);
             this.Controls.Add(this.buttonCari);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.dataGridViewData);
             this.Controls.Add(this.comboBoxAlasanCancel);
             this.Controls.Add(this.radioButtonDriverCancel);
             this.Controls.Add(this.radioButtonDriverReport);
@@ -144,7 +150,7 @@
             this.Name = "FormAdmin";
             this.Text = "FormAdmin";
             this.Load += new System.EventHandler(this.FormAdmin_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewData)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -159,7 +165,7 @@
         private System.Windows.Forms.RadioButton radioButtonDriverReport;
         private System.Windows.Forms.RadioButton radioButtonDriverCancel;
         private System.Windows.Forms.ComboBox comboBoxAlasanCancel;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dataGridViewData;
         private System.Windows.Forms.Button buttonCari;
     }
 }

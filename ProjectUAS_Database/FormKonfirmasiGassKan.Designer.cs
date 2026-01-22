@@ -130,7 +130,7 @@
             this.labelNamaTenan.Location = new System.Drawing.Point(38, 34);
             this.labelNamaTenan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelNamaTenan.Name = "labelNamaTenan";
-            this.labelNamaTenan.Size = new System.Drawing.Size(470, 69);
+            this.labelNamaTenan.Size = new System.Drawing.Size(470, 73);
             this.labelNamaTenan.TabIndex = 78;
             this.labelNamaTenan.Text = "NAMA TENAN";
             this.labelNamaTenan.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

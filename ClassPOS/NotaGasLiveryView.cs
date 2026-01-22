@@ -74,7 +74,37 @@ namespace ClassPOS
 
             return listData;
         }
-        
+        public static List<NotaGasLiveryView> BacaTransaksiSemua(DateTime tglAwal, DateTime tglAkhir)
+        {
+            List<NotaGasLiveryView> listData = new List<NotaGasLiveryView>();
+
+            string sql =
+                "SELECT n.NomorNota, n.WaktuTransaksiAkhir, r.MetodePembayaran, " +
+                "r.TotalHarga, n.Rating, r.JenisLayanan " +
+                "FROM tnotagaslivery n " +
+                "INNER JOIN trequestorder r ON n.IDRequestOrder = r.IDRequestOrder " +
+                "WHERE n.WaktuTransaksiAkhir BETWEEN '" +
+                tglAwal.ToString("yyyy-MM-dd HH:mm:ss") + "' AND '" +
+                tglAkhir.ToString("yyyy-MM-dd HH:mm:ss") + "'";
+
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
+
+            while (dr.Read())
+            {
+                NotaGasLiveryView nota = new NotaGasLiveryView();
+                nota.NomorNota = dr.GetValue(0).ToString();
+                nota.TanggalTransaksi = dr.GetDateTime(1);
+                nota.MetodePembayaran = dr.GetValue(2).ToString();
+                nota.TotalHarga = double.Parse(dr.GetValue(3).ToString());
+                nota.Rating = double.Parse(dr.GetValue(4).ToString());
+                nota.JenisLayanan = dr.GetValue(5).ToString();
+
+                listData.Add(nota);
+            }
+
+            dr.Close();
+            return listData;
+        }
 
     }
 }

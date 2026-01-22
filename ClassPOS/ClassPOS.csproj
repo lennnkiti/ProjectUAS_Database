@@ -58,6 +58,7 @@
     <Compile Include="NotaGasLivery.cs" />
     <Compile Include="NotaGasLiveryView.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RekapUsiaKendaraan.cs" />
     <Compile Include="ReportOrder.cs" />
     <Compile Include="RequestOrder.cs" />
     <Compile Include="RequestOrderView.cs" />

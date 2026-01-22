@@ -14,28 +14,33 @@ namespace ClassPOS
         private double hargaMenu;
         private string deskripsiMenu;
         private Tenan tenan;
+        private string statusMenu;
+
         public MenuMakanan()
         {
             this.IdMenu = "";
             this.NamaMenu = "";
             this.HargaMenu = 0;
         }
-        public MenuMakanan(string idMenu, string namaMenu, double hargaMenu)
+        public MenuMakanan(string idMenu, string namaMenu, double hargaMenu, string deskripsiMenu, string statusMenu)
         {
             this.IdMenu = idMenu;
             this.NamaMenu = namaMenu;
             this.HargaMenu = hargaMenu;
+            this.DeskripsiMenu = deskripsiMenu;
+            this.StatusMenu = statusMenu;
         }
         public string IdMenu { get; set; }
         public string NamaMenu { get => namaMenu; set => namaMenu = value; }
         public double HargaMenu { get => hargaMenu; set => hargaMenu = value; }
         public Tenan Tenan { get => tenan; set => tenan = value; }
         public string DeskripsiMenu { get => deskripsiMenu; set => deskripsiMenu = value; }
+        public string StatusMenu { get => statusMenu; set => statusMenu = value; }
 
         public static List<MenuMakanan> BacaData(string idTenan)
         {
             List<MenuMakanan> listHasil = new List<MenuMakanan>();
-            string perintah = "select kodemenu, namamenu, hargamenu, deskripsi menu from tmenu where KodeTenan = '" + idTenan + "'";
+            string perintah = "select kodemenu, namamenu, hargamenu, deskripsimenu, statusmenu from tmenu where KodeTenan = '" + idTenan + "'";
             
             MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
             while (drHasil.Read())
@@ -44,7 +49,8 @@ namespace ClassPOS
                 string vnamaMenu = drHasil.GetValue(1).ToString();
                 double vhargaMenu = double.Parse(drHasil.GetValue(2).ToString());
                 string vDeskripsiMenu = drHasil.GetValue(3).ToString();
-                MenuMakanan tampung = new MenuMakanan(vidMenu, vnamaMenu, vhargaMenu);
+                string vStatusMenu = drHasil.GetValue(4).ToString();
+                MenuMakanan tampung = new MenuMakanan(vidMenu, vnamaMenu, vhargaMenu, vDeskripsiMenu, vStatusMenu );
                 listHasil.Add(tampung);
             }
             return listHasil;

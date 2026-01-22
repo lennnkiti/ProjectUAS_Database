@@ -26,7 +26,7 @@ namespace ProjectUAS_Database
             Form form = Application.OpenForms["FormGassKan"];
             if (form == null)
             {
-                FormGassKan frmGassKan = new FormGassKan();
+                FormGassKan frmGassKan = new FormGassKan(userLogin);
                 frmGassKan.MdiParent = this.MdiParent;
                 frmGassKan.Show();
             }

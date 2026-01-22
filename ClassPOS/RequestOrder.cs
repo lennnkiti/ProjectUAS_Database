@@ -17,6 +17,7 @@ namespace ClassPOS
         private Driver driver;
         private Kendaraan kendaraan;
         private string metodePembayaran;
+        private Tenan tenan;
 
         private Lokasi lokasiAwal;
         private Lokasi lokasiAkhir;
@@ -71,6 +72,7 @@ namespace ClassPOS
         public Driver Driver { get => driver; set => driver = value; }
         public Kendaraan Kendaraan { get => kendaraan; set => kendaraan = value; }
         public string MetodePembayaran { get => metodePembayaran; set => metodePembayaran = value; }
+        public Tenan Tenan { get => tenan; set => tenan = value; }
 
         public static void TambahData(RequestOrder objekTambah)
         {
@@ -95,7 +97,7 @@ namespace ClassPOS
             {
                 motorBaru = "0";
             }
-            string perintah = $"INSERT INTO trequestorder(IDRequestOrder, IdUser, JenisLayanan, LokasiAwal, LokasiAkhir, WaktuRequest, StatusRequest, JarakKM, TotalHarga, MetodePembayaran, DriverWanita, MotorBaru) " +
+            string perintah = $"INSERT INTO trequestorder(IDRequestOrder, IdUser, JenisLayanan, LokasiAwal, LokasiAkhir, WaktuRequest, StatusRequest, JarakKM, TotalHarga, MetodePembayaran, DriverWanita, MotorBaru, KodeTenan) " +
                          "VALUES ('" + objekTambah.IdRequestOrder + "', '" +
                                        objekTambah.Pemesan.UserID + "', '" +
                                        objekTambah.JenisLayanan + "', '" +
@@ -107,7 +109,8 @@ namespace ClassPOS
                                        objekTambah.TotalHarga + "', '" +
                                        objekTambah.MetodePembayaran + "', " +
                                     wanita + ", " +
-                                    motorBaru + ")";
+                                    motorBaru + ", " +
+                                    (objekTambah.Tenan == null ? "NULL" : "'" + objekTambah.Tenan.IdTenan + "'") + ")";
             Koneksi.JalankanPerintahDML(perintah);
             
             // 2. Jalankan perintah melalui class Koneksi
@@ -221,7 +224,7 @@ namespace ClassPOS
             return R * c;
         }
 
-        public static double HitungHargaJarak(double jarak, DateTime waktu)
+        public static double HitungHargaJarakGassRide(double jarak, DateTime waktu)
         {
             TimeSpan t = waktu.TimeOfDay;
 
@@ -234,12 +237,12 @@ namespace ClassPOS
 
             return jarak * 1000;
         }
-        public void HitungTotalHarga()
+        public void HitungTotalHargaGassRide()
         {
             double jarak = HitungJarak(this.LokasiAwal, this.LokasiAkhir);
             this.JarakKM = Math.Round(jarak, 2);
 
-            double hargaJarak = HitungHargaJarak(jarak, this.WaktuOrder);
+            double hargaJarak = HitungHargaJarakGassRide(jarak, this.WaktuOrder);
 
             double tambahan = 0;
             if (this.IsRequestWanita) tambahan += 1500;
@@ -263,6 +266,32 @@ namespace ClassPOS
                 " WHERE IdUser = '" + user.UserID + "'";
 
         Koneksi.JalankanPerintahDML(sql);
+        }
+
+        public static double HitungHargaJarakGassKan(double jarak, DateTime waktu)
+        {
+            TimeSpan t = waktu.TimeOfDay;
+
+            bool jamSibuk =
+                (t >= new TimeSpan(11, 0, 0) && t < new TimeSpan(13, 0, 59)) ||
+                (t >= new TimeSpan(17, 0, 0) && t < new TimeSpan(19, 0, 59));
+
+            if (jamSibuk)
+                return jarak * 1500;
+
+            return jarak * 750;
+        }
+        public void HitungTotalHargaGassKan(double totalMakanan)
+        {
+            double jarak = HitungJarak(this.LokasiAwal, this.LokasiAkhir);
+            this.JarakKM = Math.Round(jarak, 2);
+
+            double hargaJarak = HitungHargaJarakGassKan(jarak, this.WaktuOrder);
+
+            double totalMentah = hargaJarak + totalMakanan;
+
+            // 🔥 BULATKAN KE ATAS KELIPATAN 500
+            this.TotalHarga = Math.Ceiling(totalMentah / 1000) * 1000;
         }
     }
 }

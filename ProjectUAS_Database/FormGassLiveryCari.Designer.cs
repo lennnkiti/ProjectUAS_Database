@@ -1,6 +1,6 @@
 ﻿namespace ProjectUAS_Database
 {
-    partial class FormGassRideCari
+    partial class FormGassLiveryCari
     {
         /// <summary>
         /// Required designer variable.

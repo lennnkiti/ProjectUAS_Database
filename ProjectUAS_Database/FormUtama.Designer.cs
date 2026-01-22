@@ -37,8 +37,6 @@
             this.labelSaldo = new System.Windows.Forms.Label();
             this.labelPoin = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.buttonGassMon = new System.Windows.Forms.Button();
-            this.buttonTopUp = new System.Windows.Forms.Button();
             this.labelHi = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.labelNama = new System.Windows.Forms.Label();
@@ -46,24 +44,16 @@
             this.label7 = new System.Windows.Forms.Label();
             this.buttonHistory = new System.Windows.Forms.Button();
             this.buttonDapatDriver = new System.Windows.Forms.Button();
+            this.buttonGassMon = new System.Windows.Forms.Button();
+            this.buttonTopUp = new System.Windows.Forms.Button();
             this.buttonGassSend = new System.Windows.Forms.Button();
             this.buttonGassKan = new System.Windows.Forms.Button();
             this.buttonGassRide = new System.Windows.Forms.Button();
             pictureBox1 = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = global::ProjectUAS_Database.Properties.Resources.wallet;
-            pictureBox1.Location = new System.Drawing.Point(37, 31);
-            pictureBox1.Margin = new System.Windows.Forms.Padding(4);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new System.Drawing.Size(67, 61);
-            pictureBox1.TabIndex = 14;
-            pictureBox1.TabStop = false;
             // 
             // label1
             // 
@@ -162,30 +152,6 @@
             this.panel1.Size = new System.Drawing.Size(573, 126);
             this.panel1.TabIndex = 11;
             // 
-            // buttonGassMon
-            // 
-            this.buttonGassMon.BackColor = System.Drawing.Color.SkyBlue;
-            this.buttonGassMon.Image = global::ProjectUAS_Database.Properties.Resources.Gass_Mon;
-            this.buttonGassMon.Location = new System.Drawing.Point(364, 18);
-            this.buttonGassMon.Margin = new System.Windows.Forms.Padding(4);
-            this.buttonGassMon.Name = "buttonGassMon";
-            this.buttonGassMon.Size = new System.Drawing.Size(67, 61);
-            this.buttonGassMon.TabIndex = 10;
-            this.buttonGassMon.UseVisualStyleBackColor = false;
-            this.buttonGassMon.Click += new System.EventHandler(this.buttonGassMon_Click);
-            // 
-            // buttonTopUp
-            // 
-            this.buttonTopUp.BackColor = System.Drawing.Color.SkyBlue;
-            this.buttonTopUp.Image = global::ProjectUAS_Database.Properties.Resources.plus;
-            this.buttonTopUp.Location = new System.Drawing.Point(473, 18);
-            this.buttonTopUp.Margin = new System.Windows.Forms.Padding(4);
-            this.buttonTopUp.Name = "buttonTopUp";
-            this.buttonTopUp.Size = new System.Drawing.Size(67, 61);
-            this.buttonTopUp.TabIndex = 9;
-            this.buttonTopUp.UseVisualStyleBackColor = false;
-            this.buttonTopUp.Click += new System.EventHandler(this.buttonTopUp_Click);
-            // 
             // labelHi
             // 
             this.labelHi.AutoSize = true;
@@ -269,6 +235,40 @@
             this.buttonDapatDriver.UseVisualStyleBackColor = false;
             this.buttonDapatDriver.Click += new System.EventHandler(this.buttonDapatDriver_Click);
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = global::ProjectUAS_Database.Properties.Resources.wallet;
+            pictureBox1.Location = new System.Drawing.Point(37, 31);
+            pictureBox1.Margin = new System.Windows.Forms.Padding(4);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new System.Drawing.Size(67, 61);
+            pictureBox1.TabIndex = 14;
+            pictureBox1.TabStop = false;
+            // 
+            // buttonGassMon
+            // 
+            this.buttonGassMon.BackColor = System.Drawing.Color.SkyBlue;
+            this.buttonGassMon.Image = global::ProjectUAS_Database.Properties.Resources.Gass_Mon;
+            this.buttonGassMon.Location = new System.Drawing.Point(364, 18);
+            this.buttonGassMon.Margin = new System.Windows.Forms.Padding(4);
+            this.buttonGassMon.Name = "buttonGassMon";
+            this.buttonGassMon.Size = new System.Drawing.Size(67, 61);
+            this.buttonGassMon.TabIndex = 10;
+            this.buttonGassMon.UseVisualStyleBackColor = false;
+            this.buttonGassMon.Click += new System.EventHandler(this.buttonGassMon_Click);
+            // 
+            // buttonTopUp
+            // 
+            this.buttonTopUp.BackColor = System.Drawing.Color.SkyBlue;
+            this.buttonTopUp.Image = global::ProjectUAS_Database.Properties.Resources.plus;
+            this.buttonTopUp.Location = new System.Drawing.Point(473, 18);
+            this.buttonTopUp.Margin = new System.Windows.Forms.Padding(4);
+            this.buttonTopUp.Name = "buttonTopUp";
+            this.buttonTopUp.Size = new System.Drawing.Size(67, 61);
+            this.buttonTopUp.TabIndex = 9;
+            this.buttonTopUp.UseVisualStyleBackColor = false;
+            this.buttonTopUp.Click += new System.EventHandler(this.buttonTopUp_Click);
+            // 
             // buttonGassSend
             // 
             this.buttonGassSend.BackColor = System.Drawing.Color.Khaki;
@@ -298,7 +298,7 @@
             this.buttonGassRide.BackColor = System.Drawing.Color.Khaki;
             this.buttonGassRide.ForeColor = System.Drawing.SystemColors.ControlText;
             this.buttonGassRide.Image = global::ProjectUAS_Database.Properties.Resources.scooter;
-            this.buttonGassRide.Location = new System.Drawing.Point(58, 188);
+            this.buttonGassRide.Location = new System.Drawing.Point(60, 188);
             this.buttonGassRide.Margin = new System.Windows.Forms.Padding(4);
             this.buttonGassRide.Name = "buttonGassRide";
             this.buttonGassRide.Size = new System.Drawing.Size(133, 123);
@@ -331,11 +331,11 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MainForm";
             this.Load += new System.EventHandler(this.FormUtama_Load);
-            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

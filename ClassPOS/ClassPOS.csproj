@@ -46,7 +46,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CancelOrder.cs" />
+    <Compile Include="DetailNotaGasKan.cs" />
     <Compile Include="DetailNotaGasRide.cs" />
+    <Compile Include="DetailPesanan.cs" />
     <Compile Include="Driver.cs" />
     <Compile Include="Kendaraan.cs" />
     <Compile Include="Koneksi.cs" />

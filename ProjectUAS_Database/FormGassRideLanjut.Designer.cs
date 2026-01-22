@@ -96,6 +96,7 @@
             this.dateTimePickerJamJemput.ShowUpDown = true;
             this.dateTimePickerJamJemput.Size = new System.Drawing.Size(277, 22);
             this.dateTimePickerJamJemput.TabIndex = 28;
+            this.dateTimePickerJamJemput.ValueChanged += new System.EventHandler(this.dateTimePickerJamJemput_ValueChanged);
             // 
             // label9
             // 

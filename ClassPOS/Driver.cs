@@ -84,14 +84,27 @@ namespace ClassPOS
         }
         public static void UpdateRating(string kodeDriver, int ratingBaru)
         {
-            string sql =
-                "UPDATE tdriver SET " +
-                "RatingTotal = RatingTotal + " + ratingBaru + ", " +
-                "JumlahRating = JumlahRating + 1, " +
-                "RatingDriver = (RatingTotal + " + ratingBaru + ") / (JumlahRating + 1) " +
-                "WHERE KodeDriver = '" + kodeDriver + "'";
+            // Hitung rata-rata baru dari tabel history (NotaGasLivery)
+            string sqlAvg =
+                "SELECT AVG(n.Rating) FROM tnotagaslivery n " +
+                "INNER JOIN trequestorder r ON n.IDRequestOrder = r.IDRequestOrder " +
+                "INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan " +
+                "WHERE k.KodeDriver = '" + kodeDriver + "'";
 
-            Koneksi.JalankanPerintahDML(sql);
+            double rata2 = 0;
+            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sqlAvg);
+            if (dr.Read() && dr[0] != DBNull.Value)
+            {
+                rata2 = Convert.ToDouble(dr[0]);
+            }
+            dr.Close();
+
+            // Update tabel Driver
+            string sqlUpdate =
+                "UPDATE tdriver SET RatingDriver = " + rata2.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                " WHERE KodeDriver = '" + kodeDriver + "'";
+
+            Koneksi.JalankanPerintahDML(sqlUpdate);
         }
 
         public static double AmbilSaldo(string idDriver)

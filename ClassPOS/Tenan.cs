@@ -1,101 +1,107 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ClassPOS;
 using MySql.Data.MySqlClient;
+using System;
+using System.Collections.Generic;
 
-namespace ClassPOS
+public class Tenan
 {
-    public class Tenan
+    private string idTenan;
+    private string namaTenan;
+    private double ratingTenan;
+    private Lokasi lokasiTenan; 
+
+    public Tenan()
     {
-        private string idTenan;
-        private string namaTenan;
-        private double ratingTenan;
-        private string lokasiTenan;
-        private double latitudeTenan;
-        private double longitudeTenan;
+        IdTenan = "";
+        NamaTenan = "";
+        RatingTenan = 0;
+        LokasiTenan = new Lokasi();
+    }
 
-        public Tenan()
+    public Tenan(string idTenan, string namaTenan, double rating, Lokasi lokasi)
+    {
+        IdTenan = idTenan;
+        NamaTenan = namaTenan;
+        RatingTenan = rating;
+        LokasiTenan = lokasi;
+    }
+
+    public string IdTenan { get => idTenan; set => idTenan = value; }
+    public string NamaTenan { get => namaTenan; set => namaTenan = value; }
+    public double RatingTenan { get => ratingTenan; set => ratingTenan = value; }
+    public Lokasi LokasiTenan { get => lokasiTenan; set => lokasiTenan = value; }
+
+    public static List<Tenan> BacaData(string kolom = "", string nilai = "")
+    {
+        List<Tenan> listHasil = new List<Tenan>();
+        string perintah;
+
+        if (kolom == "")
         {
-            this.IdTenan = "";
-            this.NamaTenan = "";
-            this.RatingTenan = 0;
-            this.LokasiTenan = "";
-            this.LatitudeTenan = 0;
-            this.LongitudeTenan = 0;
+            perintah =
+                "SELECT t.KodeTenan, t.NamaTenan, t.RatingTenan, " +
+                "l.IdLokasi, l.NamaLokasi, l.Latitude, l.Longitude " +
+                "FROM ttenan t INNER JOIN tlokasi l ON t.IdLokasi = l.IdLokasi";
         }
-        public Tenan(string idTenan, string namaTenan, double ratingTenan, string lokasiTenan, double latitude, double longitude)
+        else
         {
-            this.IdTenan = idTenan;
-            this.NamaTenan = namaTenan;
-            this.RatingTenan = ratingTenan;
-            this.LokasiTenan = lokasiTenan;
-            this.LatitudeTenan = latitude;
-            this.LongitudeTenan = longitude;
+            perintah =
+                "SELECT t.KodeTenan, t.NamaTenan, t.RatingTenan, " +
+                "l.IdLokasi, l.NamaLokasi, l.Latitude, l.Longitude " +
+                "FROM ttenan t INNER JOIN tlokasi l ON t.IdLokasi = l.IdLokasi " +
+                $"WHERE {kolom} LIKE '%{nilai}%'";
         }
 
-        public string IdTenan { get => idTenan; set => idTenan = value; }
-        public string NamaTenan { get => namaTenan; set => namaTenan = value; }
-        public double RatingTenan { get => ratingTenan; set => ratingTenan = value; }
-        public string LokasiTenan { get => lokasiTenan; set => lokasiTenan = value; }
-        public double LatitudeTenan { get => latitudeTenan; set => latitudeTenan = value; }
-        public double LongitudeTenan { get => longitudeTenan; set => longitudeTenan = value; }
+        MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
 
-        public static List<Tenan> BacaData(string kolom, string nilai)
+        while (dr.Read())
         {
-            List<Tenan> listHasil = new List<Tenan>();
-            string perintah;
+            Lokasi lokasi = new Lokasi(
+                dr.GetValue(3).ToString(),
+                dr.GetValue(4).ToString(),
+                double.Parse(dr.GetValue(5).ToString()),
+                double.Parse(dr.GetValue(6).ToString())
+            );
 
-            if (kolom == "")
-            {
-                perintah = "SELECT * FROM ttenan";
-            }
-            else
-            {
-                perintah = "SELECT * FROM ttenan WHERE " + kolom +
-                      " LIKE '%" + nilai + "%'";
-            }
+            Tenan tenan = new Tenan(
+                dr.GetValue(0).ToString(),
+                dr.GetValue(1).ToString(),
+                double.Parse(dr.GetValue(2).ToString()),
+                lokasi
+            );
 
-            MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
-            while (drHasil.Read())
-            {
-                Tenan tenan  = new Tenan();
-                tenan.IdTenan = drHasil.GetValue(0).ToString();
-                tenan.NamaTenan = drHasil.GetValue(1).ToString();
-                tenan.RatingTenan = double.Parse(drHasil.GetValue(2).ToString());
-                tenan.LokasiTenan = drHasil.GetValue(3).ToString();
-                tenan.LatitudeTenan = double.Parse(drHasil.GetValue(4).ToString());
-                tenan.LongitudeTenan = double.Parse(drHasil.GetValue(5).ToString());
-                listHasil.Add(tenan);
-            }
-            drHasil.Close();
-            return listHasil;
+            listHasil.Add(tenan);
         }
-        public static void TambahData(Tenan objekTambah)
+
+        dr.Close();
+        return listHasil;
+    }
+
+    public static void TambahData(Tenan objekTambah)
+    {
+        string perintah =
+            "INSERT INTO ttenan (IdTenan, NamaTenan, RatingTenan, IdLokasi) VALUES (" +
+            $"'{objekTambah.IdTenan}', " +
+            $"'{objekTambah.NamaTenan}', " +
+            $"{objekTambah.RatingTenan}, " +
+            $"'{objekTambah.LokasiTenan.IdLokasi}')";
+
+        Koneksi.JalankanPerintahDML(perintah);
+    }
+
+    public static string GenerateIdTenan()
+    {
+        string idBaru = "01";
+        string perintah = "SELECT MAX(IdTenan) FROM ttenan";
+        MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
+
+        if (dr.Read() && dr[0] != DBNull.Value)
         {
-            string perintah = $"INSERT INTO ttenan (KodeTenan, NamaTenan, RatingTenan, LokasiTenan, LatitudeTenan, LongitudeTenan) " +
-                              $"VALUES ('{objekTambah.IdTenan}', '{objekTambah.NamaTenan}', '{objekTambah.RatingTenan}', " +
-                              $"'{objekTambah.LokasiTenan}', {objekTambah.LatitudeTenan}, {objekTambah.LongitudeTenan})";
-
-            Koneksi.JalankanPerintahDML(perintah);
+            int nomor = int.Parse(dr.GetString(0)) + 1;
+            idBaru = nomor.ToString("D2");
         }
-        public static string GenerateIdTenan()
-        {
-            string idBaru = "01";
-            string perintah = "SELECT MAX(KodeTenan) FROM ttenan";
-            MySqlDataReader drHasil = Koneksi.JalankanPerintahSelect(perintah);
 
-            if (drHasil.Read() && drHasil[0] != DBNull.Value)
-            {
-                string kodeLama = drHasil.GetString(0);
-                // Pastikan kodeLama cuma angka sebelum di-parse
-                int lastNumber = int.Parse(kodeLama);
-                lastNumber++;
-                idBaru = lastNumber.ToString("D2");
-            }
-            drHasil.Close(); 
-            return idBaru;
-        }
+        dr.Close();
+        return idBaru;
     }
 }

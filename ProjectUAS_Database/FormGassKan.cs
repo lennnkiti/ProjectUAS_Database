@@ -13,9 +13,11 @@ namespace ProjectUAS_Database
 {
     public partial class FormGassKan: Form
     {
-        public FormGassKan()
+        public User userLogin;
+        public FormGassKan(User user)
         {
             InitializeComponent();
+            this.userLogin = user;
         }
         public Tenan tenan;
         private void buttonKembali_Click(object sender, EventArgs e)
@@ -52,10 +54,16 @@ namespace ProjectUAS_Database
         {
             if (e.ColumnIndex == dataGridViewTenan.Columns["btnPesan"].Index)
             {
-                FormTenanDipilih formTenanDipilih = new FormTenanDipilih(tenan);
-                formTenanDipilih.ShowDialog();
+                if (e.RowIndex >= 0 && e.ColumnIndex == dataGridViewTenan.Columns["btnPesan"].Index)
+                {
+                    // Ambil object Tenan utuh dari DataBoundItem
+                    Tenan t = (Tenan)dataGridViewTenan.Rows[e.RowIndex].DataBoundItem;
 
-
+                    // Pindah ke Form Menu
+                    FormKonfirmasiGassKan frm = new FormKonfirmasiGassKan(t, userLogin);
+                    frm.Show();
+                    this.Hide();
+                }
             }
         }
 

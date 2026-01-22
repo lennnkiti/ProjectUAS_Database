@@ -89,12 +89,17 @@ namespace ProjectUAS_Database
             requestOrder.IsRequestWanita = checkBoxWanita.Checked;
             requestOrder.IsRequestMotorBaru = checkBoxMotorBaru.Checked;
 
-            FormGassRideCari frm = new FormGassRideCari(requestOrder, userLogin);
+            FormGassLiveryCari frm = new FormGassLiveryCari(requestOrder, userLogin);
             frm.ShowDialog();
             this.Hide();
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void dateTimePickerJamJemput_ValueChanged(object sender, EventArgs e)
         {
 
         }

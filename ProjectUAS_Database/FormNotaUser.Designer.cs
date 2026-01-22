@@ -71,7 +71,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(712, 73);
             this.label3.TabIndex = 77;
-            this.label3.Text = "DAFTAR NOTA JUAL";
+            this.label3.Text = "NOTA";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelNomorNota

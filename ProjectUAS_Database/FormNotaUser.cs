@@ -26,7 +26,28 @@ namespace ProjectUAS_Database
             labelTanggal.Text = notaGasLivery.WaktuSelesai.ToString("dd MMMM yyyy");
             labelMethodPembayaran.Text = notaGasLivery.MetodePembayaran;
             labelTotalHarga.Text = "Rp " + notaGasLivery.TotalHarga.ToString("N0");
-            
+
+            if (notaGasLivery.Request.IsRequestWanita == true)
+            {
+                labelBiayaPermintaanDW.Visible = true;
+                labelNilaiDW.Visible = true;
+            }
+            else
+            {
+                labelBiayaPermintaanDW.Visible = false;
+                labelNilaiDW.Visible = false;
+            }
+
+            if (notaGasLivery.Request.IsRequestMotorBaru == true)
+            {
+                labelPermintaanMB.Visible = true;
+                labelNilaiMB.Visible = true;
+            }
+            else
+            {
+                labelPermintaanMB.Visible = false;
+                labelNilaiMB.Visible = false;
+            }
         }
 
         private void btnLihatDetail_Click(object sender, EventArgs e)
@@ -36,5 +57,14 @@ namespace ProjectUAS_Database
             frm.ShowDialog();
         }
 
+        private void buttonKeluar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

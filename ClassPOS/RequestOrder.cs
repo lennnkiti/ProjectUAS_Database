@@ -154,7 +154,7 @@ namespace ClassPOS
         {
             RequestOrder r = null;
 
-            string perintah = @"SELECT r.IDRequestOrder, r.JarakKM, r.TotalHarga, r.StatusRequest, u.IdUser, u.Nama, d.RatingDriver, d.KodeDriver, k.MerkKendaraan, k.PlatNomor, k.TahunProduksi, l1.NamaLokasi AS LokasiAwal, l2.NamaLokasi AS LokasiAkhir FROM trequestorder r
+            string perintah = @"SELECT r.IDRequestOrder, r.JarakKM, r.TotalHarga, r.StatusRequest, u.IdUser, u.Nama, d.RatingDriver, d.KodeDriver, k.MerkKendaraan, k.PlatNomor, k.TahunProduksi, l1.NamaLokasi AS LokasiAwal, l2.NamaLokasi AS LokasiAkhir, r.DriverWanita, r.MotorBaru, r.MetodePembayaran FROM trequestorder r
     INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan
     INNER JOIN tdriver d ON k.KodeDriver = d.KodeDriver
     INNER JOIN tuser u ON d.IdUser = u.IdUser
@@ -193,6 +193,11 @@ namespace ClassPOS
 
                 r.LokasiAkhir = new Lokasi();
                 r.LokasiAkhir.NamaLokasi = dr.GetValue(12).ToString();
+
+                r.IsRequestWanita = dr.GetValue(13).ToString() == "1" || dr.GetValue(13).ToString() == "True";
+                r.IsRequestMotorBaru = dr.GetValue(14).ToString() == "1" || dr.GetValue(14).ToString() == "True";
+
+                r.MetodePembayaran = dr.GetValue(15).ToString();
             }
 
             return r;

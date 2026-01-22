@@ -40,7 +40,10 @@ namespace ProjectUAS_Database
             else
             {
                 int rating = int.Parse(comboBoxRating.SelectedItem.ToString());
-                NotaGasLivery.TambahData(NotaGasLivery.GenerateNomorNota(), requestOrder.IdRequestOrder, rating);
+                
+                string noNotaBaru = NotaGasLivery.GenerateNomorNota();
+
+                NotaGasLivery.TambahData(noNotaBaru, requestOrder.IdRequestOrder, rating);
 
                 RequestOrder.SelesaikanPesanan(requestOrder.IdRequestOrder);
 
@@ -52,10 +55,21 @@ namespace ProjectUAS_Database
 
                 MessageBox.Show("Terima kasih telah memberikan rating!");
 
-                
+                NotaGasLivery notaObjek = new NotaGasLivery();
+                notaObjek.NomorNota = noNotaBaru;
+                notaObjek.WaktuSelesai = DateTime.Now;
+                notaObjek.TotalHarga = requestOrder.TotalHarga;
+                notaObjek.MetodePembayaran = requestOrder.MetodePembayaran;
+                notaObjek.Request = requestOrder;
+
+                FormNotaUser formNota = new FormNotaUser(notaObjek);
+                formNota.userLogin = this.userLogin;
+                formNota.Show();
 
                 this.Close();
             }
+
+
         }
 
         private void label1_Click(object sender, EventArgs e)

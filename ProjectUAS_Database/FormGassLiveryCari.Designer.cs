@@ -58,14 +58,12 @@
             this.labelJarak = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.buttonKembali = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
-            this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -382,11 +380,11 @@
             // 
             this.labelLokasiTujuan.AutoSize = true;
             this.labelLokasiTujuan.BackColor = System.Drawing.Color.Beige;
-            this.labelLokasiTujuan.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.labelLokasiTujuan.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.labelLokasiTujuan.Location = new System.Drawing.Point(295, 114);
             this.labelLokasiTujuan.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelLokasiTujuan.Name = "labelLokasiTujuan";
-            this.labelLokasiTujuan.Size = new System.Drawing.Size(225, 28);
+            this.labelLokasiTujuan.Size = new System.Drawing.Size(244, 25);
             this.labelLokasiTujuan.TabIndex = 66;
             this.labelLokasiTujuan.Text = "Ciputra World Surabaya";
             // 
@@ -453,29 +451,6 @@
             this.buttonKembali.UseVisualStyleBackColor = false;
             this.buttonKembali.Click += new System.EventHandler(this.buttonKembali_Click);
             // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.Khaki;
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Location = new System.Drawing.Point(51, 28);
-            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(609, 66);
-            this.panel1.TabIndex = 65;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Khaki;
-            this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(135, 17);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(352, 32);
-            this.label2.TabIndex = 23;
-            this.label2.Text = "BE SAFE ON YOUR TRIP!";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.Beige;
@@ -517,14 +492,27 @@
             this.label1.TabIndex = 69;
             this.label1.Text = "Lokasi Awal :";
             // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.Khaki;
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(51, 24);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(609, 73);
+            this.label2.TabIndex = 78;
+            this.label2.Text = "Be Safe On Your Trip!";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // FormGassLiveryCari
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(707, 790);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.buttonKembali);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.buttonPesan);
@@ -539,8 +527,6 @@
             this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.ResumeLayout(false);
@@ -579,10 +565,9 @@
         private System.Windows.Forms.RadioButton radioButtonPoin;
         private System.Windows.Forms.Label labelNamaUser;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
     }
 }

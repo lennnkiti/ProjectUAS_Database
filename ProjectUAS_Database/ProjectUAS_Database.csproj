@@ -87,6 +87,12 @@
     <Compile Include="FormGassKan.Designer.cs">
       <DependentUpon>FormGassKan.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormGassMon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormGassMon.Designer.cs">
+      <DependentUpon>FormGassMon.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormKonfirmasiGassKan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -175,6 +181,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormGassKan.resx">
       <DependentUpon>FormGassKan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormGassMon.resx">
+      <DependentUpon>FormGassMon.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormKonfirmasiGassKan.resx">
       <DependentUpon>FormKonfirmasiGassKan.cs</DependentUpon>

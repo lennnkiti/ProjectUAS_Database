@@ -43,10 +43,8 @@
             this.comboBoxTitikTujuan = new System.Windows.Forms.ComboBox();
             this.buttonKembali = new System.Windows.Forms.Button();
             this.buttonLanjut = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
-            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -244,27 +242,17 @@
             this.buttonLanjut.UseVisualStyleBackColor = false;
             this.buttonLanjut.Click += new System.EventHandler(this.buttonLanjut_Click);
             // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.Khaki;
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Location = new System.Drawing.Point(34, 29);
-            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(573, 66);
-            this.panel1.TabIndex = 66;
-            // 
             // label3
             // 
-            this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Khaki;
             this.label3.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
-            this.label3.Location = new System.Drawing.Point(28, 17);
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(34, 26);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(517, 32);
-            this.label3.TabIndex = 23;
-            this.label3.Text = "WHERE DO YOU WANNA GO TODAY?";
+            this.label3.Size = new System.Drawing.Size(573, 73);
+            this.label3.TabIndex = 78;
+            this.label3.Text = "Where Do You Wanna Go Today?";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FormGassRideLanjut
@@ -273,7 +261,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(644, 506);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.buttonLanjut);
             this.Controls.Add(this.buttonKembali);
@@ -286,8 +274,6 @@
             this.Load += new System.EventHandler(this.FormGassRideLanjut_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -308,7 +294,6 @@
         private System.Windows.Forms.CheckBox checkBoxMotorBaru;
         private System.Windows.Forms.CheckBox checkBoxBukanWanita;
         private System.Windows.Forms.CheckBox checkBoxWanita;
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label3;
     }
 }

@@ -28,34 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label2 = new System.Windows.Forms.Label();
             this.buttonSelesai = new System.Windows.Forms.Button();
             this.comboBoxRating = new System.Windows.Forms.ComboBox();
             this.buttonReport = new System.Windows.Forms.Button();
             this.labelMerkKendaraan = new System.Windows.Forms.Label();
             this.labelPlatNomor = new System.Windows.Forms.Label();
             this.labelNamaDriver = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.labelMerk = new System.Windows.Forms.Label();
             this.labelPlat = new System.Windows.Forms.Label();
             this.labelNama = new System.Windows.Forms.Label();
-            this.panel1.SuspendLayout();
+            this.label3 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Khaki;
-            this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(168, 17);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(122, 32);
-            this.label2.TabIndex = 23;
-            this.label2.Text = "RATING";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // buttonSelesai
             // 
@@ -101,41 +86,32 @@
             // labelMerkKendaraan
             // 
             this.labelMerkKendaraan.AutoSize = true;
-            this.labelMerkKendaraan.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.labelMerkKendaraan.Location = new System.Drawing.Point(249, 110);
+            this.labelMerkKendaraan.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.labelMerkKendaraan.Location = new System.Drawing.Point(258, 110);
             this.labelMerkKendaraan.Name = "labelMerkKendaraan";
-            this.labelMerkKendaraan.Size = new System.Drawing.Size(186, 32);
+            this.labelMerkKendaraan.Size = new System.Drawing.Size(154, 28);
             this.labelMerkKendaraan.TabIndex = 45;
             this.labelMerkKendaraan.Text = "merkkendaraan";
             // 
             // labelPlatNomor
             // 
             this.labelPlatNomor.AutoSize = true;
-            this.labelPlatNomor.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.labelPlatNomor.Location = new System.Drawing.Point(249, 64);
+            this.labelPlatNomor.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.labelPlatNomor.Location = new System.Drawing.Point(258, 64);
             this.labelPlatNomor.Name = "labelPlatNomor";
-            this.labelPlatNomor.Size = new System.Drawing.Size(128, 32);
+            this.labelPlatNomor.Size = new System.Drawing.Size(107, 28);
             this.labelPlatNomor.TabIndex = 44;
             this.labelPlatNomor.Text = "platnomor";
             // 
             // labelNamaDriver
             // 
             this.labelNamaDriver.AutoSize = true;
-            this.labelNamaDriver.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
-            this.labelNamaDriver.Location = new System.Drawing.Point(249, 19);
+            this.labelNamaDriver.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.labelNamaDriver.Location = new System.Drawing.Point(258, 19);
             this.labelNamaDriver.Name = "labelNamaDriver";
-            this.labelNamaDriver.Size = new System.Drawing.Size(138, 32);
+            this.labelNamaDriver.Size = new System.Drawing.Size(114, 28);
             this.labelNamaDriver.TabIndex = 43;
             this.labelNamaDriver.Text = "namadriver";
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.Khaki;
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Location = new System.Drawing.Point(46, 31);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(459, 67);
-            this.panel1.TabIndex = 46;
             // 
             // panel2
             // 
@@ -155,20 +131,20 @@
             // labelMerk
             // 
             this.labelMerk.AutoSize = true;
-            this.labelMerk.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.labelMerk.Location = new System.Drawing.Point(23, 110);
+            this.labelMerk.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.labelMerk.Location = new System.Drawing.Point(53, 110);
             this.labelMerk.Name = "labelMerk";
-            this.labelMerk.Size = new System.Drawing.Size(214, 31);
+            this.labelMerk.Size = new System.Drawing.Size(179, 28);
             this.labelMerk.TabIndex = 48;
             this.labelMerk.Text = "Merk Kendaraan :";
             // 
             // labelPlat
             // 
             this.labelPlat.AutoSize = true;
-            this.labelPlat.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.labelPlat.Location = new System.Drawing.Point(78, 65);
+            this.labelPlat.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.labelPlat.Location = new System.Drawing.Point(100, 65);
             this.labelPlat.Name = "labelPlat";
-            this.labelPlat.Size = new System.Drawing.Size(159, 31);
+            this.labelPlat.Size = new System.Drawing.Size(132, 28);
             this.labelPlat.TabIndex = 47;
             this.labelPlat.Text = "Plat Nomor :";
             this.labelPlat.Click += new System.EventHandler(this.label3_Click);
@@ -176,21 +152,34 @@
             // labelNama
             // 
             this.labelNama.AutoSize = true;
-            this.labelNama.Font = new System.Drawing.Font("Segoe UI Black", 13.8F, System.Drawing.FontStyle.Bold);
-            this.labelNama.Location = new System.Drawing.Point(66, 20);
+            this.labelNama.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.labelNama.Location = new System.Drawing.Point(88, 20);
             this.labelNama.Name = "labelNama";
-            this.labelNama.Size = new System.Drawing.Size(171, 31);
+            this.labelNama.Size = new System.Drawing.Size(144, 28);
             this.labelNama.TabIndex = 46;
             this.labelNama.Text = "Nama Driver :";
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Khaki;
+            this.label3.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(46, 29);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(459, 73);
+            this.label3.TabIndex = 78;
+            this.label3.Text = "RATING";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FormBeriRating
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.ClientSize = new System.Drawing.Size(564, 438);
+            this.ClientSize = new System.Drawing.Size(555, 428);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.buttonReport);
             this.Controls.Add(this.buttonSelesai);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -200,8 +189,6 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormBeriRating";
             this.Load += new System.EventHandler(this.FormBeriRating_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.ResumeLayout(false);
@@ -209,17 +196,16 @@
         }
 
         #endregion
-        private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button buttonSelesai;
         private System.Windows.Forms.ComboBox comboBoxRating;
         private System.Windows.Forms.Button buttonReport;
         private System.Windows.Forms.Label labelMerkKendaraan;
         private System.Windows.Forms.Label labelPlatNomor;
         private System.Windows.Forms.Label labelNamaDriver;
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label labelPlat;
         private System.Windows.Forms.Label labelNama;
         private System.Windows.Forms.Label labelMerk;
+        private System.Windows.Forms.Label label3;
     }
 }

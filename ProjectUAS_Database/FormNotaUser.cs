@@ -50,13 +50,6 @@ namespace ProjectUAS_Database
             }
         }
 
-        private void btnLihatDetail_Click(object sender, EventArgs e)
-        {
-            FormDetailNotaPesanan frm = new FormDetailNotaPesanan(userLogin.UserID);
-            frm.Owner = this;
-            frm.ShowDialog();
-        }
-
         private void buttonKeluar_Click(object sender, EventArgs e)
         {
             this.Close();

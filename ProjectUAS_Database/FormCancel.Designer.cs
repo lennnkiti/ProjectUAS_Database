@@ -29,8 +29,6 @@
         private void InitializeComponent()
         {
             this.buttonKirim = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.labelTextReport = new System.Windows.Forms.Label();
             this.labelTextKnpCancel = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.labelPlatNomor = new System.Windows.Forms.Label();
@@ -41,7 +39,7 @@
             this.labelTextInfoDriver = new System.Windows.Forms.Label();
             this.textBoxOtherReason = new System.Windows.Forms.TextBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.panel1.SuspendLayout();
+            this.label3 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -50,35 +48,13 @@
             this.buttonKirim.BackColor = System.Drawing.Color.Khaki;
             this.buttonKirim.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
             this.buttonKirim.Location = new System.Drawing.Point(420, 569);
-            this.buttonKirim.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonKirim.Margin = new System.Windows.Forms.Padding(4);
             this.buttonKirim.Name = "buttonKirim";
             this.buttonKirim.Size = new System.Drawing.Size(133, 43);
             this.buttonKirim.TabIndex = 75;
             this.buttonKirim.Text = "Kirim";
             this.buttonKirim.UseVisualStyleBackColor = false;
             this.buttonKirim.Click += new System.EventHandler(this.buttonKirim_Click);
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.Khaki;
-            this.panel1.Controls.Add(this.labelTextReport);
-            this.panel1.Location = new System.Drawing.Point(35, 32);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(517, 68);
-            this.panel1.TabIndex = 74;
-            // 
-            // labelTextReport
-            // 
-            this.labelTextReport.AutoSize = true;
-            this.labelTextReport.BackColor = System.Drawing.Color.Khaki;
-            this.labelTextReport.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelTextReport.Location = new System.Drawing.Point(193, 16);
-            this.labelTextReport.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.labelTextReport.Name = "labelTextReport";
-            this.labelTextReport.Size = new System.Drawing.Size(142, 35);
-            this.labelTextReport.TabIndex = 65;
-            this.labelTextReport.Text = "CANCEL";
             // 
             // labelTextKnpCancel
             // 
@@ -144,7 +120,7 @@
             this.buttonBatal.BackColor = System.Drawing.Color.Khaki;
             this.buttonBatal.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
             this.buttonBatal.Location = new System.Drawing.Point(35, 569);
-            this.buttonBatal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonBatal.Margin = new System.Windows.Forms.Padding(4);
             this.buttonBatal.Name = "buttonBatal";
             this.buttonBatal.Size = new System.Drawing.Size(133, 43);
             this.buttonBatal.TabIndex = 77;
@@ -183,7 +159,7 @@
             // textBoxOtherReason
             // 
             this.textBoxOtherReason.Location = new System.Drawing.Point(43, 324);
-            this.textBoxOtherReason.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxOtherReason.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxOtherReason.Multiline = true;
             this.textBoxOtherReason.Name = "textBoxOtherReason";
             this.textBoxOtherReason.Size = new System.Drawing.Size(431, 64);
@@ -206,14 +182,27 @@
             this.panel2.Size = new System.Drawing.Size(517, 432);
             this.panel2.TabIndex = 85;
             // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Khaki;
+            this.label3.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(35, 24);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(517, 73);
+            this.label3.TabIndex = 86;
+            this.label3.Text = "CANCEL";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // FormCancel
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(592, 634);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.buttonKirim);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.buttonBatal);
             this.Controls.Add(this.panel2);
@@ -221,8 +210,6 @@
             this.Name = "FormCancel";
             this.Text = "FormCancel";
             this.Load += new System.EventHandler(this.FormCancel_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.ResumeLayout(false);
@@ -233,8 +220,6 @@
         #endregion
 
         private System.Windows.Forms.Button buttonKirim;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label labelTextReport;
         private System.Windows.Forms.Label labelTextKnpCancel;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label labelPlatNomor;
@@ -245,5 +230,6 @@
         private System.Windows.Forms.Label labelTextInfoDriver;
         private System.Windows.Forms.TextBox textBoxOtherReason;
         private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Label label3;
     }
 }

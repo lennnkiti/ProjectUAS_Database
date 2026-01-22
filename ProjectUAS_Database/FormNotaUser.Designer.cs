@@ -47,7 +47,9 @@
             this.label1 = new System.Windows.Forms.Label();
             this.labelJenisLayanan = new System.Windows.Forms.Label();
             this.buttonKeluar = new System.Windows.Forms.Button();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // label3
@@ -77,7 +79,7 @@
             // 
             this.labelTanggal.AutoSize = true;
             this.labelTanggal.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelTanggal.Location = new System.Drawing.Point(396, 73);
+            this.labelTanggal.Location = new System.Drawing.Point(396, 64);
             this.labelTanggal.Name = "labelTanggal";
             this.labelTanggal.Size = new System.Drawing.Size(128, 28);
             this.labelTanggal.TabIndex = 79;
@@ -87,7 +89,7 @@
             // 
             this.labelMethodPembayaran.AutoSize = true;
             this.labelMethodPembayaran.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelMethodPembayaran.Location = new System.Drawing.Point(396, 122);
+            this.labelMethodPembayaran.Location = new System.Drawing.Point(396, 103);
             this.labelMethodPembayaran.Name = "labelMethodPembayaran";
             this.labelMethodPembayaran.Size = new System.Drawing.Size(246, 28);
             this.labelMethodPembayaran.TabIndex = 80;
@@ -97,7 +99,7 @@
             // 
             this.labelTotalHarga.AutoSize = true;
             this.labelTotalHarga.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelTotalHarga.Location = new System.Drawing.Point(396, 173);
+            this.labelTotalHarga.Location = new System.Drawing.Point(396, 142);
             this.labelTotalHarga.Name = "labelTotalHarga";
             this.labelTotalHarga.Size = new System.Drawing.Size(161, 28);
             this.labelTotalHarga.TabIndex = 81;
@@ -107,7 +109,7 @@
             // 
             this.labelRating.AutoSize = true;
             this.labelRating.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelRating.Location = new System.Drawing.Point(396, 219);
+            this.labelRating.Location = new System.Drawing.Point(396, 180);
             this.labelRating.Name = "labelRating";
             this.labelRating.Size = new System.Drawing.Size(116, 28);
             this.labelRating.TabIndex = 82;
@@ -135,7 +137,7 @@
             this.panel1.Location = new System.Drawing.Point(41, 127);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(746, 421);
+            this.panel1.Size = new System.Drawing.Size(746, 361);
             this.panel1.TabIndex = 83;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
@@ -143,7 +145,7 @@
             // 
             this.labelBiayaPermintaanDW.AutoSize = true;
             this.labelBiayaPermintaanDW.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.labelBiayaPermintaanDW.Location = new System.Drawing.Point(35, 368);
+            this.labelBiayaPermintaanDW.Location = new System.Drawing.Point(35, 296);
             this.labelBiayaPermintaanDW.Name = "labelBiayaPermintaanDW";
             this.labelBiayaPermintaanDW.Size = new System.Drawing.Size(345, 28);
             this.labelBiayaPermintaanDW.TabIndex = 93;
@@ -153,7 +155,7 @@
             // 
             this.labelNilaiDW.AutoSize = true;
             this.labelNilaiDW.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelNilaiDW.Location = new System.Drawing.Point(400, 368);
+            this.labelNilaiDW.Location = new System.Drawing.Point(396, 296);
             this.labelNilaiDW.Name = "labelNilaiDW";
             this.labelNilaiDW.Size = new System.Drawing.Size(93, 28);
             this.labelNilaiDW.TabIndex = 92;
@@ -163,7 +165,7 @@
             // 
             this.labelNilaiMB.AutoSize = true;
             this.labelNilaiMB.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelNilaiMB.Location = new System.Drawing.Point(396, 318);
+            this.labelNilaiMB.Location = new System.Drawing.Point(396, 256);
             this.labelNilaiMB.Name = "labelNilaiMB";
             this.labelNilaiMB.Size = new System.Drawing.Size(96, 28);
             this.labelNilaiMB.TabIndex = 91;
@@ -173,7 +175,7 @@
             // 
             this.labelPermintaanMB.AutoSize = true;
             this.labelPermintaanMB.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.labelPermintaanMB.Location = new System.Drawing.Point(58, 318);
+            this.labelPermintaanMB.Location = new System.Drawing.Point(58, 256);
             this.labelPermintaanMB.Name = "labelPermintaanMB";
             this.labelPermintaanMB.Size = new System.Drawing.Size(322, 28);
             this.labelPermintaanMB.TabIndex = 90;
@@ -183,7 +185,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label7.Location = new System.Drawing.Point(208, 267);
+            this.label7.Location = new System.Drawing.Point(208, 218);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(172, 28);
             this.label7.TabIndex = 89;
@@ -193,7 +195,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label6.Location = new System.Drawing.Point(277, 219);
+            this.label6.Location = new System.Drawing.Point(277, 180);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(103, 28);
             this.label6.TabIndex = 88;
@@ -203,7 +205,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label5.Location = new System.Drawing.Point(229, 173);
+            this.label5.Location = new System.Drawing.Point(229, 142);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(151, 28);
             this.label5.TabIndex = 87;
@@ -213,7 +215,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label4.Location = new System.Drawing.Point(144, 122);
+            this.label4.Location = new System.Drawing.Point(144, 103);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(236, 28);
             this.label4.TabIndex = 86;
@@ -223,7 +225,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(265, 73);
+            this.label2.Location = new System.Drawing.Point(265, 64);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(115, 28);
             this.label2.TabIndex = 85;
@@ -243,7 +245,7 @@
             // 
             this.labelJenisLayanan.AutoSize = true;
             this.labelJenisLayanan.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
-            this.labelJenisLayanan.Location = new System.Drawing.Point(396, 267);
+            this.labelJenisLayanan.Location = new System.Drawing.Point(396, 218);
             this.labelJenisLayanan.Name = "labelJenisLayanan";
             this.labelJenisLayanan.Size = new System.Drawing.Size(183, 28);
             this.labelJenisLayanan.TabIndex = 83;
@@ -254,7 +256,7 @@
             this.buttonKeluar.BackColor = System.Drawing.Color.Khaki;
             this.buttonKeluar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold);
             this.buttonKeluar.ForeColor = System.Drawing.Color.Black;
-            this.buttonKeluar.Location = new System.Drawing.Point(630, 565);
+            this.buttonKeluar.Location = new System.Drawing.Point(630, 708);
             this.buttonKeluar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonKeluar.Name = "buttonKeluar";
             this.buttonKeluar.Size = new System.Drawing.Size(157, 49);
@@ -263,12 +265,23 @@
             this.buttonKeluar.UseVisualStyleBackColor = false;
             this.buttonKeluar.Click += new System.EventHandler(this.buttonKeluar_Click);
             // 
+            // dataGridView1
+            // 
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(41, 506);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 51;
+            this.dataGridView1.RowTemplate.Height = 24;
+            this.dataGridView1.Size = new System.Drawing.Size(746, 183);
+            this.dataGridView1.TabIndex = 85;
+            // 
             // FormNotaUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.ClientSize = new System.Drawing.Size(821, 645);
+            this.ClientSize = new System.Drawing.Size(821, 786);
+            this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.buttonKeluar);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.panel1);
@@ -278,6 +291,7 @@
             this.Load += new System.EventHandler(this.FormNotaUser_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -302,5 +316,6 @@
         private System.Windows.Forms.Label labelNilaiDW;
         private System.Windows.Forms.Label labelNilaiMB;
         private System.Windows.Forms.Label labelPermintaanMB;
+        private System.Windows.Forms.DataGridView dataGridView1;
     }
 }

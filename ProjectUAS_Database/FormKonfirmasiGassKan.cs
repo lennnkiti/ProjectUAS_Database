@@ -32,6 +32,10 @@ namespace ProjectUAS_Database
             comboBoxTitikAntar.DisplayMember = "NamaLokasi";
             comboBoxTitikAntar.ValueMember = "IdLokasi";
 
+            dgvKeranjang.Columns["Tenan"].Visible = false;
+            dgvKeranjang.Columns["IdTenan"].Visible = false;
+
+
             dateTimePickerJamJemput.MinDate = DateTime.Now;
             dateTimePickerJamJemput.MaxDate = DateTime.Now.AddHours(24);
         }
@@ -103,6 +107,11 @@ namespace ProjectUAS_Database
         private void buttonKeluar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvMenu_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            
         }
     }
 }

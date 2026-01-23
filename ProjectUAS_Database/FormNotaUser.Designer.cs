@@ -47,9 +47,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.labelJenisLayanan = new System.Windows.Forms.Label();
             this.buttonKeluar = new System.Windows.Forms.Button();
-            this.dataGridViewNota = new System.Windows.Forms.DataGridView();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewNota)).BeginInit();
             this.SuspendLayout();
             // 
             // label3
@@ -265,23 +263,12 @@
             this.buttonKeluar.UseVisualStyleBackColor = false;
             this.buttonKeluar.Click += new System.EventHandler(this.buttonKeluar_Click);
             // 
-            // dataGridViewNota
-            // 
-            this.dataGridViewNota.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewNota.Location = new System.Drawing.Point(41, 506);
-            this.dataGridViewNota.Name = "dataGridViewNota";
-            this.dataGridViewNota.RowHeadersWidth = 51;
-            this.dataGridViewNota.RowTemplate.Height = 24;
-            this.dataGridViewNota.Size = new System.Drawing.Size(746, 183);
-            this.dataGridViewNota.TabIndex = 85;
-            // 
             // FormNotaUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkSlateGray;
             this.ClientSize = new System.Drawing.Size(821, 786);
-            this.Controls.Add(this.dataGridViewNota);
             this.Controls.Add(this.buttonKeluar);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.panel1);
@@ -291,7 +278,6 @@
             this.Load += new System.EventHandler(this.FormNotaUser_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewNota)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -316,6 +302,5 @@
         private System.Windows.Forms.Label labelNilaiDW;
         private System.Windows.Forms.Label labelNilaiMB;
         private System.Windows.Forms.Label labelPermintaanMB;
-        private System.Windows.Forms.DataGridView dataGridViewNota;
     }
 }

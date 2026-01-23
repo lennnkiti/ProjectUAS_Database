@@ -141,19 +141,6 @@ namespace ClassPOS
 
             return id;
         }
-        public static void TerimaPesanan(string idRequestOrder, string idUserDriver)
-        {
-            string idKendaraan = Driver.AmbilIdKendaraan(idUserDriver);
-            string sql =
-                "UPDATE trequestorder r " +
-                "INNER JOIN tdriver d ON d.IdUser = '" + idUserDriver + "' " +
-                "SET r.StatusRequest = 'Diterima', " +
-                "r.IdKendaraan = '" + idKendaraan + "' " +
-                "WHERE r.IDRequestOrder = '" + idRequestOrder + "' " +
-                "AND r.StatusRequest = 'Menunggu'";
-
-            Koneksi.JalankanPerintahDML(sql);
-        }
         public static RequestOrder AmbilPesananDiterima(string idUser)
         {
             RequestOrder r = null;
@@ -290,20 +277,6 @@ namespace ClassPOS
             this.TotalHarga = Math.Ceiling(this.SubTotal / 1000) * 1000;
         }
 
-
-
-        public static void UpdateSaldoPoinUser(User user)
-        {
-            // update database
-            string sql =
-                "UPDATE tuser SET " +
-                "Saldo = " + user.Saldo + ", " +
-                "Poin = " + user.Poin +
-                " WHERE IdUser = '" + user.UserID + "'";
-
-        Koneksi.JalankanPerintahDML(sql);
-        }
-
         public static double HitungHargaJarakGassKan(double jarak, DateTime waktu)
         {
             TimeSpan t = waktu.TimeOfDay;
@@ -329,7 +302,7 @@ namespace ClassPOS
             this.SubTotal = totalMentah;
 
             // Simpan harga yang sudah dibulatkan ke TotalHarga
-            this.TotalHarga = Math.Ceiling(totalMentah / 1000) * 1000;
+            this.TotalHarga = Math.Ceiling(this.SubTotal / 1000) * 1000;
         }
     }
 }

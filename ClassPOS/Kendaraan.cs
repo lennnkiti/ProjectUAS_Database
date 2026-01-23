@@ -194,38 +194,5 @@ namespace ClassPOS
             dr.Close();
             return hasil;
         }
-
-        public static string CekNotifikasiDriver(string idUserDriver)
-        {
-            string pesan = "Status Motor: Aman";
-            // Query menggunakan JOIN untuk menghubungkan tdriver dan tkendaraan
-            string sql = "SELECT k.StatusKendaraan, k.TahunProduksi " +
-                         "FROM tkendaraan k " +
-                         "INNER JOIN tdriver d ON k.KodeDriver = d.KodeDriver " +
-                         "WHERE d.IdUser = '" + idUserDriver + "'";
-
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
-            if (dr.Read())
-            {
-                string status = dr.GetValue(0).ToString();
-                DateTime tahunProduksi = DateTime.Parse(dr.GetValue(1).ToString());
-
-                // Hitung usia motor (Kontekstual tahun 2026)
-                int usia = 2026 - tahunProduksi.Year;
-
-                // Logika pengecekan status dari Admin
-                if (status == "Tidak Aktif")
-                {
-                    pesan = "PENTING: Motor Anda telah dinonaktifkan oleh Admin karena usia motor mencapai " + usia + " tahun.";
-                }
-                else if (usia >= 5)
-                {
-                    pesan = "REMINDER: Usia motor Anda sudah " + usia + " tahun. Harap periksa kelayakan kendaraan ke kantor pusat.";
-                }
-            }
-            dr.Close();
-            return pesan;
-        }
-
     }
 }

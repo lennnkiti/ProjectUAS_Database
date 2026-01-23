@@ -76,46 +76,4 @@ public class Tenan
         dr.Close();
         return listHasil;
     }
-
-    public static void TambahData(Tenan objekTambah)
-    {
-        string perintah =
-            "INSERT INTO ttenan (IdTenan, NamaTenan, RatingTenan, IdLokasi) VALUES (" +
-            $"'{objekTambah.IdTenan}', " +
-            $"'{objekTambah.NamaTenan}', " +
-            $"{objekTambah.RatingTenan}, " +
-            $"'{objekTambah.LokasiTenan.IdLokasi}')";
-
-        Koneksi.JalankanPerintahDML(perintah);
-    }
-
-    public static string GenerateIdTenan()
-    {
-        string idBaru = "01";
-        string perintah = "SELECT MAX(IdTenan) FROM ttenan";
-        MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
-
-        if (dr.Read() && dr[0] != DBNull.Value)
-        {
-            int nomor = int.Parse(dr.GetString(0)) + 1;
-            idBaru = nomor.ToString("D2");
-        }
-
-        dr.Close();
-        return idBaru;
-    }
-
-    public static void UpdateRatingTenan(string kodeTenan)
-    {
-        // Query ini menghitung rata-rata dari semua transaksi di tnotagaslivery
-        string sql = "UPDATE `mydb`.`ttenan` " +
-                     "SET `Rating` = (SELECT AVG(n.Rating) " +
-                     "FROM `mydb`.`tnotagaslivery` n " +
-                     "INNER JOIN `mydb`.`tdetailnotagaskan` d ON n.NomorNota = d.NomorNota " +
-                     "INNER JOIN `mydb`.`tmenu` m ON d.KodeMenu = m.KodeMenu " +
-                     $"WHERE m.KodeTenan = '{kodeTenan}') " +
-                     $"WHERE `KodeTenan` = '{kodeTenan}';";
-
-        Koneksi.JalankanPerintahDML(sql);
-    }
 }

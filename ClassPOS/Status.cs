@@ -25,46 +25,5 @@ namespace ClassPOS
 
         public string IdStatus { get => idStatus; set => idStatus = value; }
         public string NamaStatus { get => namaStatus; set => namaStatus = value; }
-
-        public static List<Status> BacaData(string kolom = "", string nilai = "")
-        {
-            List<Status> listHasil = new List<Status>();
-            //1. set perintah
-            string perintah;
-
-            //perintah buat nampilin data
-            if (kolom == "") //Jika kosong, artinya ambil semua data dari tabel
-            {
-                perintah = "SELECT * FROM mydb.tstatus;"; //dalam "" itu dari MySQL work bench, copas dari tabel kategori pas di run, biar tau kalo dia error ga pake MySQL
-            }
-            else // jika kolom tidak kosong, sesuaikan filternya
-            {
-                perintah = $"SELECT * FROM mydb.tstatus where {kolom} like '%{nilai}%'";
-            }
-
-
-            //2. execute perintah
-            MySqlDataReader dariHasil = Koneksi.JalankanPerintahSelect(perintah);
-
-            //3. baca hasil dari datareader, pindahkan ke list
-            while (dariHasil.Read())
-            {
-                string vKodeStatus = dariHasil.GetValue(0).ToString();
-
-                string vNamaStatus = dariHasil.GetValue(1).ToString();
-
-                Status tampung = new Status(vKodeStatus, vNamaStatus);
-                //tampung.IdJabatan = dariHasil.GetValue(0).ToString();
-                //tampung.NamaJabatan = dariHasil.GetValue(1).ToString();
-                listHasil.Add(tampung);
-            }
-
-            //4. kembalikan hasil
-            return listHasil;
-        }
-        public override string ToString()
-        {
-            return NamaStatus;
-        }
     }
 }

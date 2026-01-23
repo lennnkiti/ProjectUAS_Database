@@ -40,19 +40,6 @@ namespace ClassPOS
         public double SaldoDriver { get => saldoDriver; set => saldoDriver = value; }
 
        
-        public static string AmbilIdKendaraan(string idUserDriver)
-        {
-            string sql =
-                "SELECT IdKendaraan FROM tkendaraan" +
-                "WHERE IdUser = '" + idUserDriver + "'";
-
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
-
-            if (dr.Read())
-                return dr.GetValue(0).ToString();
-            else
-                return null;
-        }
         public static void UpdateRating(string kodeDriver, int ratingBaru)
         {
             // Hitung rata-rata baru dari tabel history (NotaGasLivery)
@@ -79,19 +66,6 @@ namespace ClassPOS
             Koneksi.JalankanPerintahDML(sqlUpdate);
         }
 
-        public static double AmbilSaldo(string idDriver)
-        {
-            string sql =
-                "SELECT Saldo FROM tuser WHERE IdUser = '" + idDriver + "'";
-
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
-
-            if (dr.Read())
-                return dr.GetDouble("Saldo");
-
-            return 0;
-        }
-        // 1. Generate Kode Otomatis (D01, D02, dst)
         public static string GenerateKode()
         {
             string kodeBaru = "D01";
@@ -119,14 +93,6 @@ namespace ClassPOS
 
             Koneksi.JalankanPerintahDML(sql);
         }
-
-        // 3. Method Hitung Tips (Sesuai permintaan: pakai method)
-        public static double HitungTips(double totalTransaksi)
-        {
-            // Rumus: 20% dari nilai transaksi
-            return totalTransaksi * 0.2;
-        }
-
 
         // Method buat nambah saldo ke sistem Driver 
         public static void TambahSaldoSistem(string kodeDriver, double nominal)

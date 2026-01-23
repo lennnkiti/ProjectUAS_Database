@@ -61,9 +61,6 @@ namespace ClassPOS
             dr.Close();
             return listHasil;
         }
-
-        // Method tambahan untuk mendapatkan KodeTenan berdasarkan IdUser (karena ttenan tidak punya IdUser di dump)
-        // Jika skema databasemu KodeTenan sama dengan IdUser, sesuaikan di sini.
         public static string AmbilKodeTenan(string idUser)
         {
             string kode = "";

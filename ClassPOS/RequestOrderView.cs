@@ -100,11 +100,9 @@ namespace ClassPOS
         {
             List<RequestOrderView> listHasil = new List<RequestOrderView>();
 
-            // 1. Ambil status kualifikasi driver
             bool isWanita = (driverLogin.Gender.ToLower() == "wanita");
             bool isMotorBaru = Kendaraan.IsMotorBaru(driverLogin.UserID);
 
-            // 2. Bangun Query Dasar
             string perintah = "SELECT u.IdUser, u.Nama, l1.NamaLokasi, l2.NamaLokasi, r.IdRequestOrder, r.TotalHarga, r.WaktuRequest, r.MetodePembayaran, r.JenisLayanan " +
                               "FROM tuser u " +
                               "INNER JOIN trequestorder r ON r.IdUser = u.IdUser " +
@@ -112,7 +110,6 @@ namespace ClassPOS
                               "INNER JOIN tlokasi l2 ON r.LokasiAkhir = l2.IdLokasi " +
                               "WHERE r.StatusRequest = 'Menunggu'";
 
-            // 3. LOGIKA FILTER (PENTING):
             // Jika driver PRIA, maka r.DriverWanita HARUS 0 (Hanya order umum)
             if (!isWanita)
             {
@@ -124,10 +121,6 @@ namespace ClassPOS
             {
                 perintah += " AND r.MotorBaru = 0";
             }
-
-            // CATATAN: Jika driver adalah WANITA dan punya MOTOR BARU, 
-            // kedua 'if' di atas dilewati, sehingga query akan menampilkan SEMUA order (DW=0/1, MB=0/1).
-            // Ini menangani kasus "Dua-duanya True" karena order (DW=1, MB=1) akan muncul bagi driver ini.
 
             MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
             while (dr.Read())

@@ -140,11 +140,47 @@ namespace ProjectUAS_Database
                     // Tampilkan notifikasi reminder di sini
                     MessageBox.Show("Pemberitahuan: Kendaraan Anda sudah memasuki usia 5 tahun atau lebih. Harap melakukan pengecekan kelayakan di kantor pusat.", "Reminder Kendaraan");
                 }
+                buttonGassKan.Visible = false;
+                buttonHistory.Visible = false;
+                labelHistory.Visible = false;
+                labelGaskan.Visible = false;
+                labelLihatPesanan.Visible = false;
+                buttonDapatDriver.Visible = false;
+                labelGasRide.Text = "Ambil Pesanan";
+                labelGasMon.Text = "Rekap";
+                labelTopUp.Text = "Tarik";
             }
             else if (userLogin.KodeStatus.IdStatus == "04")
             {
-                
-            }   
+                labelGaskan.Visible = false;
+                labelLihatPesanan.Visible = false;
+                buttonGassKan.Visible = false;
+                buttonDapatDriver.Visible = false;
+                labelTopUp.Visible = false;
+                buttonTopUp.Visible = false;
+                labelHistory.Text = "Notifikasi";
+                buttonGassMon.Visible = false;
+                labelGasMon.Visible = false;
+                labelPoin.Visible = false;
+                labelSaldo.Visible = false;
+               
+            }
+            else if (userLogin.KodeStatus.IdStatus == "03")
+            {
+                labelGaskan.Visible = false;
+                labelLihatPesanan.Visible = false;
+                buttonGassKan.Visible = false;
+                buttonDapatDriver.Visible = false;
+                labelTopUp.Visible = false;
+                buttonTopUp.Visible = false;
+                labelHistory.Text = "Notifikasi";
+                buttonGassMon.Visible = false;
+                labelGasMon.Visible = false;
+                labelPoin.Visible = false;
+                labelSaldo.Visible = false;
+                buttonHistory.Visible = false;
+                labelHistory.Visible = false;
+            }
         }
 
         private void buttonGassMon_Click(object sender, EventArgs e)

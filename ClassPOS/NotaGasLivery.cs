@@ -73,22 +73,6 @@ namespace ClassPOS
             }
             return hasil;
         }
-        public static void UpdateRating(string idRequestOrder, int rating)
-        {
-            string perintah =
-                "UPDATE tnotagaslivery SET Rating = " + rating +
-                " WHERE IDRequestOrder = '" + idRequestOrder + "'";
-
-            Koneksi.JalankanPerintahDML(perintah);
-        }
-        public static void SimpanRating(string idRequestOrder, int rating)
-        {
-            string sql =
-                "UPDATE tnotagaslivery SET Rating = " + rating +
-                " WHERE IDRequestOrder = '" + idRequestOrder + "'";
-
-            Koneksi.JalankanPerintahDML(sql);
-        }
 
         public static void TambahData(NotaGasLivery nota)
         {

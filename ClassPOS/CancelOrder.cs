@@ -69,37 +69,6 @@ namespace ClassPOS
             return idBaru;
         }
 
-        public static List<CancelOrder> BacaCancel(DateTime tglAwal, DateTime tglAkhir)
-        {
-            List<CancelOrder> listCancel = new List<CancelOrder>();
-
-            string sql =
-                "SELECT IdCancelOrder, IDRequestOrder, AlasanCancel, WaktuCancel " +
-                "FROM tcancelorder " +
-                "WHERE WaktuCancel BETWEEN '" +
-                tglAwal.ToString("yyyy-MM-dd HH:mm:ss") + "' AND '" +
-                tglAkhir.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-
-            MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
-
-            while (dr.Read())
-            {
-                CancelOrder c = new CancelOrder();
-                c.IdCancelOrder = dr.GetValue(0).ToString();
-
-                RequestOrder r = new RequestOrder();
-                r.IdRequestOrder = dr.GetValue(1).ToString();
-                c.RequestOrder = r;
-
-                c.AlasanCancel = dr.GetValue(2).ToString();
-                c.WaktuCancel = DateTime.Parse(dr.GetValue(3).ToString());
-
-                listCancel.Add(c);
-            }
-
-            dr.Close();
-            return listCancel;
-        }
-
+       
     }
 }

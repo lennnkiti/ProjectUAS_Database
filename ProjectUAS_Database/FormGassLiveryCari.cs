@@ -135,7 +135,7 @@ namespace ProjectUAS_Database
              
 
                 labelJarak.Text = requestOrder.JarakKM + " KM";
-                labelBiayaPerjalanan.Text = "Rp " + requestOrder.TotalHarga.ToString("N0");
+                labelBiayaPerjalanan.Text = "Rp " + requestOrder.HargaJarak.ToString("N0");
                 labelBiayaDriverWanita.Visible = false;
                 labelRPDriverWanita.Visible = false;
                 labelDriverWanita.Visible = false;

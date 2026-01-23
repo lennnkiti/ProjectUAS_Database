@@ -30,16 +30,5 @@ namespace ClassPOS
         public string JenisBiaya { get => jenisBiaya; set => jenisBiaya = value; }
         public string Keterangan { get => keterangan; set => keterangan = value; }
         public double Jumlah { get => jumlah; set => jumlah = value; }
-
-        public static void TambahData(string noNota, string jenis, string keterangan, double jumlah)
-        {
-            // Kita paksa jumlah menjadi (int) agar tidak ada koma/titik yang bikin SQL error
-            // SQL tidak butuh tanda kutip untuk angka
-            string sql = "INSERT INTO tdetailnotagasride (NomorNota, JenisBiaya, Keterangan, Jumlah) " +
-                         "VALUES ('" + noNota + "', '" + jenis + "', '" + keterangan + "', " + jumlah + ")";
-
-            // Jalankan langsung ke database
-            Koneksi.JalankanPerintahDML(sql);
-        }
     }
 }

@@ -180,6 +180,7 @@ namespace ProjectUAS_Database
                 labelSaldo.Visible = false;
                 buttonHistory.Visible = false;
                 labelHistory.Visible = false;
+                labelGasRide.Text = "Rekap";
             }
         }
 

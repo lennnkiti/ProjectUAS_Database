@@ -52,11 +52,11 @@ namespace ClassPOS
         {
             List<DetailNotaGasKan> listHasil = new List<DetailNotaGasKan>();
 
-            // Query JOIN untuk mendapatkan NamaMenu dari tmenu
-            string perintah = $"SELECT m.NamaMenu, d.Jumlah, d.HargaSatuan, d.SubTotal " +
-                              $"FROM `mydb`.`tdetailnotagaskan` d " +
-                              $"INNER JOIN `mydb`.`tmenu` m ON d.KodeMenu = m.KodeMenu " +
-                              $"WHERE d.NomorNota = '{nomorNota}';";
+            // Query JOIN untuk mendapatkan NamaMenu dari tmenu sesuai nomor nota
+            string perintah = "SELECT m.NamaMenu, d.Jumlah, d.HargaSatuan, d.SubTotal " +
+                              "FROM `mydb`.`tdetailnotagaskan` d " +
+                              "INNER JOIN `mydb`.`tmenu` m ON d.KodeMenu = m.KodeMenu " +
+                              "WHERE d.NomorNota = '" + nomorNota + "';";
 
             MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
 

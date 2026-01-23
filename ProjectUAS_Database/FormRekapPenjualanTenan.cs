@@ -50,7 +50,7 @@ namespace ProjectUAS_Database
 
                 if (kodeTenanLogin != "")
                 {
-                    // 2. Ambil data rekap (Tanpa keyword 'var')
+                    // 2. Ambil data rekap 
                     List<RekapPenjualanTenan> listData = RekapPenjualanTenan.BacaRekap(
                         kodeTenanLogin,
                         dateTimePickerAwal.Value,

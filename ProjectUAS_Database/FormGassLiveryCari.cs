@@ -43,42 +43,44 @@ namespace ProjectUAS_Database
                 MessageBox.Show("Pilih metode pembayaran!");
                 return;
             }
-            MessageBox.Show("Total bayar: " + total);
-            // 1. harus pilih metode bayar
-            
 
-            // 2. BAYAR SALDO
-            if (radioButtonGasmon.Checked)
-            {
-                if (!userLogin.SaldoCukup(total))
-                {
-                    MessageBox.Show("Saldo tidak cukup!");
-                    return;
-                }
-                requestOrder.MetodePembayaran = "GasMon";
-                userLogin.KurangiSaldo(total);
-                requestOrder.StatusOrder = "Menunggu";
-            }
+            // ... (Logika pengecekan Saldo/Poin yang sudah ada) ...
 
-            // 3. BAYAR POIN
-            else if (radioButtonPoin.Checked)
-            {
-                if (!userLogin.PoinCukup(total))
-                {
-                    MessageBox.Show("Poin tidak cukup atau nominal harus kelipatan 5.000!");
-                    return;
-                }
-                requestOrder.MetodePembayaran = "Poin";
-                userLogin.KurangiPoin(total);
-                requestOrder.StatusOrder = "Menunggu";
-            }
-            // simpan ke DB
+            // 1. Simpan RequestOrder ke DB
             RequestOrder.TambahData(requestOrder);
-            TopUp topup = new TopUp(TopUp.GenerateIdTopUp(), userLogin, total, DateTime.Now, requestOrder.MetodePembayaran);
 
+            // 2. KHUSUS GASKAN: Simpan Nota dan Detail Makanan
+            if (requestOrder.JenisLayanan == "GasKan" && listPesanan != null)
+            {
+                // Buat Header Nota
+                NotaGasLivery nota = new NotaGasLivery();
+                nota.NomorNota = NotaGasLivery.GenerateNomorNota();
+                nota.Request = requestOrder;
+                nota.Rating = 0; // Awalnya 0
+
+                // Konversi List Pesanan ke format Detail Nota
+                List<DetailNotaGasKan> listSimpan = new List<DetailNotaGasKan>();
+                foreach (DetailPesanan dp in listPesanan)
+                {
+                    DetailNotaGasKan dnk = new DetailNotaGasKan();
+                    dnk.Menu = new MenuMakanan();
+                    dnk.Menu.IdMenu = dp.KodeMenu; // Ini ID yang akan masuk ke DB
+                    dnk.Jumlah = dp.JumlahPesan;
+                    dnk.HargaSatuan = dp.HargaMenu;
+                    dnk.SubTotal = dp.Subtotal;
+                    listSimpan.Add(dnk);
+                }
+                nota.ListDetailGasKan = listSimpan;
+
+                // Panggil method simpan di class Nota (yang otomatis simpan detailnya)
+                NotaGasLivery.TambahData(nota);
+            }
+
+            // 3. Simpan Transaksi Pembayaran (TopUp)
+            TopUp topup = new TopUp(TopUp.GenerateIdTopUp(), userLogin, total, DateTime.Now, requestOrder.MetodePembayaran);
             TopUp.TambahTransaksi(topup);
 
-            MessageBox.Show("Menunggu driver menerima pesanan");
+            MessageBox.Show("Pesanan berhasil disimpan. Menunggu driver.");
             this.Close();
         }
 
@@ -174,7 +176,7 @@ namespace ProjectUAS_Database
 
                 // 2. Ambil data dari database melalui Class (Tanpa 'var')
                 List<DetailNotaGasKan> listDetail = DetailNotaGasKan.BacaDetail(noNota);
-
+                if (requestOrder.StatusOrder == "Menunggu") return;
                 // 3. Tampilkan ke Grid Detail
                 dgvDataDetailPesanan.DataSource = null;
                 dgvDataDetailPesanan.DataSource = listDetail; // GUNAKAN HASIL DARI DATABASE

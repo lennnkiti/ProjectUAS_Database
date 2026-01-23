@@ -39,5 +39,36 @@ namespace ClassPOS
         {
             get { return HargaMenu * JumlahPesan; }
         }
+
+        public static void TambahPesanan(List<DetailPesanan> list, string kode, string nama, double harga, int jumlah)
+        {
+            bool ditemukan = false;
+            // Pengecekan agar tidak ada menu yang double di keranjang
+            foreach (DetailPesanan item in list)
+            {
+                if (item.KodeMenu == kode)
+                {
+                    item.JumlahPesan += jumlah;
+                    ditemukan = true;
+                    break;
+                }
+            }
+
+            if (!ditemukan)
+            {
+                DetailPesanan baru = new DetailPesanan(kode, nama, harga, jumlah);
+                list.Add(baru);
+            }
+        }
+
+        public static double HitungTotalSubtotal(List<DetailPesanan> list)
+        {
+            double total = 0;
+            foreach (DetailPesanan p in list)
+            {
+                total += p.Subtotal;
+            }
+            return total;
+        }
     }
 }

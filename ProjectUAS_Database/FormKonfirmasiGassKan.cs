@@ -32,9 +32,6 @@ namespace ProjectUAS_Database
             comboBoxTitikAntar.DisplayMember = "NamaLokasi";
             comboBoxTitikAntar.ValueMember = "IdLokasi";
 
-            dgvKeranjang.Columns["Tenan"].Visible = false;
-            dgvKeranjang.Columns["IdTenan"].Visible = false;
-
 
             dateTimePickerJamJemput.MinDate = DateTime.Now;
             dateTimePickerJamJemput.MaxDate = DateTime.Now.AddHours(24);
@@ -42,66 +39,61 @@ namespace ProjectUAS_Database
 
         private void buttonTambah_Click(object sender, EventArgs e)
         {
-            if (dgvMenu.CurrentRow == null)
+            if (dgvMenu.CurrentRow != null)
             {
-                MessageBox.Show("Pilih menu dulu!");
-                return;
+                // 1. Ambil data dari baris yang dipilih di dgvMenu
+                string kode = dgvMenu.CurrentRow.Cells["IdMenu"].Value.ToString();
+                string nama = dgvMenu.CurrentRow.Cells["NamaMenu"].Value.ToString();
+                double harga = double.Parse(dgvMenu.CurrentRow.Cells["HargaMenu"].Value.ToString());
+                int jumlah = (int)numericUpDownJumlah.Value;
+
+                // 2. Panggil method di class DetailPesanan (Sesuai aturan No. 1)
+                DetailPesanan.TambahPesanan(this.listPesanan, kode, nama, harga, jumlah);
+
+                // 3. Refresh DataGridView Keranjang
+                dgvKeranjang.DataSource = null;
+                dgvKeranjang.DataSource = this.listPesanan;
+
+                // Reset numericUpDown ke 1 setelah menambah
+                numericUpDownJumlah.Value = 1;
             }
-
-            DetailPesanan d = new DetailPesanan();
-            d.KodeMenu = dgvMenu.CurrentRow.Cells["IdMenu"].Value.ToString();
-            d.NamaMenu = dgvMenu.CurrentRow.Cells["NamaMenu"].Value.ToString();
-            d.HargaMenu = double.Parse(dgvMenu.CurrentRow.Cells["HargaMenu"].Value.ToString());
-            d.JumlahPesan = (int)numericUpDownJumlah.Value;
-
-            listPesanan.Add(d);
-
-            dgvKeranjang.DataSource = null;
-            dgvKeranjang.DataSource = listPesanan;
+            else
+            {
+                MessageBox.Show("Pilih menu terlebih dahulu dari daftar menu!");
+            }
         }
 
         private void buttonCheckout_Click(object sender, EventArgs e)
         {
-            if (listPesanan.Count == 0)
+            if (listPesanan.Count > 0)
             {
-                MessageBox.Show("Pesanan masih kosong!");
-                return;
+                // 1. Buat object request
+                request = new RequestOrder();
+                request.IdRequestOrder = RequestOrder.GenerateIdRequestOrder();
+                request.Pemesan = userLogin;
+                request.JenisLayanan = "GasKan";
+                request.Tenan = tenanDipilih;
+                request.LokasiAwal = tenanDipilih.LokasiTenan;
+                request.LokasiAkhir = (Lokasi)comboBoxTitikAntar.SelectedItem;
+                request.WaktuOrder = dateTimePickerJamJemput.Value;
+                request.StatusOrder = "Menunggu";
+                
+
+                // 2. Hitung total makanan menggunakan method di class
+                double totalMakanan = DetailPesanan.HitungTotalSubtotal(listPesanan);
+
+                // 3. Panggil method hitung harga di class RequestOrder (Sesuai perbaikan sebelumnya)
+                request.HitungTotalHargaGassKan(totalMakanan);
+
+                // 4. Lanjut ke form pencarian driver
+                FormGassLiveryCari frm = new FormGassLiveryCari(request, userLogin, listPesanan);
+                frm.Show();
+                this.Hide();
             }
-
-            // 1. Hitung total
-            double total = 0;
-            foreach (DetailPesanan p in listPesanan)
-                total += p.Subtotal;
-
-            // 2. Generate ID
-            request = new RequestOrder();
-
-            request.IdRequestOrder = RequestOrder.GenerateIdRequestOrder();
-            request.Pemesan = userLogin;
-            request.JenisLayanan = "GasKan";
-            request.LokasiAwal = tenanDipilih.LokasiTenan;
-            request.Tenan = tenanDipilih;
-
-            request.LokasiAkhir = (Lokasi)comboBoxTitikAntar.SelectedItem;
-            request.WaktuOrder = dateTimePickerJamJemput.Value;
-
-            // 3. Hitung ongkir
-            double jarak = RequestOrder.HitungJarak(
-                request.LokasiAwal,
-                request.LokasiAkhir
-            );
-
-            double ongkir = RequestOrder.HitungHargaJarakGassKan(
-                jarak,
-                request.WaktuOrder
-            );
-
-            request.JarakKM = Math.Round(jarak, 2);
-            request.TotalHarga = total + ongkir;
-
-            FormGassLiveryCari frm = new FormGassLiveryCari(request, userLogin, listPesanan);
-            frm.ShowDialog();
-            this.Hide();
+            else
+            {
+                MessageBox.Show("Keranjang belanja Anda masih kosong!");
+            }
         }
 
         private void buttonKeluar_Click(object sender, EventArgs e)

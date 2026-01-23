@@ -45,31 +45,19 @@ namespace ProjectUAS_Database
                 if (nota.JenisLayanan == "GasKan")
                 {
                     // 1. Munculkan DataGridView (Area Abu-abu)
-                    dataGridViewNota.Visible = true;
+                   
                     labelBiayaPermintaanDW.Visible = false;
                     labelNilaiDW.Visible = false;
                     labelPermintaanMB.Visible = false;
                     labelNilaiMB.Visible = false;
                     // 2. Ambil List Detail dari Database menggunakan Nomor Nota yang valid
-                    List<DetailNotaGasKan> rincianPesanan = DetailNotaGasKan.BacaDetail(nota.NomorNota);
+                    List<DetailNotaGasKan> listDetail = DetailNotaGasKan.BacaDetail(nota.NomorNota);
 
-                    // 3. Masukkan ke Grid (Gunakan null dulu agar refresh)
-                    dataGridViewNota.DataSource = null;
-                    dataGridViewNota.DataSource = rincianPesanan;
+                    // 3. Tampilkan ke DataGridView
+                    dataGridViewNota.DataSource = listDetail;
 
-                    // 4. Opsional: Rapikan Header Grid
-                    if (dataGridViewNota.Columns.Count > 0)
-                    {
-                        dataGridViewNota.Columns["NamaMenu"].HeaderText = "Pesanan";
-                        dataGridViewNota.Columns["HargaSatuan"].DefaultCellStyle.Format = "N0";
-                        dataGridViewNota.Columns["SubTotal"].DefaultCellStyle.Format = "N0";
-                    }
                 }
-                else
-                {
-                    // Jika GasRide, sembunyikan gridnya
-                    dataGridViewNota.Visible = false;
-                }
+                
             }
             else
             {
@@ -85,6 +73,11 @@ namespace ProjectUAS_Database
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
             
+        }
+
+        private void dataGridViewNota_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

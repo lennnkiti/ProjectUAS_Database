@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Schema;
 using MySql.Data.MySqlClient;
 
 namespace ClassPOS
@@ -33,7 +31,6 @@ namespace ClassPOS
         private bool isRequestWanita;
         private bool isRequestMotorBaru;
 
-        // Jangan lupa buat Property-nya (Getter/Setter)
         public RequestOrder()
         {
             this.IdRequestOrder = "";
@@ -44,20 +41,8 @@ namespace ClassPOS
             this.WaktuOrder = DateTime.Now;
             this.StatusOrder = "";
 
-            this.Pemesan = new User();
             this.Driver = new Driver();
             this.Kendaraan = new Kendaraan();
-        }
-
-        public RequestOrder(string idRequestOrder, User pemesan, string jenisLayanan, Lokasi lokasiAwal, Lokasi lokasiAkhir, DateTime waktuOrder, string statusOrder)
-        {
-            this.IdRequestOrder = idRequestOrder;
-            this.Pemesan = pemesan;
-            this.JenisLayanan = jenisLayanan;
-            this.LokasiAwal = lokasiAwal;
-            this.LokasiAkhir = lokasiAkhir;
-            this.WaktuOrder = waktuOrder;
-            this.StatusOrder = statusOrder;
         }
 
         public string IdRequestOrder { get => idRequestOrder; set => idRequestOrder = value; }
@@ -80,80 +65,62 @@ namespace ClassPOS
 
         public static void TambahData(RequestOrder objekTambah)
         {
-            string wanita = "0";
-            string motorBaru = "0";
+            string wanita = objekTambah.IsRequestWanita ? "1" : "0";
+            string motorBaru = objekTambah.IsRequestMotorBaru ? "1" : "0";
 
-            // 2. Pengecekan basic menggunakan IF-ELSE
-            if (objekTambah.IsRequestWanita == true)
-            {
-                wanita = "1";
-            }
-            else
-            {
-                wanita = "0";
-            }
+            // Handle jika Tenan null (untuk layanan GasRide)
+            string kodeTenanVal = (objekTambah.Tenan == null) ? "NULL" : "'" + objekTambah.Tenan.IdTenan + "'";
 
-            if (objekTambah.IsRequestMotorBaru == true)
-            {
-                motorBaru = "1";
-            }
-            else
-            {
-                motorBaru = "0";
-            }
             string perintah = $"INSERT INTO trequestorder(IDRequestOrder, IdUser, JenisLayanan, LokasiAwal, LokasiAkhir, WaktuRequest, StatusRequest, JarakKM, TotalHarga, MetodePembayaran, DriverWanita, MotorBaru, KodeTenan) " +
-                         "VALUES ('" + objekTambah.IdRequestOrder + "', '" +
-                                       objekTambah.Pemesan.UserID + "', '" +
-                                       objekTambah.JenisLayanan + "', '" +
-                                       objekTambah.LokasiAwal.IdLokasi + "', '" +
-                                       objekTambah.LokasiAkhir.IdLokasi + "', '" +
-                                       objekTambah.WaktuOrder.ToString("yyyy-MM-dd HH:mm:ss") + "', '" +
-                                       objekTambah.StatusOrder + "', '" +
-                                       objekTambah.JarakKM + "', '" +
-                                       objekTambah.TotalHarga + "', '" +
-                                       objekTambah.MetodePembayaran + "', " +
-                                    wanita + ", " +
-                                    motorBaru + ", " +
-                                    (objekTambah.Tenan == null ? "NULL" : "'" + objekTambah.Tenan.IdTenan + "'") + ")";
+                              $"VALUES ('{objekTambah.IdRequestOrder}', '{objekTambah.Pemesan.UserID}', '{objekTambah.JenisLayanan}', " +
+                              $"'{objekTambah.LokasiAwal.IdLokasi}', '{objekTambah.LokasiAkhir.IdLokasi}', " +
+                              $"'{objekTambah.WaktuOrder:yyyy-MM-dd HH:mm:ss}', '{objekTambah.StatusOrder}', " +
+                              $"'{objekTambah.JarakKM}', '{objekTambah.TotalHarga}', '{objekTambah.MetodePembayaran}', " +
+                              $"{wanita}, {motorBaru}, {kodeTenanVal})";
+
             Koneksi.JalankanPerintahDML(perintah);
-            
-            // 2. Jalankan perintah melalui class Koneksi
-
-
-            // Catatan: Jika kamu menambahkan kolom request khusus (Wanita/Motor Baru) 
-            // di tabel database, jangan lupa masukkan juga ke query di atas.
         }
 
         public static string GenerateIdRequestOrder()
         {
             string id = "01";
-
             string sql = "SELECT MAX(IdRequestOrder) FROM trequestorder";
             MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sql);
 
             if (dr.Read() && dr[0] != DBNull.Value)
-            {
-                int nomor = int.Parse(dr.GetString(0));
-                nomor++;
-
-                id = nomor.ToString("D2"); // D2 = 01, 02, 03
+            { 
+                if (int.TryParse(dr.GetString(0), out int nomor))
+                {
+                    nomor++;
+                    id = nomor.ToString("D2");
+                }
             }
-
             return id;
         }
+
         public static RequestOrder AmbilPesananDiterima(string idUser)
         {
             RequestOrder r = null;
 
-            string perintah = @"SELECT r.IDRequestOrder, r.JarakKM, r.TotalHarga, r.StatusRequest, u.IdUser, u.Nama, d.RatingDriver, d.KodeDriver, k.MerkKendaraan, k.PlatNomor, k.TahunProduksi, l1.NamaLokasi AS LokasiAwal, l2.NamaLokasi AS LokasiAkhir, r.DriverWanita, r.MotorBaru, r.MetodePembayaran FROM trequestorder r
-    INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan
-    INNER JOIN tdriver d ON k.KodeDriver = d.KodeDriver
-    INNER JOIN tuser u ON d.IdUser = u.IdUser
-    INNER JOIN tlokasi l1 ON r.LokasiAwal = l1.IdLokasi
-    INNER JOIN tlokasi l2 ON r.LokasiAkhir = l2.IdLokasi
-    WHERE r.IdUser = '" + idUser + @"'
-    AND r.StatusRequest = 'Diterima'
-    LIMIT 1";
+            string perintah = @"
+                SELECT 
+                    r.IDRequestOrder, r.JarakKM, r.TotalHarga, r.StatusRequest, 
+                    u.IdUser, u.Nama, 
+                    d.RatingDriver, d.KodeDriver, 
+                    k.MerkKendaraan, k.PlatNomor, k.TahunProduksi, 
+                    l1.NamaLokasi AS LokasiAwal, l2.NamaLokasi AS LokasiAkhir, 
+                    r.DriverWanita, r.MotorBaru, r.MetodePembayaran,
+                    t.KodeTenan, t.NamaTenan, r.JenisLayanan
+                FROM trequestorder r
+                INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan
+                INNER JOIN tdriver d ON k.KodeDriver = d.KodeDriver
+                INNER JOIN tuser u ON d.IdUser = u.IdUser
+                INNER JOIN tlokasi l1 ON r.LokasiAwal = l1.IdLokasi
+                INNER JOIN tlokasi l2 ON r.LokasiAkhir = l2.IdLokasi
+                LEFT JOIN ttenan t ON r.KodeTenan = t.KodeTenan
+                WHERE r.IdUser = '" + idUser + @"'
+                AND r.StatusRequest = 'Diterima'
+                LIMIT 1";
 
             MySqlDataReader dr = Koneksi.JalankanPerintahSelect(perintah);
 
@@ -168,7 +135,6 @@ namespace ClassPOS
 
                 r.Driver = new Driver();
                 r.Driver.UserDriver = new User();
-
                 r.Driver.UserDriver.UserID = dr.GetValue(4).ToString();
                 r.Driver.UserDriver.Nama = dr.GetValue(5).ToString();
                 r.Driver.RatingDriver = double.Parse(dr.GetValue(6).ToString());
@@ -189,6 +155,15 @@ namespace ClassPOS
                 r.IsRequestMotorBaru = dr.GetValue(14).ToString() == "1" || dr.GetValue(14).ToString() == "True";
 
                 r.MetodePembayaran = dr.GetValue(15).ToString();
+                
+                if (dr.GetValue(16) != DBNull.Value)
+                {
+                    r.Tenan = new Tenan();
+                    r.Tenan.IdTenan = dr.GetValue(16).ToString();
+                    r.Tenan.NamaTenan = dr.GetValue(17).ToString();
+                }
+
+                r.JenisLayanan = dr.GetValue(18).ToString();
             }
 
             return r;
@@ -196,7 +171,7 @@ namespace ClassPOS
 
         public static void SelesaikanPesanan(string idRequestOrder)
         {
-            // 1. Ambil data TotalHarga dan KodeDriver menggunakan JOIN (Tanpa Subquery)
+            // 1. Ambil data TotalHarga dan KodeDriver
             string sqlSelect = "SELECT r.TotalHarga, k.KodeDriver " +
                                "FROM trequestorder r " +
                                "INNER JOIN tkendaraan k ON r.IdKendaraan = k.IdKendaraan " +
@@ -209,7 +184,7 @@ namespace ClassPOS
                 double totalHarga = double.Parse(dr.GetValue(0).ToString());
                 string kodeDriver = dr.GetValue(1).ToString();
 
-                // 2. Hitung honor driver (20%) sesuai ketentuan
+                // 2. Hitung honor driver (20%)
                 double honor = totalHarga * 0.2;
 
                 // 3. Update status transaksi menjadi 'Selesai'
@@ -217,9 +192,8 @@ namespace ClassPOS
                                    "WHERE IDRequestOrder = '" + idRequestOrder + "'";
                 Koneksi.JalankanPerintahDML(sqlStatus);
 
-                // 4. Tambahkan honor ke SaldoDriver (Sistem Driver)
-                // Gunakan IFNULL(SaldoDriver, 0) agar jika data NULL tetap bisa dijumlahkan
-                string sqlSaldo = "UPDATE tdriver SET SaldoDriver = IFNULL(SaldoDriver, 0) + " + honor +
+                // 4. Tambahkan honor ke SaldoDriver
+                string sqlSaldo = "UPDATE tdriver SET SaldoDriver = IFNULL(SaldoDriver, 0) + " + honor.ToString(System.Globalization.CultureInfo.InvariantCulture) +
                                   " WHERE KodeDriver = '" + kodeDriver + "'";
                 Koneksi.JalankanPerintahDML(sqlSaldo);
             }
@@ -246,64 +220,45 @@ namespace ClassPOS
         public static double HitungHargaJarakGassRide(double jarak, DateTime waktu)
         {
             TimeSpan t = waktu.TimeOfDay;
+            bool jamSibuk = (t >= new TimeSpan(6, 0, 0) && t < new TimeSpan(8, 0, 59)) ||
+                            (t >= new TimeSpan(16, 0, 0) && t < new TimeSpan(18, 0, 59));
 
-            bool jamSibuk =
-                (t >= new TimeSpan(6, 0, 0) && t < new TimeSpan(8, 0, 59)) ||
-                (t >= new TimeSpan(16, 0, 0) && t < new TimeSpan(18, 0, 59));
-
-            if (jamSibuk)
-                return jarak * 2000;
-
+            if (jamSibuk) return jarak * 2000;
             return jarak * 1000;
         }
+
         public void HitungTotalHargaGassRide()
         {
-            // 1. Hitung Jarak
             double jarak = HitungJarak(this.LokasiAwal, this.LokasiAkhir);
             this.JarakKM = Math.Round(jarak, 2);
-
-            // 2. Hitung Harga Jarak murni (Tanpa Surcharge)
             this.HargaJarak = HitungHargaJarakGassRide(jarak, this.WaktuOrder);
 
-            // 3. Hitung Tambahan
             double tambahan = 0;
             if (this.IsRequestWanita) tambahan += 1500;
             if (this.IsRequestMotorBaru) tambahan += 5000;
 
-            // 4. Hitung SubTotal (Ini harga 13.390 + tambahan)
             this.SubTotal = this.HargaJarak + tambahan;
-
-            // 5. Hitung Total Akhir (Pembulatan ke atas kelipatan 1000) -> Menjadi 14.000
             this.TotalHarga = Math.Ceiling(this.SubTotal / 1000) * 1000;
         }
 
         public static double HitungHargaJarakGassKan(double jarak, DateTime waktu)
         {
             TimeSpan t = waktu.TimeOfDay;
+            bool jamSibuk = (t >= new TimeSpan(11, 0, 0) && t < new TimeSpan(13, 0, 59)) ||
+                            (t >= new TimeSpan(17, 0, 0) && t < new TimeSpan(19, 0, 59));
 
-            bool jamSibuk =
-                (t >= new TimeSpan(11, 0, 0) && t < new TimeSpan(13, 0, 59)) ||
-                (t >= new TimeSpan(17, 0, 0) && t < new TimeSpan(19, 0, 59));
-
-            if (jamSibuk)
-                return jarak * 1500;
-
+            if (jamSibuk) return jarak * 1500;
             return jarak * 750;
         }
+
         public void HitungTotalHargaGassKan(double totalMakanan)
         {
             double jarak = HitungJarak(this.LokasiAwal, this.LokasiAkhir);
             this.JarakKM = Math.Round(jarak, 2);
-
             double hargaJarak = HitungHargaJarakGassKan(jarak, this.WaktuOrder);
 
-            // Simpan harga asli (Makanan + Ongkos) ke SubTotal
-            double totalMentah = hargaJarak + totalMakanan;
-            this.SubTotal = totalMentah;
-
-            // Simpan harga yang sudah dibulatkan ke TotalHarga
+            this.SubTotal = hargaJarak + totalMakanan;
             this.TotalHarga = Math.Ceiling(this.SubTotal / 1000) * 1000;
         }
     }
 }
-

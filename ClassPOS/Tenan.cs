@@ -76,4 +76,30 @@ public class Tenan
         dr.Close();
         return listHasil;
     }
+
+    public static void UpdateRating(string kodeTenan, int ratingBaru)
+    {
+        // Hitung rata-rata baru dari tabel history (NotaGasLivery)
+        string sqlAvg =
+            "SELECT AVG(n.Rating) FROM tnotagaslivery n " +
+            "INNER JOIN trequestorder r ON n.IDRequestOrder = r.IDRequestOrder " +
+            "INNER JOIN ttenan k ON r.KodeTenan = k.KodeTenan " +
+            "WHERE k.KodeTenan = '" + kodeTenan + "'";
+
+        double rata2 = 0;
+        MySqlDataReader dr = Koneksi.JalankanPerintahSelect(sqlAvg);
+        if (dr.Read() && dr[0] != DBNull.Value)
+        {
+            double nilaiRata2 = Convert.ToDouble(dr[0]);
+            rata2 = Math.Round(nilaiRata2, 2);
+        }
+        dr.Close();
+
+        // Update tabel Driver
+        string sqlUpdate =
+            "UPDATE ttenan SET RatingTenan = " + rata2.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+            " WHERE KodeTenan = '" + kodeTenan + "'";
+
+        Koneksi.JalankanPerintahDML(sqlUpdate);
+    }
 }

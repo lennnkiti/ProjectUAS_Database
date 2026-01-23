@@ -68,6 +68,7 @@ namespace ProjectUAS_Database
                 // === STEP 4: UPDATE STATUS & POIN ===
                 RequestOrder.SelesaikanPesanan(requestOrder.IdRequestOrder);
                 Driver.UpdateRating(requestOrder.Driver.KodeDriver, rating);
+                Tenan.UpdateRating(requestOrder.Tenan.IdTenan, rating);
                 User.TambahPoinTransaksi(requestOrder.Pemesan, requestOrder.TotalHarga);
 
                 MessageBox.Show("Pesanan Selesai. Terima kasih!");
